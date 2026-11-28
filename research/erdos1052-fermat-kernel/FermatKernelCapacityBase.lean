@@ -211,7 +211,8 @@ private theorem noninitial_kernel_members {n p b : ℕ} {S : Finset ℕ}
     (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hBase : p ∣ 2^b+1)
     (hc : b.Coprime p) :
     ∃ P : Finset ℕ, P.card = padicValNat p (padicValNat 2 n) ∧ P ⊆ S ∧
-      ∀ q ∈ P, ¬q ∣ (2 : ℕ)^b+1 ∧ p < q := by
+      ∀ q ∈ P, q ∣ seed (2^b) p (padicValNat p (padicValNat 2 n)) ∧
+        ¬q ∣ (2 : ℕ)^b+1 ∧ p < q := by
   let : Fact p.Prime := ⟨hp⟩
   let j := padicValNat p (padicValNat 2 n)
   have hx := (by decide : Even (2:ℕ)).pow_of_ne_zero hb.ne'
@@ -222,7 +223,7 @@ private theorem noninitial_kernel_members {n p b : ℕ} {S : Finset ℕ}
     obtain ⟨hqP,hq3,hqSeed,_⟩ := hP q hq
     obtain ⟨hq2,hqSq⟩ := repeated_of_seed_residue_two h hb hb4 ha hc hp.ne_zero pow_padicValNat_dvd hqP hq3 hqSeed
     exact (hS q).mpr ⟨hqP,hq2,hqSq⟩
-  exact ⟨P,hCard,hPS,fun q hq => (hP q hq).2.2.2⟩
+  exact ⟨P,hCard,hPS,fun q hq => (hP q hq).2.2⟩
 
 /-- Every additional p-adic digit of the exponent of two forces a new
 repeated odd prime outside the primes of the initial Fermat factor. -/
@@ -234,7 +235,7 @@ theorem seed_repetition_consumes_kernel_slots {n p b : ℕ} {S U : Finset ℕ}
     padicValNat p (padicValNat 2 n) + U.card ≤ S.card := by
   obtain ⟨P,hCard,hPS,hP⟩ := noninitial_kernel_members h hb hb4 ha hS hp hp2 hp3 hBase hc
   have hDisjoint : Disjoint P U := disjoint_left.mpr fun q hq hu =>
-    (hP q hq).1 (hBaseU q hu)
+    (hP q hq).2.1 (hBaseU q hu)
   have hh := card_le_card (union_subset hPS hU)
   rw [card_union_of_disjoint hDisjoint,hCard] at hh
   exact hh
@@ -249,13 +250,92 @@ theorem seed_slots_with_smaller_member {n p b M : ℕ} {S U : Finset ℕ}
     padicValNat p (padicValNat 2 n) + U.card + 1 ≤ S.card := by
   obtain ⟨P,hCard,hPS,hP⟩ := noninitial_kernel_members h hb hb4 ha hS hp hp2 hp3 hBase hc
   have hDisjoint : Disjoint P U := disjoint_left.mpr fun q hq hu =>
-    (hP q hq).1 (hBaseU q hu)
+    (hP q hq).2.1 (hBaseU q hu)
   obtain ⟨z,hz,hzSmall⟩ := hSmall
-  have hzP : z ∉ P := fun hpz => (not_lt_of_ge (hM.trans (hP z hpz).2.le)) hzSmall
+  have hzP : z ∉ P := fun hpz => (not_lt_of_ge (hM.trans (hP z hpz).2.2.le)) hzSmall
   have hzU : z ∉ U := fun huz => (not_lt_of_ge (hUM z huz)) hzSmall
   have hzUnion : z ∉ P ∪ U := by simp [hzP,hzU]
   have hCount := card_le_card (insert_subset_iff.mpr ⟨hz,union_subset hPS hU⟩)
   rwa [card_insert_of_notMem hzUnion,card_union_of_disjoint hDisjoint,hCard] at hCount
+
+private theorem only_initial_prime_of_coprime_stages {x q m l : ℕ}
+    (hq : q.Prime) (hq2 : q ≠ 2) (hml : m.Coprime l)
+    (hm : q ∣ x^m+1) (hl : q ∣ x^l+1) : q ∣ x+1 := by
+  let : Fact q.Prime := ⟨hq⟩
+  let y : ZMod q := x
+  have hTwo : (2 : ZMod q) ≠ 0 := fun h =>
+    hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp
+      ((ZMod.natCast_eq_zero_iff 2 q).mp (by simpa only [Nat.cast_ofNat] using h)))
+  have hPower {e : ℕ} (h : q ∣ x^e+1) : y^e = -1 := by
+    have h' := (ZMod.natCast_eq_zero_iff (x^e+1) q).mpr h
+    push_cast at h'
+    exact eq_neg_of_add_eq_zero_left h'
+  have hOrder {e : ℕ} (h : q ∣ x^e+1) : orderOf y ∣ 2*e := by
+    apply orderOf_dvd_of_pow_eq_one
+    rw [mul_comm,pow_mul,hPower h,neg_pow,one_pow]
+    norm_num
+  have hGcd := Nat.dvd_gcd (hOrder hm) (hOrder hl)
+  rw [Nat.gcd_mul_left,hml.gcd_eq_one,mul_one] at hGcd
+  have hSq : y^2 = 1 := orderOf_dvd_iff_pow_eq_one.mp hGcd
+  have hProd : (y-1)*(y+1) = 0 := by linear_combination hSq
+  rcases mul_eq_zero.mp hProd with hOne | hMinus
+  · have hy : y = 1 := sub_eq_zero.mp hOne
+    have hNeg : (1 : ZMod q) = -1 := by simpa [hy] using hPower hm
+    exact (hTwo (by linear_combination hNeg)).elim
+  · apply (ZMod.natCast_eq_zero_iff (x+1) q).mp
+    simpa [y] using hMinus
+
+/-- The higher stages of distinct seed primes use disjoint new members
+of the repeated-prime set. The smaller member is outside them all. -/
+theorem seed_slots_sum_with_smaller_member {n b M : ℕ} {S U : Finset ℕ}
+    (h : Branch n) (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hU : U ⊆ S)
+    (hInfo : ∀ p ∈ U, p.Prime ∧ p ≠ 2 ∧ p % 3 = 2 ∧ p ∣ 2^b+1 ∧ b.Coprime p)
+    (hMin : ∀ q ∈ U, M ≤ q) (hSmall : ∃ z ∈ S, z < M) :
+    (∑ p ∈ U, padicValNat p (padicValNat 2 n)) + U.card + 1 ≤ S.card := by
+  classical
+  let v (p : ℕ) := padicValNat p (padicValNat 2 n)
+  have hex (p) (hp : p ∈ U) : ∃ P : Finset ℕ, P.card = v p ∧ P ⊆ S ∧
+      ∀ q ∈ P, q ∣ seed (2^b) p (v p) ∧ ¬q ∣ (2 : ℕ)^b+1 ∧ p < q := by
+    obtain ⟨hpP,hp2,hp3,hpB,hpC⟩ := hInfo p hp
+    exact noninitial_kernel_members h hb hb4 ha hS hpP hp2 hp3 hpB hpC
+  choose Q hQcard hQsub hQ using hex
+  let P (p : ℕ) := if hp : p ∈ U then Q p hp else ∅
+  have hP (p) (hp : p ∈ U) : (P p).card = v p ∧ P p ⊆ S ∧
+      ∀ q ∈ P p, q ∣ seed (2^b) p (v p) ∧ ¬q ∣ (2 : ℕ)^b+1 ∧ p < q := by
+    simpa only [P,dif_pos hp] using And.intro (hQcard p hp) (And.intro (hQsub p hp) (hQ p hp))
+  have hPair : (U : Set ℕ).PairwiseDisjoint P := by
+    intro p hp r hr hne
+    apply disjoint_left.mpr
+    intro q hqp hqr
+    have hqS := (hS q).mp ((hP p hp).2.1 hqp)
+    have hc : (p^v p).Coprime (r^v r) :=
+      Nat.coprime_pow_primes _ _ (hInfo p hp).1 (hInfo r hr).1 hne
+    exact ((hP p hp).2.2 q hqp).2.1 (only_initial_prime_of_coprime_stages
+      hqS.1 hqS.2.1 hc ((hP p hp).2.2 q hqp).1 ((hP r hr).2.2 q hqr).1)
+  let V := U.biUnion P
+  have hVS : V ⊆ S := by
+    intro q hq
+    obtain ⟨p,hp,hqp⟩ := mem_biUnion.mp hq
+    exact (hP p hp).2.1 hqp
+  have hVU : Disjoint V U := disjoint_left.mpr fun q hq hqu => by
+    obtain ⟨p,hp,hqp⟩ := mem_biUnion.mp hq
+    exact ((hP p hp).2.2 q hqp).2.1 ((hInfo q hqu).2.2.2.1)
+  obtain ⟨z,hz,hzMin⟩ := hSmall
+  have hzV : z ∉ V := by
+    intro hzV
+    obtain ⟨p,hp,hzp⟩ := mem_biUnion.mp hzV
+    have h : p < z := ((hP p hp).2.2 z hzp).2.2
+    exact (not_lt_of_ge (hMin p hp)) (lt_trans h hzMin)
+  have hzU : z ∉ U := fun hzU => (not_lt_of_ge (hMin z hzU)) hzMin
+  have hC := card_le_card (insert_subset_iff.mpr ⟨hz,union_subset hVS hU⟩ :
+    insert z (V ∪ U) ⊆ S)
+  rw [card_insert_of_notMem (by simp [hzV,hzU]),card_union_of_disjoint hVU] at hC
+  have hEval : V.card = ∑ p ∈ U, v p := by
+    rw [card_biUnion hPair]
+    exact sum_congr rfl (fun p hp => (hP p hp).1)
+  rwa [hEval] at hC
 
 private theorem valuation_of_two_seed {a b p : ℕ}
     (hb : 0 < b) (ha : a % (2*b) = b) (hp : p.Prime) (hp2 : p ≠ 2)
@@ -294,7 +374,7 @@ theorem fermat_seed_supply_balance {n b p : ℕ}
       rw [Nat.factorization_def n Nat.prime_two,add_comm 1,
         Nat.factorization_def _ hp,valuation_of_two_seed hb ha hp hp2 hBase hc]
 
-private theorem initial_seed_valuation_one {p b : ℕ} (hp : p.Prime)
+theorem initial_seed_valuation_one {p b : ℕ} (hp : p.Prime)
     (h1 : p ∣ 2^b+1) (h2 : ¬p^2 ∣ 2^b+1) : padicValNat p (2^b+1) = 1 := by
   let : Fact p.Prime := ⟨hp⟩
   have hnz : (2 : ℕ)^b+1 ≠ 0 := by positivity
@@ -330,6 +410,7 @@ theorem kernel_mem_of_forced_power {n p e : ℕ} {S : Finset ℕ}
 #print axioms thick_607_kernel_card_le_fortyfour
 #print axioms kernel_has_small_member_of_mass
 #print axioms seed_slots_with_smaller_member
+#print axioms seed_slots_sum_with_smaller_member
 #print axioms seed_repetition_consumes_kernel_slots
 #print axioms fermat_seed_supply_balance
 #print axioms odd_supply_from_kernel_capacity

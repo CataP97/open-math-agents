@@ -93,6 +93,38 @@ $B+2+X\ge64$. Therefore at least 21 external copies are necessary
 in the 223/607 case and at least 45 in the 223/991/1783 case.
 These counts apply to one $F_9$ factor with exponent at least 64.
 
+## Joint supply for all three factors of the ninth Fermat number
+
+The higher stages associated with distinct seed primes have disjoint
+sets of new repeated primes. A common prime would divide both
+$1+x^{p^i}$ and $1+x^{q^j}$ for $x=2^{512}$. Its order for $x$ would
+divide $2\gcd(p^i,q^j)=2$. Since the prime is odd and the powers are
+$-1$, it would already divide $1+x$.
+
+The new stages thus use at least $\sum_{p\mid F_9}v_p(a)$ distinct
+repeated primes. The three initial primes and the smaller repeated
+prime use four more. In total the even component supplies at most
+$|S|-1$ copies across the three primes, including the initial copies.
+
+Six modular-power certificates give exponents divisible by 512 at
+which one Fermat factor is $-1$ modulo another. Any two exponents
+giving $-1$ have the same 2-adic valuation, so cross-supply requires
+a multiple of 512. Write $E$ for the sum of the three required
+exponents, $I$ for the supply between the three factors, and $X$
+for the total valuation supplied by all other odd components.
+The forced exponents give $E\ge72$. If all three exponents are
+below 512, then $I=0$ and $X+|S|\ge73$.
+
+If any exponent is at least 512, then $E\ge520$, since the other
+two exponents are at least four. Summing the preceding valuation
+bounds over all six ordered pairs gives $256I\le1536+2E$.
+Combining this with $E\le |S|-1+I+X$ gives $X+|S|\ge511$.
+The resulting total lower bounds are 29 in the thick 223/607
+branch and 53 in the thick 223/991/1783 branch. If an exponent
+reaches 512, these bounds rise to 467 and 491, respectively.
+These are totals over the three receiving primes and complement
+the earlier bounds for a single receiving prime.
+
 ## Verification
 
 Pinned formal-conjectures revision
@@ -110,6 +142,7 @@ local files in this order.
 6. FermatKernelCapacitySpecialized.lean
 7. FermatCrossSupply.lean
 8. FermatNine.lean
-9. FermatNineSupplier.lean
+9. FermatNineOrder.lean
+10. FermatNineSupplier.lean
 
 Each file uses the axioms audit for the principal declarations.
