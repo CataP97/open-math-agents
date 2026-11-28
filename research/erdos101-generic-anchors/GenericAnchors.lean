@@ -80,7 +80,7 @@ private theorem witness_eval_congr {V K : Type*} [DecidableEq V] [CommRing K]
     have hD (i : Fin 2) := h d (by simp [Witness.support]) i
     simp only [Witness.eval, anchorPoint, hA, hB, hC, hD]
 
-private def symbolic (V : Type*) : V × Fin 2 → MvPolynomial (V × Fin 2) ℚ :=
+private noncomputable def symbolic (V : Type*) : V × Fin 2 → MvPolynomial (V × Fin 2) ℚ :=
   MvPolynomial.X
 
 private theorem symbolic_eval {V : Type*} (v : V × Fin 2 → ℝ) (w : Witness V) :
