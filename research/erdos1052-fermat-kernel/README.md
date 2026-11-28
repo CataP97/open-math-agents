@@ -3,6 +3,7 @@
 Write $a=v_2(n)$ and $S=\{p\text{ odd prime}:p^2\mid n\}$. The Lean
 results apply to the 223/991/1783 case of H3, with its small-prime list
 and admissibility product. The uniform upper bound on $a$ remains open.
+[Assigned H3](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3) ·
 [Erdős #1052](https://www.erdosproblems.com/1052)
 
 The product identity $\prod_{p\mid n}(1+p^{v_p(n)})=2n$ forces the factors
@@ -30,23 +31,70 @@ exponent from a multiple of $2^j$ to a multiple of $2^{j+1}$.
 | 10 | 6487031809 | 2 | 5 |
 | 11 | 319489 | 8 | 5, 37, 17 |
 | 11 | 974849 | 8 | 3, 13, 281 |
+| 11 | 167988556341760475137 | 4 | 17, 5 |
+| 11 | 3560841906445833920513 | 4 | 3, 5 |
 | 12 | 114689 | 2 | 3 |
 | 12 | 26017793 | 4 | 3, 5 |
 | 12 | 63766529 | 4 | 3, 13 |
 | 12 | 190274191361 | 2 | 3 |
 | 12 | 1256132134125569 | 2 | 3 |
+| 12 | 568630647535356955169033410940867804839360742060818433 | 4 | 3, 5 |
+| 13 | 2710954639361 | 2 | 3 |
+| 13 | 2663848877152141313 | 4 | 3, 5 |
+| 13 | 3603109844542291969 | 4 | 5, 17 |
+| 13 | 319546020820551643220672513 | 4 | 3, 5 |
 
 Pocklington certificates verify all listed primes. Lean computes every
 divisibility and residue used in the table.
 [Brent’s factorizations](https://maths-people.anu.edu.au/brent/pd/rpb161.pdf) ·
 [Fermat factor list](https://www.fermatsearch.org/factors/faclist.php)
 
+## Supply from odd components
+
+The admissibility and thickness inequalities give $\lvert S\rvert\le20$.
+For a seed prime $p\equiv2\pmod3$, each additional copy of $p$ in $a$
+forces a distinct repeated prime outside the initial Fermat factors.
+For any already forced subset $U\subseteq S$ of initial factors,
+$v_p(a)+\lvert U\rvert\le\lvert S\rvert$.
+
+For a prime $p$ occurring once in $F_k$, the even component contributes
+$1+v_p(a)$, by lifting the exponent. The other components must
+therefore supply at least 46 copies of the 49-digit prime of $F_9$
+and at least 45 copies of 45592577 in the $F_{10}$ case. These are total
+valuations, and an individual component can contribute multiple copies.
+
+The forced factors in $F_9$, $F_{11}$, $F_{12}$, and $F_{13}$ leave too
+little thickness by themselves. The respective lower bounds on
+$\lvert S\rvert$ are 4, 5, 7, and 5.
+
+## Supply from outside the three factors of the ninth Fermat number
+
+For each ordered pair of distinct prime factors $p,q$ of $F_9$, the
+checked residue of $q^{p-1}$ modulo $p^2$ differs from 1.
+Lifting the exponent gives $v_p(1+q^e)\le1+v_p(e)$, and $4v_p(e)\le e$.
+The even component supplies at most 18 copies of each of the three
+primes. For a prime with the maximum exponent $E$, write $X$ for the total
+valuation supplied by odd components outside the three. The supply
+identity gives $4E\le72+2(4+E)+4X$. As $E\ge64$, at least 12 copies
+come from outside the three.
+
 ## Verification
 
 Pinned formal-conjectures revision
-`9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib revision
-`0df444a360eaa60ab8c11dca51a86af692955474`.
+9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Mathlib revision
+0df444a360eaa60ab8c11dca51a86af692955474.
 
-With the merged `OMAReductions` on `LEAN_PATH`, compile the local modules
-`Erdos1052Pocklington` and `FermatPrimes` before checking
-`FermatKernel.lean`. The final declarations include axiom audits.
+With the merged OMAReductions library on LEAN_PATH, compile the
+local files in this order.
+
+1. Erdos1052Pocklington.lean
+2. Erdos1052SeedAmplification.lean
+3. FermatPrimes.lean
+4. FermatKernel.lean
+5. FermatKernelCapacityBase.lean
+6. FermatKernelCapacitySpecialized.lean
+7. FermatCrossSupply.lean
+8. FermatNine.lean
+9. FermatNineSupplier.lean
+
+Each file uses the axioms audit for the principal declarations.

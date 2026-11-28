@@ -1,0 +1,256 @@
+import FermatKernel
+import Erdos1052SeedAmplification
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1
+
+/-! The repeated-prime budget limits what a Fermat seed can supply. -/
+
+namespace Erdos1052FermatKernel
+
+open Finset Erdos1052FermatPrimes
+open OMA.R_Erdos1052_erdos_1052_R1 (prod_eq_two_mul)
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (two_dvd_of_isUnitaryPerfect)
+
+set_option maxRecDepth 4096
+set_option maxHeartbeats 500000
+
+open Erdos1052SeedAmplification (seed seed_dvd_next primitive_prime)
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1.Erdos1052C7
+  (prod_one_add_mul_le)
+
+/-- The admissibility and thickness inequalities give a uniform count of
+repeated odd primes, using the product comparison in the merged reduction. -/
+theorem thick_kernel_card_le_twenty {S : Finset ℕ}
+    (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
+    (hAdmissible : ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097)
+    (hThick : 2501 / 2500 < ∏ z ∈ S, (1+5/(z : ℚ))) :
+    S.card ≤ 20 := by
+  by_contra! hLarge
+  let w (z : ℕ) : ℚ := ((S.card : ℚ) + 3) / ((z : ℚ) - 2 - (S.card : ℚ))
+  have hCardQ : (21 : ℚ) ≤ (S.card : ℚ) := by exact_mod_cast (show 21 ≤ S.card by omega)
+  have hDenPos (z : ℕ) (hz : z ∈ S) : (0 : ℚ) < (z : ℚ)-2-(S.card : ℚ) := by
+    have H : (S.card : ℚ) + 3 ≤ (z : ℚ) := by exact_mod_cast hDen z hz
+    linarith
+  have hW (z : ℕ) (hz : z ∈ S) : 0 ≤ w z := div_nonneg (by positivity) (hDenPos z hz).le
+  have hId (z : ℕ) (hz : z ∈ S) : 1+w z = ((z : ℚ)+1)/((z : ℚ)-2-(S.card : ℚ)) := by
+    dsimp [w]
+    apply (eq_div_iff (hDenPos z hz).ne').mpr
+    rw [add_mul, one_mul, div_mul_cancel₀ _ (hDenPos z hz).ne']
+    ring
+  have hpoint (z : ℕ) (hz : z ∈ S) : 1+5/(z : ℚ) ≤ 1+ (5/24)*w z := by
+    have hz0 : (0 : ℚ) < (z : ℚ) := by linarith [hDenPos z hz]
+    have h1 : (24 : ℚ) / (z : ℚ) ≤ w z := by
+      dsimp [w]
+      calc
+        (24 : ℚ)/(z : ℚ) ≤ ((S.card : ℚ)+3)/(z : ℚ) :=
+          div_le_div_of_nonneg_right (by linarith) hz0.le
+        _ ≤ ((S.card : ℚ)+3)/((z : ℚ)-2-(S.card : ℚ)) :=
+          div_le_div_of_nonneg_left (by positivity) (hDenPos z hz) (by linarith)
+    apply add_le_add_right
+    calc
+      5/(z : ℚ) = (5/24)*(24/(z : ℚ)) := by ring
+      _ ≤ (5/24)*w z := mul_le_mul_of_nonneg_left h1 (by norm_num)
+  have hcompare : (∏ z ∈ S, (1+5/(z : ℚ))) ≤ ∏ z ∈ S, (1+(5/24)*w z) :=
+    prod_le_prod (fun _ _ => by positivity) hpoint
+  have hscale := prod_one_add_mul_le S w (5/24) (by norm_num) (by norm_num) hW
+  have hProduct : ∏ z ∈ S, (1+w z) ≤ 2101/2097 := by
+    rwa [prod_congr rfl hId]
+  linarith only [hThick,hcompare,hscale,hProduct]
+
+private theorem odd_quotient_of_stratum {a b m : ℕ} (hb : 0 < b)
+    (ha : a % (2*b) = b) (he : a = b*m) : Odd m := by
+  by_contra hOdd
+  have hEven := Nat.not_odd_iff_even.mp hOdd
+  obtain ⟨k,hk⟩ := even_iff_two_dvd.mp hEven
+  have hd : 2*b ∣ a := ⟨k,by rw [he,hk]; ring⟩
+  have := Nat.mod_eq_zero_of_dvd hd
+  omega
+
+private theorem base_dvd_of_stratum {a b : ℕ} (ha : a % (2*b) = b) : b ∣ a := by
+  refine ⟨2*(a/(2*b))+1, ?_⟩
+  have h := Nat.div_add_mod a (2*b)
+  rw [ha] at h
+  calc
+    a = (2*b)*(a/(2*b))+b := h.symm
+    _ = b*(2*(a/(2*b))+1) := by ring
+
+private theorem seed_stage_dvd_two_seed {a b p j : ℕ}
+    (hb : 0 < b) (ha : a % (2*b) = b) (hc : b.Coprime p) (hpj : p^j ∣ a) :
+    seed (2^b) p j ∣ 2^a+1 := by
+  obtain ⟨m,hm⟩ := (hc.pow_right j).mul_dvd_of_dvd_of_dvd (base_dvd_of_stratum ha) hpj
+  have hmOdd := odd_quotient_of_stratum hb ha (show a = b*(p^j*m) by rw [hm,mul_assoc])
+  have hmOdd' := (Nat.odd_mul.mp hmOdd).2
+  have hdiv := Odd.nat_add_dvd_pow_add_pow (((2 : ℕ)^b) ^ (p^j)) 1 hmOdd'
+  simp only [one_pow, ← pow_mul, ← hm] at hdiv
+  simpa only [seed,← pow_mul] using hdiv
+
+private theorem seed_mod_of_base_one {b q : ℕ} (hq : 2 < q)
+    (hResidue : (2 : ℕ)^b % q = 1) (p j : ℕ) : seed (2^b) p j % q = 2 := by
+  unfold seed
+  rw [Nat.add_mod, Nat.pow_mod, hResidue, one_pow, Nat.mod_eq_of_lt (by omega : 1 < q),
+    Nat.mod_eq_of_lt hq]
+
+private theorem base_residue_three {b : ℕ} (hb : 2 ∣ b) : (2 : ℕ)^b % 3 = 1 := by
+  obtain ⟨k,rfl⟩ := hb
+  rw [pow_mul, Nat.pow_mod]
+  simp
+
+private theorem base_residue_five {b : ℕ} (hb : 4 ∣ b) : (2 : ℕ)^b % 5 = 1 := by
+  obtain ⟨k,rfl⟩ := hb
+  rw [pow_mul, Nat.pow_mod]
+  simp
+
+private theorem repeated_of_seed_residue_two {n q b p j : ℕ} (h : Branch n)
+    (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
+    (hcop : b.Coprime p) (hp0 : p ≠ 0) (hpd : p^j ∣ padicValNat 2 n)
+    (hq : q.Prime) (hq3 : q % 3 = 2) (hqSeed : q ∣ seed (2^b) p j) :
+    q ≠ 2 ∧ q^2 ∣ n := by
+  have hOdd : Odd (seed (2^b) p j) := by
+    unfold seed
+    exact (((by decide : Even (2:ℕ)).pow_of_ne_zero hb.ne').pow_of_ne_zero
+      (pow_ne_zero _ hp0)).add_one
+  have hq2 : q ≠ 2 := fun he =>
+    Nat.not_even_iff_odd.mpr hOdd (even_iff_two_dvd.mpr (he ▸ hqSeed))
+  have hq5 : q ≠ 5 := fun he => by
+    have hzero := Nat.mod_eq_zero_of_dvd (he ▸ hqSeed)
+    rw [seed_mod_of_base_one (by decide) (base_residue_five hb4)] at hzero
+    omega
+  have hqD := hqSeed.trans (seed_stage_dvd_two_seed hb ha hcop hpd)
+  have h2m : 2 ∈ n.primeFactors := Nat.mem_primeFactors.mpr
+    ⟨Nat.prime_two,two_dvd_of_isUnitaryPerfect h.perfect,h.perfect.2.ne'⟩
+  have hd := component_dvd h.perfect h2m
+  unfold component at hd
+  rw [Nat.factorization_def n Nat.prime_two, Nat.add_comm 1] at hd
+  have hqn := (hq.dvd_mul.mp (hqD.trans hd)).resolve_left
+    (fun hD => hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp hD))
+  have hqMem := Nat.mem_primeFactors.mpr ⟨hq,hqn,h.perfect.2.ne'⟩
+  have hpos := hq.factorization_pos_of_dvd h.perfect.2.ne' hqn
+  have hne : n.factorization q ≠ 1 := by
+    intro he
+    have h3d : 3 ∣ component n q := by
+      unfold component
+      rw [he,pow_one,Nat.dvd_iff_mod_eq_zero,Nat.add_mod,hq3]
+    exact component_avoids_consumed_prime h hqMem (by decide) (by decide) (by decide)
+      (s := 5) (by decide) (by decide) h.five (by decide) hq5 (by decide) h3d
+  exact ⟨hq2,(hq.pow_dvd_iff_le_factorization h.perfect.2.ne').mpr (by omega)⟩
+
+private theorem noninitial_seed_primes {x p : ℕ} (hx : Even x) (hx3 : x % 3 = 1)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hpx : p ∣ x+1) (j : ℕ) :
+    ∃ P : Finset ℕ, P.card = j ∧
+      ∀ q ∈ P, q.Prime ∧ q % 3 = 2 ∧ q ∣ seed x p j ∧ ¬q ∣ x+1 := by
+  induction j with
+  | zero => exact ⟨∅,rfl,by simp⟩
+  | succ j ih =>
+    obtain ⟨P,hCard,hP⟩ := ih
+    have hNested : ∀ k, x+1 ∣ seed x p k := by
+      intro k
+      induction k with
+      | zero => simp [seed]
+      | succ k ih' => exact ih'.trans (seed_dvd_next (hp.odd_of_ne_two hp2) k)
+    obtain ⟨q,hq,hq3,hqNew,hqOld,_⟩ := primitive_prime hx hx3 hp hp2 hp3 hpx j
+    have hqNot : q ∉ P := fun hqMem => hqOld (hP q hqMem).2.2.1
+    refine ⟨insert q P,by rw [card_insert_of_notMem hqNot,hCard],?_⟩
+    intro r hr
+    rcases mem_insert.mp hr with rfl | hr
+    · exact ⟨hq,hq3,hqNew,fun hd => hqOld (hd.trans (hNested j))⟩
+    · obtain ⟨hrp,hr3,hrD,hrNot⟩ := hP r hr
+      exact ⟨hrp,hr3,hrD.trans (seed_dvd_next (hp.odd_of_ne_two hp2) j),hrNot⟩
+
+/-- Every additional p-adic digit of the exponent of two forces a new
+repeated odd prime outside the primes of the initial Fermat factor. -/
+theorem seed_repetition_consumes_kernel_slots {n p b : ℕ} {S U : Finset ℕ}
+    (h : Branch n) (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hBase : p ∣ 2^b+1)
+    (hc : b.Coprime p) (hU : U ⊆ S) (hBaseU : ∀ q ∈ U, q ∣ 2^b+1) :
+    padicValNat p (padicValNat 2 n) + U.card ≤ S.card := by
+  let : Fact p.Prime := ⟨hp⟩
+  let j := padicValNat p (padicValNat 2 n)
+  have hx := (by decide : Even (2:ℕ)).pow_of_ne_zero hb.ne'
+  have hx3 := base_residue_three ((by decide : 2 ∣ 4).trans hb4)
+  obtain ⟨P,hCard,hP⟩ := noninitial_seed_primes hx hx3 hp hp2 hp3 hBase j
+  have hPS : P ⊆ S := by
+    intro q hq
+    obtain ⟨hqP,hq3,hqSeed,_⟩ := hP q hq
+    obtain ⟨hq2,hqSq⟩ := repeated_of_seed_residue_two h hb hb4 ha hc hp.ne_zero pow_padicValNat_dvd hqP hq3 hqSeed
+    exact (hS q).mpr ⟨hqP,hq2,hqSq⟩
+  have hDisjoint : Disjoint P U := disjoint_left.mpr fun q hq hu =>
+    (hP q hq).2.2.2 (hBaseU q hu)
+  have hh := card_le_card (union_subset hPS hU)
+  rw [card_union_of_disjoint hDisjoint,hCard] at hh
+  exact hh
+
+private theorem valuation_of_two_seed {a b p : ℕ}
+    (hb : 0 < b) (ha : a % (2*b) = b) (hp : p.Prime) (hp2 : p ≠ 2)
+    (hBase : p ∣ 2^b+1) (hc : b.Coprime p) :
+    padicValNat p (2^a+1) = padicValNat p (2^b+1) + padicValNat p a := by
+  let : Fact p.Prime := ⟨hp⟩
+  obtain ⟨m,hm⟩ := base_dvd_of_stratum ha
+  have hmOdd := odd_quotient_of_stratum hb ha hm
+  have hNoP : ¬ p ∣ (2:ℕ)^b := fun hd =>
+    hp.not_dvd_one ((Nat.dvd_add_iff_right hd).mpr hBase)
+  have hNoPb : ¬ p ∣ b := (hp.coprime_iff_not_dvd.mp hc.symm)
+  have hlte := padicValNat.pow_add_pow (x := (2:ℕ)^b) (y := 1)
+    (hp.odd_of_ne_two hp2) hBase hNoP hmOdd
+  rw [hm,pow_mul,padicValNat.mul hb.ne' (Odd.pos hmOdd).ne',
+    padicValNat.eq_zero_of_not_dvd hNoPb,zero_add]
+  simpa only [one_pow] using hlte
+
+/-- Exact supply balance for an odd prime which divides the initial seed. -/
+theorem fermat_seed_supply_balance {n b p : ℕ}
+    (h : Erdos1052.IsUnitaryPerfect n) (hb : 0 < b)
+    (ha : padicValNat 2 n % (2*b) = b) (hp : p.Prime) (hp2 : p ≠ 2)
+    (hBase : p ∣ 2^b+1) (hc : b.Coprime p) :
+    n.factorization p = padicValNat p (2^b+1) + padicValNat p (padicValNat 2 n) +
+      ∑ q ∈ n.primeFactors.erase 2, (component n q).factorization p := by
+  have h2m : 2 ∈ n.primeFactors :=
+    Nat.mem_primeFactors.mpr ⟨Nat.prime_two,two_dvd_of_isUnitaryPerfect h,h.2.ne'⟩
+  have h2p : (2 : ℕ).factorization p = 0 := Nat.factorization_eq_zero_of_not_dvd
+    (fun hd => hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hd))
+  calc
+    n.factorization p = (2*n).factorization p := by
+      rw [Nat.factorization_mul (by decide) h.2.ne',Finsupp.coe_add,Pi.add_apply,h2p,zero_add]
+    _ = _ := by
+      rw [← prod_eq_two_mul h, Nat.factorization_prod (fun _ _ => by positivity),
+        Finsupp.finsetSum_apply, ← Finset.add_sum_erase _ _ h2m]
+      unfold component
+      rw [Nat.factorization_def n Nat.prime_two,add_comm 1,
+        Nat.factorization_def _ hp,valuation_of_two_seed hb ha hp hp2 hBase hc]
+
+private theorem initial_seed_valuation_one {p b : ℕ} (hp : p.Prime)
+    (h1 : p ∣ 2^b+1) (h2 : ¬p^2 ∣ 2^b+1) : padicValNat p (2^b+1) = 1 := by
+  let : Fact p.Prime := ⟨hp⟩
+  have hnz : (2 : ℕ)^b+1 ≠ 0 := by positivity
+  have hLower := (padicValNat_dvd_iff_le hnz).mp (by simpa only [pow_one] using h1 :
+    p ^ 1 ∣ 2^b+1)
+  have hUpper := (not_congr (padicValNat_dvd_iff_le (p := p) (n := 2) hnz)).mp h2
+  omega
+
+/-- A seed occurring once in the Fermat number cannot supply more copies
+than its one initial copy and the remaining kernel slots. -/
+theorem odd_supply_from_kernel_capacity {n p b e : ℕ} {S U : Finset ℕ}
+    (h : Branch n) (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hBase : p ∣ 2^b+1)
+    (hBaseSq : ¬p^2 ∣ 2^b+1) (hc : b.Coprime p)
+    (hU : U ⊆ S) (hBaseU : ∀ q ∈ U, q ∣ 2^b+1) (hDemand : p^e ∣ n) :
+    e + U.card ≤ S.card + 1 +
+      ∑ q ∈ n.primeFactors.erase 2, (1+q^n.factorization q).factorization p := by
+  have hSlots := seed_repetition_consumes_kernel_slots h hb hb4 ha hS hp hp2 hp3 hBase hc hU hBaseU
+  have hBal := fermat_seed_supply_balance h.perfect hb ha hp hp2 hBase hc
+  rw [initial_seed_valuation_one hp hBase hBaseSq] at hBal
+  have hDemand' := (hp.pow_dvd_iff_le_factorization h.perfect.2.ne').mp hDemand
+  unfold component at hBal
+  omega
+
+theorem kernel_mem_of_forced_power {n p e : ℕ} {S : Finset ℕ}
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hp : p.Prime) (hp2 : p ≠ 2) (he : 2 ≤ e) (hd : p^e ∣ n) :
+    p ∈ S :=
+  (hS p).mpr ⟨hp,hp2,(Nat.pow_dvd_pow p he).trans hd⟩
+
+#print axioms thick_kernel_card_le_twenty
+#print axioms seed_repetition_consumes_kernel_slots
+#print axioms fermat_seed_supply_balance
+#print axioms odd_supply_from_kernel_capacity
+
+end Erdos1052FermatKernel

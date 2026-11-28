@@ -14,9 +14,9 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (two_dvd_of_isUnitaryPerfect)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1
   (one_add_pow_dvd_of_odd_mul)
 
-private def component (n z : ℕ) : ℕ := 1 + z ^ n.factorization z
+def component (n z : ℕ) : ℕ := 1 + z ^ n.factorization z
 
-private theorem component_dvd {n z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+theorem component_dvd {n z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (hz : z ∈ n.primeFactors) : component n z ∣ 2 * n := by
   rw [← prod_eq_two_mul h]
   exact dvd_prod_of_mem _ hz
@@ -108,7 +108,7 @@ private theorem simple_component {n s : ℕ} (h : Branch n)
   rw [hs.pow_dvd_iff_le_factorization h.perfect.2.ne'] at hsq
   exact ⟨hm,by simp [component,show n.factorization s = 1 by omega]⟩
 
-private theorem component_avoids_consumed_prime {n z q s : ℕ} (h : Branch n)
+theorem component_avoids_consumed_prime {n z q s : ℕ} (h : Branch n)
     (hz : z ∈ n.primeFactors) (hq : q.Prime) (hq2 : q ≠ 2) (hqLow : q < 1899)
     (hs : s.Prime) (hs2 : s ≠ 2) (hsD : s ∣ n) (hsLow : s < 1899)
     (hzs : z ≠ s) (hDiv : q ∣ 1+s) :
@@ -265,12 +265,18 @@ theorem forced_F10 {n : ℕ} (h : Branch n)
 theorem forced_F11 {n : ℕ} (h : Branch n)
     (hStratum : padicValNat 2 n % 4096 = 2048) :
     (319489 : ℕ) ^ 8 ∣ n ∧
-    (974849 : ℕ) ^ 8 ∣ n := by
-  refine ⟨?_, ?_⟩
+    (974849 : ℕ) ^ 8 ∣ n ∧
+    (167988556341760475137 : ℕ) ^ 4 ∣ n ∧
+    (3560841906445833920513 : ℕ) ^ 4 ∣ n := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · exact power_dvd_of_fermat_obstructions h prime_319489
       (by decide +kernel) (b := 2048) (by decide +kernel) hStratum [5, 37, 17] (by decide +kernel)
   · exact power_dvd_of_fermat_obstructions h prime_974849
       (by decide +kernel) (b := 2048) (by decide +kernel) hStratum [3, 13, 281] (by decide +kernel)
+  · exact power_dvd_of_fermat_obstructions h prime_167988556341760475137
+      (by decide +kernel) (b := 2048) (by decide +kernel) hStratum [17, 5] (by decide +kernel)
+  · exact power_dvd_of_fermat_obstructions h prime_3560841906445833920513
+      (by decide +kernel) (b := 2048) (by decide +kernel) hStratum [3, 5] (by decide +kernel)
 
 /-- Forced prime powers when the two-component exponent has v₂ = 12. -/
 theorem forced_F12 {n : ℕ} (h : Branch n)
@@ -279,8 +285,9 @@ theorem forced_F12 {n : ℕ} (h : Branch n)
     (26017793 : ℕ) ^ 4 ∣ n ∧
     (63766529 : ℕ) ^ 4 ∣ n ∧
     (190274191361 : ℕ) ^ 2 ∣ n ∧
-    (1256132134125569 : ℕ) ^ 2 ∣ n := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    (1256132134125569 : ℕ) ^ 2 ∣ n ∧
+    (568630647535356955169033410940867804839360742060818433 : ℕ) ^ 4 ∣ n := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact power_dvd_of_fermat_obstructions h prime_114689
       (by decide +kernel) (b := 4096) (by decide +kernel) hStratum [3] (by decide +kernel)
   · exact power_dvd_of_fermat_obstructions h prime_26017793
@@ -291,6 +298,25 @@ theorem forced_F12 {n : ℕ} (h : Branch n)
       (by decide +kernel) (b := 4096) (by decide +kernel) hStratum [3] (by decide +kernel)
   · exact power_dvd_of_fermat_obstructions h prime_1256132134125569
       (by decide +kernel) (b := 4096) (by decide +kernel) hStratum [3] (by decide +kernel)
+  · exact power_dvd_of_fermat_obstructions h prime_568630647535356955169033410940867804839360742060818433
+      (by decide +kernel) (b := 4096) (by decide +kernel) hStratum [3, 5] (by decide +kernel)
+
+/-- Forced prime powers when the two-component exponent has v₂ = 13. -/
+theorem forced_F13 {n : ℕ} (h : Branch n)
+    (hStratum : padicValNat 2 n % 16384 = 8192) :
+    (2710954639361 : ℕ) ^ 2 ∣ n ∧
+    (2663848877152141313 : ℕ) ^ 4 ∣ n ∧
+    (3603109844542291969 : ℕ) ^ 4 ∣ n ∧
+    (319546020820551643220672513 : ℕ) ^ 4 ∣ n := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact power_dvd_of_fermat_obstructions h prime_2710954639361
+      (by decide +kernel) (b := 8192) (by decide +kernel) hStratum [3] (by decide +kernel)
+  · exact power_dvd_of_fermat_obstructions h prime_2663848877152141313
+      (by decide +kernel) (b := 8192) (by decide +kernel) hStratum [3, 5] (by decide +kernel)
+  · exact power_dvd_of_fermat_obstructions h prime_3603109844542291969
+      (by decide +kernel) (b := 8192) (by decide +kernel) hStratum [5, 17] (by decide +kernel)
+  · exact power_dvd_of_fermat_obstructions h prime_319546020820551643220672513
+      (by decide +kernel) (b := 8192) (by decide +kernel) hStratum [3, 5] (by decide +kernel)
 
 #print axioms forced_F7
 #print axioms forced_F8
@@ -298,6 +324,7 @@ theorem forced_F12 {n : ℕ} (h : Branch n)
 #print axioms forced_F10
 #print axioms forced_F11
 #print axioms forced_F12
+#print axioms forced_F13
 #print axioms admissible_kernel_prime_bound
 #print axioms branch_of_admissible
 #print axioms force_next_power_two
