@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.Nullstellensatz
 import Erdos101PolynomialCoordinates
+import Erdos101SixAnchorCodes
 import FormalConjecturesForMathlib.Geometry.«2d»
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Localization.FractionRing
@@ -225,23 +226,30 @@ open Finset
 
 variable {V : Type*} [DecidableEq V]
 
+private theorem finite_witness_support_count {N K M : ℕ} (U : Finset V) (W : Fin N → Finset V)
+    (hW : ∀ i, (W i).card ≤ M)
+    (hMultiplicity : ∀ a ∈ U, K ≤ ((univ : Finset (Fin N)).filter (fun i => a ∈ W i)).card) :
+    U.card * K ≤ N * M := by
+  let R (a : V) (i : Fin N) := a ∈ W i
+  have hLower (a : V) (ha : a ∈ U) : K ≤ (univ.bipartiteAbove R a).card :=
+    hMultiplicity a ha
+  have hUpper (i : Fin N) (_hi : i ∈ (univ : Finset (Fin N))) :
+      (U.bipartiteBelow R i).card ≤ M := by
+    apply (card_le_card (t := W i) ?_).trans (hW i)
+    intro a ha
+    exact (mem_filter.mp ha).2
+  have h := Finset.card_nsmul_le_card_nsmul (R := ℕ) (s := U) (t := univ) R hLower hUpper
+  simp only [nsmul_eq_mul,card_univ,Fintype.card_fin] at h
+  change U.card * K ≤ N * M at h
+  exact h
+
 /-- If an anchor appears at least three times among four small witnesses,
 there are at most five anchors in total. -/
 theorem at_most_five_anchors (U : Finset V) (W : Fin 4 → Finset V)
     (hW : ∀ i, (W i).card ≤ 4)
     (hMultiplicity : ∀ a ∈ U, 3 ≤ ((univ : Finset (Fin 4)).filter (fun i => a ∈ W i)).card) :
     U.card ≤ 5 := by
-  let R (a : V) (i : Fin 4) := a ∈ W i
-  have hLower (a : V) (ha : a ∈ U) : 3 ≤ (univ.bipartiteAbove R a).card :=
-    hMultiplicity a ha
-  have hUpper (i : Fin 4) (_hi : i ∈ (univ : Finset (Fin 4))) :
-      (U.bipartiteBelow R i).card ≤ 4 := by
-    apply (card_le_card (t := W i) ?_).trans (hW i)
-    intro a ha
-    exact (mem_filter.mp ha).2
-  have h := Finset.card_nsmul_le_card_nsmul (R := ℕ) (s := U) (t := univ) R hLower hUpper
-  simp only [nsmul_eq_mul, card_univ, Fintype.card_fin] at h
-  change U.card * 3 ≤ 16 at h
+  have h := finite_witness_support_count U W hW hMultiplicity
   omega
 
 /-- Four witnesses using two secants each, with no shared secant, need
@@ -269,17 +277,16 @@ theorem four_disjoint_secant_pairs_need_five (U : Finset V) (L : Fin 4 → Finse
 end FiniteWitnesses
 
 open EuclideanGeometry in
-/-- If every four-point line is an anchor secant, count it by an unordered
-pair of anchors. -/
-theorem count_of_anchor_secants (T B : Finset ℝ²)
-    (hSecant : ∀ ℓ ∈ linesWithPointsFor 4 (T : Set ℝ²),
+/-- A family of anchor secants is bounded by the unordered anchor pairs. -/
+private theorem count_of_secant_subset (B : Finset ℝ²) (L : Set (AffineSubspace ℝ ℝ²))
+    (hSecant : ∀ ℓ ∈ L,
       ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ ℓ = line[ℝ,a,b]) :
-    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2 := by
+    L.ncard ≤ B.card.choose 2 := by
   classical
   let src := B.powersetCard 2
   let spanPair (p : Finset ℝ²) := affineSpan ℝ (p : Set ℝ²)
   let dst := src.image spanPair
-  have hIn : linesWithPointsFor 4 (T : Set ℝ²) ⊆ (dst : Set (AffineSubspace ℝ ℝ²)) := by
+  have hIn : L ⊆ (dst : Set (AffineSubspace ℝ ℝ²)) := by
     intro ℓ hℓ
     obtain ⟨a, ha, b, hb, hab, hLine⟩ := hSecant ℓ hℓ
     change ℓ ∈ dst
@@ -294,6 +301,14 @@ theorem count_of_anchor_secants (T B : Finset ℝ²)
     _ = dst.card := Set.ncard_coe_finset dst
     _ ≤ src.card := Finset.card_image_le
     _ = _ := Finset.card_powersetCard 2 B
+
+open EuclideanGeometry in
+/-- If every four-point line is an anchor secant, count it by an unordered pair of anchors. -/
+theorem count_of_anchor_secants (T B : Finset ℝ²)
+    (hSecant : ∀ ℓ ∈ linesWithPointsFor 4 (T : Set ℝ²),
+      ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ ℓ = line[ℝ,a,b]) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2 :=
+  count_of_secant_subset B (linesWithPointsFor 4 (T : Set ℝ²)) hSecant
 
 
 open EuclideanGeometry
@@ -808,18 +823,18 @@ private theorem exclusive_anchor_impossible {B : Finset ℝ²} (hInd : AnchorSpe
     have hD := (line_iff_determinant hqr).mpr ((witness_determinant_iff hq hr hdRep).mp h2)
     exact hNoSecant c hc d hd hcd (line_through_distinct hqr hcd hC hD).symm
 
-private theorem anchor_multiplicity {B : Finset ℝ²} (hInd : AnchorSpecialization B)
-    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 4 ↪ ℝ²) (W : Fin 4 → Witness ℝ²)
+private theorem anchor_multiplicity {N : ℕ} {B : Finset ℝ²} (hInd : AnchorSpecialization B)
+    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin N ↪ ℝ²) (W : Fin N → Witness ℝ²)
     (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
     (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
     (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c])
-    {a : ℝ²} {i : Fin 4} (ha : a ∈ (W i).support) :
-    3 ≤ ((univ : Finset (Fin 4)).filter (fun j => a ∈ (W j).support)).card := by
-  let present := (univ : Finset (Fin 4)).filter fun j => a ∈ (W j).support
-  let absent := (univ : Finset (Fin 4)).filter fun j => a ∉ (W j).support
-  change 3 ≤ present.card
+    {a : ℝ²} {i : Fin N} (ha : a ∈ (W i).support) :
+    N-1 ≤ ((univ : Finset (Fin N)).filter (fun j => a ∈ (W j).support)).card := by
+  let present := (univ : Finset (Fin N)).filter fun j => a ∈ (W j).support
+  let absent := (univ : Finset (Fin N)).filter fun j => a ∉ (W j).support
+  change N-1 ≤ present.card
   by_contra! hFew
-  have hTotal := card_filter_add_card_filter_not (s := (univ : Finset (Fin 4)))
+  have hTotal := card_filter_add_card_filter_not (s := (univ : Finset (Fin N)))
     (fun j => a ∈ (W j).support)
   change present.card + absent.card = univ.card at hTotal
   rw [card_univ, Fintype.card_fin] at hTotal
@@ -839,13 +854,13 @@ private def Witness.map {V X : Type*} (f : V ↪ X) : Witness V → Witness X
   | .anchor a => .anchor (f a)
   | .intersection a b c d => .intersection (f a) (f b) (f c) (f d)
 
-private def pairEmbedding (F : Fin 5 ↪ ℝ²) : Finset (Fin 5) ↪ Finset ℝ² :=
+private def pairEmbedding {V : Type*} (F : V ↪ ℝ²) : Finset V ↪ Finset ℝ² :=
   (Finset.mapEmbedding F).toEmbedding
 
-@[simp] private theorem pairEmbedding_apply (F : Fin 5 ↪ ℝ²) (e : Finset (Fin 5)) :
+@[simp] private theorem pairEmbedding_apply {V : Type*} (F : V ↪ ℝ²) (e : Finset V) :
     pairEmbedding F e = e.map F := rfl
 
-private theorem Witness.secants_map (w : Witness (Fin 5)) (F : Fin 5 ↪ ℝ²) :
+private theorem Witness.secants_map {V : Type*} [DecidableEq V] (w : Witness V) (F : V ↪ ℝ²) :
     (w.map F).secants = w.secants.map (pairEmbedding F) := by
   cases w <;> simp [Witness.map, Witness.secants, map_insert]
 
@@ -854,11 +869,15 @@ private theorem Witness.mapped_support_subset (w : Witness (Fin 5)) (F : Fin 5 �
     (w.map F).support ⊆ B := by
   cases w <;> simp [Witness.map, Witness.support, insert_subset_iff, hF]
 
-private theorem matching_code_exists {U : Finset ℝ²} (F : Fin 5 ↪ ℝ²)
+private theorem intersection_code_exists {N K : ℕ} {U : Finset ℝ²}
+    (code : Fin K → Witness (Fin N))
+    (hCover : ∀ a b c d : Fin N, a ≠ b → c ≠ d → Disjoint ({a,b} : Finset (Fin N)) {c,d} →
+      ∃ r : Fin K, (code r).secants = {{a,b},{c,d}})
+    (F : Fin N ↪ ℝ²)
     (hOnto : ∀ a ∈ U, ∃ i, F i = a) {a b c d p : ℝ²}
     (hW : (Witness.intersection a b c d).support ⊆ U)
     (hRep : (Witness.intersection a b c d).Rep p) :
-    ∃ r : Fin 15, ((matchingWitness r).map F).secants =
+    ∃ r : Fin K, ((code r).map F).secants =
       (Witness.intersection a b c d).secants := by
   have ha : a ∈ U := hW (by simp [Witness.support])
   have hb : b ∈ U := hW (by simp [Witness.support])
@@ -871,52 +890,59 @@ private theorem matching_code_exists {U : Finset ℝ²} (F : Fin 5 ↪ ℝ²)
   obtain ⟨hij, hkl, hDisj, -, -, -⟩ := hRep
   have hDisj' := (Finset.disjoint_map (s := {i,j}) (t := {k,l}) F).mp
     (by simpa [map_insert] using hDisj)
-  obtain ⟨r, hs⟩ := matching_cover i j k l (fun h => hij (congrArg F h))
+  obtain ⟨r, hs⟩ := hCover i j k l (fun h => hij (congrArg F h))
     (fun h => hkl (congrArg F h)) hDisj'
   refine ⟨r, ?_⟩
   rw [Witness.secants_map, hs]
   simp [Witness.secants, map_insert]
 
+private theorem matching_code_exists {U : Finset ℝ²} (F : Fin 5 ↪ ℝ²)
+    (hOnto : ∀ a ∈ U, ∃ i, F i = a) {a b c d p : ℝ²}
+    (hW : (Witness.intersection a b c d).support ⊆ U)
+    (hRep : (Witness.intersection a b c d).Rep p) :
+    ∃ r : Fin 15, ((matchingWitness r).map F).secants =
+      (Witness.intersection a b c d).secants :=
+  intersection_code_exists matchingWitness matching_cover F hOnto hW hRep
+
+private theorem intersection_rep_of_same_secants {B : Finset ℝ²} (hInd : AnchorSpecialization B)
+    {w : Witness ℝ²} {p a b c d : ℝ²} (hRep : w.Rep p) (hWB : w.support ⊆ B)
+    (hab : a ≠ b) (hcd : c ≠ d) (hDisj : Disjoint ({a,b} : Finset ℝ²) {c,d})
+    (hSame : (Witness.intersection a b c d).secants = w.secants) :
+    (Witness.intersection a b c d).Rep p := by
+  have hFirst : ({a,b} : Finset ℝ²) ∈ w.secants := by
+    rw [← hSame]
+    simp [Witness.secants]
+  have hSecond : ({c,d} : Finset ℝ²) ∈ w.secants := by
+    rw [← hSame]
+    simp [Witness.secants]
+  obtain ⟨_,hFirstSupport,hPa⟩ := Witness.secant_spec hRep hFirst
+  obtain ⟨_,hSecondSupport,hPc⟩ := Witness.secant_spec hRep hSecond
+  have hac : a ≠ c := fun he =>
+    disjoint_left.mp hDisj (show a ∈ ({a,b} : Finset ℝ²) by simp) (by simp [he])
+  have hbc : b ≠ c := fun he =>
+    disjoint_left.mp hDisj (show b ∈ ({a,b} : Finset ℝ²) by simp) (by simp [he])
+  have hLines : line[ℝ,a,b] ≠ line[ℝ,c,d] := by
+    intro hEq
+    have hOn : c ∈ line[ℝ,a,b] := hEq.symm ▸ left_mem_affineSpan_pair ℝ c d
+    have hDet := (line_iff_value hab).mp hOn
+    apply locally_noncollinear hInd (hWB (hFirstSupport (by simp)))
+      (hWB (hFirstSupport (by simp))) (hWB (hSecondSupport (by simp))) hab hac hbc
+    simpa only [determinant,lineValue,liftPlane,liftPoint,mul_one] using hDet
+  rw [span_pair_coe] at hPa hPc
+  exact ⟨hab,hcd,hDisj,hLines,hPa,hPc⟩
+
 private theorem matching_mapped_rep {B : Finset ℝ²} (hInd : AnchorSpecialization B)
-    (F : Fin 5 ↪ ℝ²) (hF : ∀ i, F i ∈ B) (r : Fin 15)
-    {w : Witness ℝ²} {p : ℝ²} (hRep : w.Rep p)
+    (F : Fin 5 ↪ ℝ²) (r : Fin 15)
+    {w : Witness ℝ²} {p : ℝ²} (hRep : w.Rep p) (hWB : w.support ⊆ B)
     (hSame : ((matchingWitness r).map F).secants = w.secants) :
     ((matchingWitness r).map F).Rep p := by
   rcases hLabels : matchingLabels r with ⟨a,b,c,d⟩
   have hValid := matching_valid r
   rw [hLabels] at hValid
-  obtain ⟨hab, hcd, hDisj, -⟩ := hValid
-  simp only [matchingWitness, hLabels, Witness.map] at hSame ⊢
-  have hAb : F a ≠ F b := F.injective.ne hab
-  have hCd : F c ≠ F d := F.injective.ne hcd
-  have hDisjF : Disjoint ({F a, F b} : Finset ℝ²) {F c, F d} := by
-    simpa [map_insert] using (Finset.disjoint_map F).mpr hDisj
-  have hCross (i : Fin 5) (hi : i = a ∨ i = b) :
-      F i ≠ F c := by
-    intro he
-    have hLeft : F i ∈ ({F a,F b} : Finset ℝ²) := by
-      rcases hi with hi | hi
-      · exact mem_insert.mpr (Or.inl (congrArg F hi))
-      · exact mem_insert.mpr (Or.inr (mem_singleton.mpr (congrArg F hi)))
-    have hRight : F i ∈ ({F c,F d} : Finset ℝ²) := mem_insert.mpr (Or.inl he)
-    exact disjoint_left.mp hDisjF hLeft hRight
-  have hLines : line[ℝ,F a,F b] ≠ line[ℝ,F c,F d] := by
-    intro hEq
-    have hOn : F c ∈ line[ℝ,F a,F b] := hEq.symm ▸ left_mem_affineSpan_pair ℝ (F c) (F d)
-    have hDet := (line_iff_value hAb).mp hOn
-    apply locally_noncollinear hInd (hF a) (hF b) (hF c) hAb
-      (hCross a (Or.inl rfl)) (hCross b (Or.inr rfl))
-    simpa only [determinant, lineValue, liftPlane, liftPoint, mul_one] using hDet
-  have hFirst : ({F a, F b} : Finset ℝ²) ∈ w.secants := by
-    rw [← hSame]
-    simp [Witness.secants]
-  have hSecond : ({F c, F d} : Finset ℝ²) ∈ w.secants := by
-    rw [← hSame]
-    simp [Witness.secants]
-  have hPa := (Witness.secant_spec hRep hFirst).2.2
-  have hPc := (Witness.secant_spec hRep hSecond).2.2
-  rw [span_pair_coe] at hPa hPc
-  exact ⟨hAb, hCd, hDisjF, hLines, hPa, hPc⟩
+  obtain ⟨hab,hcd,hDisj,-⟩ := hValid
+  simp only [matchingWitness,hLabels,Witness.map] at hSame ⊢
+  exact intersection_rep_of_same_secants hInd hRep hWB (F.injective.ne hab) (F.injective.ne hcd)
+    (by simpa [map_insert] using (Finset.disjoint_map F).mpr hDisj) hSame
 
 private noncomputable def realSample (F : Fin 5 ↪ ℝ²) (p : ℝ²) : ℝ :=
   extendSpecialization F (fun z => (parabolaSampleParameters z.1 : ℝ)) (p, 0)
@@ -984,7 +1010,7 @@ private theorem five_anchor_matches_impossible {B U : Finset ℝ²} (hInd : Anch
   have hMB (l : Fin 4) : (M l).support ⊆ B :=
     (matchingWitness (code l)).mapped_support_subset F (fun m => hUB (hFU m))
   have hMP (l : Fin 4) : (M l).Rep (P l) :=
-    matching_mapped_rep hInd F (fun m => hUB (hFU m)) (code l) (hRep l) (hCode l)
+    matching_mapped_rep hInd F (code l) (hRep l) ((hWU l).trans hUB) (hCode l)
   have hBase := (witness_determinant_iff (hMP i') (hMP j') (hMP k')).mpr (hCol i' j' k')
   have hSpecial := hInd.to_parabola (hMB i') (hMB j') (hMB k') hBase (realSample F)
   dsimp [M] at hSpecial
@@ -995,12 +1021,16 @@ private theorem five_anchor_matches_impossible {B U : Finset ℝ²} (hInd : Anch
 
 
 
-private theorem nonsecant_four_line_impossible {B : Finset ℝ²} (hInd : AnchorSpecialization B)
-    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 4 ↪ ℝ²) (W : Fin 4 → Witness ℝ²)
+private theorem nonsecant_witness_properties {N : ℕ} {B : Finset ℝ²} (hN : 3 ≤ N) (hInd : AnchorSpecialization B)
+    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin N ↪ ℝ²) (W : Fin N → Witness ℝ²)
     (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
     (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
-    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) : False := by
-  have hForbidden (i j : Fin 4) (hij : i ≠ j) {E : Finset ℝ²}
+    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) :
+    (∀ i j, i ≠ j → Disjoint (W i).secants (W j).secants) ∧
+    (∀ {a : ℝ²} {i : Fin N}, a ∈ (W i).support →
+      N-1 ≤ ((univ : Finset (Fin N)).filter (fun j => a ∈ (W j).support)).card) ∧
+    (∀ i, ∃ a b c d, W i = .intersection a b c d) := by
+  have hForbidden (i j : Fin N) (hij : i ≠ j) {E : Finset ℝ²}
       (hEB : E ⊆ B) (hE : E.card = 2)
       (hp : P i ∈ affineSpan ℝ (E : Set ℝ²)) (hq : P j ∈ affineSpan ℝ (E : Set ℝ²)) :
       False := by
@@ -1008,18 +1038,18 @@ private theorem nonsecant_four_line_impossible {B : Finset ℝ²} (hInd : Anchor
     rw [span_pair_coe] at hp hq
     exact hNoSecant a (hEB (by simp)) b (hEB (by simp)) hab
       ((hLine i j hij).symm.trans (line_through_distinct hab (P.injective.ne hij) hp hq))
-  have hDisj (i j : Fin 4) (hij : i ≠ j) : Disjoint (W i).secants (W j).secants := by
+  have hDisj (i j : Fin N) (hij : i ≠ j) : Disjoint (W i).secants (W j).secants := by
     apply disjoint_left.mpr
     intro E hi hj
     obtain ⟨hE, hSub, hp⟩ := Witness.secant_spec (hRep i) hi
     exact hForbidden i j hij (hSub.trans (hWB i)) hE hp (Witness.secant_spec (hRep j) hj).2.2
-  have hMany {a : ℝ²} {i : Fin 4} (ha : a ∈ (W i).support) :
-      3 ≤ ((univ : Finset (Fin 4)).filter (fun j => a ∈ (W j).support)).card :=
+  have hMany {a : ℝ²} {i : Fin N} (ha : a ∈ (W i).support) :
+      N-1 ≤ ((univ : Finset (Fin N)).filter (fun j => a ∈ (W j).support)).card :=
     anchor_multiplicity hInd P W hRep hWB hOn hLine hNoSecant ha
-  have hNotAnchor (i : Fin 4) (a : ℝ²) (haW : W i = .anchor a) : False := by
+  have hNotAnchor (i : Fin N) (a : ℝ²) (haW : W i = .anchor a) : False := by
     have ha : a ∈ (W i).support := by simp [haW, Witness.support]
-    let members := (univ : Finset (Fin 4)).filter (fun j => a ∈ (W j).support)
-    have hm : 3 ≤ members.card := hMany ha
+    let members := (univ : Finset (Fin N)).filter (fun j => a ∈ (W j).support)
+    have hm : N-1 ≤ members.card := hMany ha
     have hi : i ∈ members := mem_filter.mpr ⟨mem_univ _, ha⟩
     have hPos : 0 < (members.erase i).card := by
       rw [card_erase_of_mem hi]
@@ -1035,10 +1065,19 @@ private theorem nonsecant_four_line_impossible {B : Finset ℝ²} (hInd : Anchor
         rw [hAeq]
         exact subset_affineSpan ℝ _ haE
       exact hForbidden i j hji.symm (hSub.trans (hWB j)) hSize hiOn hjOn
-  have hCross (i : Fin 4) : ∃ a b c d, W i = .intersection a b c d := by
+  have hCross (i : Fin N) : ∃ a b c d, W i = .intersection a b c d := by
     cases e : W i with
     | anchor a => exact (hNotAnchor i a e).elim
     | intersection a b c d => exact ⟨a,b,c,d,rfl⟩
+  exact ⟨hDisj, @hMany, hCross⟩
+
+private theorem nonsecant_four_line_impossible {B : Finset ℝ²} (hInd : AnchorSpecialization B)
+    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 4 ↪ ℝ²) (W : Fin 4 → Witness ℝ²)
+    (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
+    (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
+    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) : False := by
+  obtain ⟨hDisj,hMany,hCross⟩ :=
+    nonsecant_witness_properties (by decide) hInd P W hRep hWB hOn hLine hNoSecant
   let U := (univ : Finset (Fin 4)).biUnion (fun i => (W i).support)
   have hWU (i : Fin 4) : (W i).support ⊆ U :=
     fun _ hx => mem_biUnion.mpr ⟨i, mem_univ _, hx⟩
@@ -1930,5 +1969,186 @@ theorem exists_integer_anchor_set (n : ℕ) :
 #print axioms determinant_generic_anchor_sparsity
 #print axioms integer_anchor_singleton_coordinate_dependence
 #print axioms exists_integer_anchor_set
+
+
+private theorem Witness.map_support {V : Type*} [DecidableEq V] (F : V ↪ ℝ²) (w : Witness V) :
+    (w.map F).support = w.support.map F := by
+  cases w <;> simp [Witness.map,Witness.support,map_insert]
+
+private theorem Witness.secants_union_eq_support {V : Type*} [DecidableEq V]
+    {w : Witness V} (h : ∃ a b c d, w = .intersection a b c d) :
+    w.secants.biUnion id = w.support := by
+  obtain ⟨a,b,c,d,rfl⟩ := h
+  ext x
+  simp [Witness.secants,Witness.support]
+  tauto
+
+private theorem support_has_peer (Q : Fin 3 → Prop) [DecidablePred Q]
+    (hCount : ∀ i, Q i → 2 ≤ ((univ : Finset (Fin 3)).filter Q).card) :
+    (Q 0 → Q 1 ∨ Q 2) ∧ (Q 1 → Q 0 ∨ Q 2) ∧ (Q 2 → Q 0 ∨ Q 1) := by
+  have no_singleton (i : Fin 3) (hi : Q i) (hOnly : ∀ j, Q j → j = i) : False := by
+    have hSub : ((univ : Finset (Fin 3)).filter Q) ⊆ {i} := by
+      intro j hj
+      rw [mem_singleton]
+      exact hOnly j (mem_filter.mp hj).2
+    have hSize := card_le_card hSub
+    rw [card_singleton] at hSize
+    have hh := hCount i hi
+    omega
+  refine ⟨?_,?_,?_⟩
+  all_goals
+    intro hi
+    by_contra! h
+    apply no_singleton _ hi
+    intro j hj
+    fin_cases j <;> first | rfl | exact (h.1 hj).elim | exact (h.2 hj).elim
+
+private theorem Witness.eval_at_six_sample (w : Witness (Fin 6)) (F : Fin 6 ↪ ℝ²) :
+    (w.map F).eval (extendSpecialization F (fun z => (sixAnchorSample z : ℝ))) =
+      mapPoint (Int.castRingHom ℝ) (w.eval sixAnchorSample) := by
+  have he : (fun z : Fin 6 × Fin 2 =>
+       extendSpecialization F (fun w => (sixAnchorSample w : ℝ)) (F z.1,z.2)) =
+      (Int.castRingHom ℝ) ∘ sixAnchorSample := by
+    funext z
+    rcases z with ⟨i,j⟩
+    simp
+  rw [labelled_witness_eval,he,Witness.map_eval]
+  rfl
+
+private theorem nonsecant_three_line_impossible {B : Finset ℝ²} (hSpec : DeterminantsSpecialize B)
+    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 3 ↪ ℝ²) (W : Fin 3 → Witness ℝ²)
+    (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
+    (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
+    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) : False := by
+  obtain ⟨hDisjoint,hMany,hCross⟩ :=
+    nonsecant_witness_properties (by decide) hSpec.specialization P W hRep hWB hOn hLine hNoSecant
+  let U := (univ : Finset (Fin 3)).biUnion (fun i => (W i).support)
+  have hWU (i : Fin 3) : (W i).support ⊆ U :=
+    fun _ hx => mem_biUnion.mpr ⟨i,mem_univ _,hx⟩
+  have hU : U.card ≤ 6 := by
+    have hCount := finite_witness_support_count (K := 2) U (fun i => (W i).support)
+      (fun i => (W i).support_card_le) (fun a ha => by
+        obtain ⟨i,_,hi⟩ := mem_biUnion.mp ha
+        exact hMany hi)
+    omega
+  obtain ⟨U₆,hSub,hCard⟩ := Infinite.exists_superset_card_eq U 6 hU
+  let eq := (U₆.equivFinOfCardEq hCard).symm
+  let F : Fin 6 ↪ ℝ² := ⟨fun i => (eq i).val,Subtype.val_injective.comp eq.injective⟩
+  have hOnto (a : ℝ²) (ha : a ∈ U) : ∃ i, F i = a :=
+    ⟨eq.symm ⟨a,hSub ha⟩,congrArg Subtype.val (eq.apply_symm_apply ⟨a,hSub ha⟩)⟩
+  have hex (i : Fin 3) : ∃ r : Fin 45, ((sixMatching r).map F).secants = (W i).secants := by
+    obtain ⟨a,b,c,d,he⟩ := hCross i
+    have hp := hRep i
+    have hs := hWU i
+    rw [he] at hp hs ⊢
+    exact intersection_code_exists sixMatching six_matching_cover F hOnto hs hp
+  choose code hCode using hex
+  let M (i : Fin 3) := (sixMatching (code i)).map F
+  have hMForm (i : Fin 3) : ∃ a b c d, M i = .intersection a b c d := by
+    rcases hl : sixMatchingLabels (code i) with ⟨a,b,c,d⟩
+    exact ⟨F a,F b,F c,F d,by simp [M,sixMatching,hl,Witness.map]⟩
+  have hMS (i : Fin 3) : (M i).support = (W i).support := by
+    rw [← Witness.secants_union_eq_support (hMForm i),
+      ← Witness.secants_union_eq_support (hCross i)]
+    exact congrArg (fun s => s.biUnion id) (hCode i)
+  have hMD (i j : Fin 3) (hij : i ≠ j) :
+      Disjoint (sixMatching (code i)).secants (sixMatching (code j)).secants := by
+    apply (Finset.disjoint_map (pairEmbedding F)).mp
+    rw [← Witness.secants_map,← Witness.secants_map,hCode i,hCode j]
+    exact hDisjoint i j hij
+  have hPresent (z : Fin 6) (i : Fin 3) :
+      z ∈ (sixMatching (code i)).support ↔ F z ∈ (W i).support := by
+    rw [← hMS i]
+    change z ∈ (sixMatching (code i)).support ↔
+      F z ∈ ((sixMatching (code i)).map F).support
+    rw [Witness.map_support,mem_map']
+  have hComp : mutuallySupported (code 0) (code 1) (code 2) := by
+    refine ⟨hMD 0 1 (by decide),hMD 0 2 (by decide),hMD 1 2 (by decide),fun z => ?_⟩
+    apply support_has_peer (fun i => z ∈ (sixMatching (code i)).support)
+    intro i hi
+    have hFilter : ((univ : Finset (Fin 3)).filter
+        (fun j => z ∈ (sixMatching (code j)).support)) =
+        univ.filter (fun j => F z ∈ (W j).support) := by
+      ext j
+      simp only [mem_filter,mem_univ,true_and]
+      exact hPresent z j
+    rw [hFilter]
+    exact hMany ((hPresent z i).mp hi)
+  have hRow := six_matching_sample (code 0)
+  unfold sampleRow at hRow
+  have hDet := hRow (code 1) (code 2) hComp
+  have hMP (i : Fin 3) : (M i).Rep (P i) := by
+    rcases hl : sixMatchingLabels (code i) with ⟨a,b,c,d⟩
+    have hValid := six_matching_valid (code i)
+    rw [hl] at hValid
+    obtain ⟨hab,hcd,hD⟩ := hValid
+    have hs := hCode i
+    simp only [M,sixMatching,hl,Witness.map] at hs ⊢
+    exact intersection_rep_of_same_secants hSpec.specialization (hRep i) (hWB i)
+      (F.injective.ne hab) (F.injective.ne hcd)
+      (by simpa [map_insert] using (Finset.disjoint_map F).mpr hD) hs
+  have hCol : affineDeterminant (coordinates (P 0)) (coordinates (P 1)) (coordinates (P 2)) = 0 :=
+    (line_iff_determinant (P.injective.ne (by decide : (0 : Fin 3) ≠ 1))).mp
+      (by rw [hLine 0 1 (by decide)]; exact hOn 2)
+  have hBase := (witness_determinant_iff (hMP 0) (hMP 1) (hMP 2)).mpr hCol
+  have hMB (i : Fin 3) : (M i).support ⊆ B := by rw [hMS]; exact hWB i
+  have hSpecial := hSpec (hMB 0) (hMB 1) (hMB 2) hBase
+    (extendSpecialization F (fun z => (sixAnchorSample z : ℝ)))
+  dsimp [M] at hSpecial
+  rw [Witness.eval_at_six_sample,Witness.eval_at_six_sample,Witness.eval_at_six_sample,
+    ← map_determinant] at hSpecial
+  exact hDet (Int.cast_injective (α := ℝ)
+    (by simpa only [Int.coe_castRingHom,Int.cast_zero] using hSpecial))
+
+/-- Any three distinct collinear generated points lie on an anchor
+secant when the anchors have determinant-generic plane coordinates. -/
+theorem determinant_generic_three_collinear_on_anchor_secant (T B : Finset ℝ²)
+    (hSpec : DeterminantsSpecialize B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    {a b c : ℝ²} (ha : a ∈ T) (hb : b ∈ T) (hc : c ∈ T)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hCol : c ∈ line[ℝ,a,b]) :
+    ∃ x ∈ B, ∃ y ∈ B, x ≠ y ∧ line[ℝ,a,b] = line[ℝ,x,y] := by
+  by_contra! hNo
+  let coords : Fin 3 → ℝ² := ![a,b,c]
+  have hInj : Function.Injective coords := by
+    intro i j h
+    fin_cases i <;> fin_cases j <;>
+      (first | rfl | exact (hab h).elim | exact (hac h).elim | exact (hbc h).elim |
+       exact (hab h.symm).elim | exact (hac h.symm).elim | exact (hbc h.symm).elim)
+  let P : Fin 3 ↪ ℝ² := ⟨coords,hInj⟩
+  have hMem (i : Fin 3) : P i ∈ T := by fin_cases i <;> assumption
+  have hOn (i : Fin 3) : P i ∈ line[ℝ,a,b] := by
+    fin_cases i
+    · exact left_mem_affineSpan_pair ℝ a b
+    · exact right_mem_affineSpan_pair ℝ a b
+    · exact hCol
+  have hLine (i j : Fin 3) (hij : i ≠ j) : line[ℝ,P i,P j] = line[ℝ,a,b] :=
+    line_through_distinct hab (P.injective.ne hij) (hOn i) (hOn j)
+  have hRaw (i : Fin 3) : ∃ w : Witness ℝ², w.support ⊆ B ∧ w.Rep (P i) :=
+    witness_of_generation (hGenerated (P i) (hMem i))
+  choose W hWB hRep using hRaw
+  exact nonsecant_three_line_impossible hSpec P W hRep hWB hOn hLine hNo
+
+/-- The family of lines containing at least three generated points has at most
+one member for each unordered pair of anchors. -/
+theorem determinant_generic_three_line_bound (T B : Finset ℝ²)
+    (hSpec : DeterminantsSpecialize B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (L : Set (AffineSubspace ℝ ℝ²))
+    (hThree : ∀ ℓ ∈ L, ∃ a ∈ T, ∃ b ∈ T, ∃ c ∈ T,
+      a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ ℓ = line[ℝ,a,b] ∧ c ∈ ℓ) :
+    L.ncard ≤ B.card.choose 2 := by
+  apply count_of_secant_subset
+  intro ℓ hℓ
+  obtain ⟨a,ha,b,hb,c,hc,hab,hac,hbc,rfl,hcLine⟩ := hThree ℓ hℓ
+  exact determinant_generic_three_collinear_on_anchor_secant T B hSpec hGenerated
+    ha hb hc hab hac hbc hcLine
+
+#print axioms determinant_generic_three_line_bound
+#print axioms determinant_generic_three_collinear_on_anchor_secant
 
 end Erdos101GenericAnchors

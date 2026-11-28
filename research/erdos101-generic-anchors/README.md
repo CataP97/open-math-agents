@@ -260,3 +260,37 @@ Lean checks `exists_integer_anchor_set`,
 `determinant_generic_anchor_bound` and
 `determinant_generic_anchor_sparsity` in
 [ParabolaAnchorBound.lean](ParabolaAnchorBound.lean).
+
+## Three-point lines with unconstrained plane specialization
+
+For anchors satisfying `DeterminantsSpecialize`, every line containing
+three distinct generated points is an anchor secant. Consequently the
+whole family of lines with at least three points has cardinality at most
+$\binom{|B|}{2}$. The integer-coordinate anchor sets above meet the
+hypothesis.
+
+Suppose three points on a nonsecant line have witnesses. Any anchor used
+by exactly one can be moved while the other two points stay fixed.
+The moving-anchor argument forces the line to be an anchor secant.
+Thus each used anchor occurs at least twice, and none of the witnesses
+can be an anchor point. The witnesses use six distinct secants with
+at most six anchor labels.
+
+The six sample points are $(0,0),(1,0),(0,1),(-2,-1),(1,-2),(3,-3)$.
+For every eligible triple of intersection witnesses, its homogeneous
+collinearity determinant at these points is nonzero. The finite check
+uses all 45 matchings of two disjoint pairs on six labels. It imposes
+pairwise disjointness of the three sets of secants and requires every
+used label to occur in at least two witnesses. When there are fewer
+than six anchors, unused labels fill out the certificate.
+
+The plane specialization condition makes a vanishing determinant at the
+actual anchors persist at the integer sample, which contradicts the
+certificate. The proof uses arbitrary plane coordinates for this step.
+It applies to the fixed integer-anchor constructions and leaves the
+unrestricted dependent-anchor case of H2 open.
+
+Compile `Erdos101SixAnchorCodes.lean` after `Erdos101AnchorCodes.lean`
+and before checking `ParabolaAnchorBound.lean`. Lean verifies
+`determinant_generic_three_collinear_on_anchor_secant` and
+`determinant_generic_three_line_bound` with the usual three axioms.
