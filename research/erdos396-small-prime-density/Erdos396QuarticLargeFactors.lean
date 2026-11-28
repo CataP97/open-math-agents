@@ -6,7 +6,7 @@ import PolynomialPrimeDensity
 namespace Erdos396QuarticLargeFactors
 
 open Finset
-open Erdos396PolynomialPrimeDensity (quarticEndpoint)
+open Erdos396PolynomialPrimeDensity (quarticEndpoint square_mod_sixteen_of_odd)
 open Erdos396AdjacentFactors (adjacent_factors_supply)
 
 /-- The three offsets where the larger raw factor is even. -/
@@ -16,16 +16,6 @@ def goodOffsets (t : ℕ) : Finset ℕ :=
 theorem good_offsets_card (t : ℕ) : (goodOffsets t).card = 3 := by
   unfold goodOffsets
   split <;> decide
-
-private theorem square_mod_sixteen_of_odd {t : ℕ} (ht : Odd t) :
-    t^2%16=1 ∨ t^2%16=9 := by
-  have ht2 : (t%16)%2=1 := by
-    rw [Nat.mod_mod_of_dvd _ (by decide : 2 ∣ (16:ℕ))]
-    exact Nat.odd_iff.mp ht
-  have hTable : ∀ u : Fin 16, u.val%2=1 → u.val^2%16=1 ∨ u.val^2%16=9 := by
-    decide +kernel
-  have h := hTable ⟨t%16,Nat.mod_lt _ (by decide)⟩ ht2
-  simpa only [← Nat.pow_mod] using h
 
 private theorem good_offset_parameters {t i : ℕ} (ht : Odd t) (htLarge : 11 ≤ t)
     (hi : i ∈ goodOffsets t) :
@@ -98,24 +88,6 @@ theorem quartic_large_prime_at_good_offset {t i p : ℕ} (ht : Odd t) (htLarge :
   rw [hN,Nat.add_sub_cancel] at hDiv ⊢
   exact adjacent_factors_supply hp ha hb hd hBalanced hOdd hdSize (by omega) hDiv
 
-private theorem window_factorization_of_large_prime {p n w i : ℕ}
-    (hWindow : w ≤ n) (hLarge : w ≤ p) (hi : i < w) (hd : p ∣ n-i) :
-    (n.descFactorial w).factorization p = (n-i).factorization p := by
-  rw [Nat.descFactorial_eq_prod_range, Nat.factorization_prod_apply
-    (fun j hj => (Nat.sub_pos_of_lt ((mem_range.mp hj).trans_le hWindow)).ne')]
-  apply sum_eq_single i
-  · intro j hj hjne
-    have hjLt := mem_range.mp hj
-    apply Nat.factorization_eq_zero_of_not_dvd
-    intro h
-    have hiMod : i ≡ n [MOD p] := (Nat.modEq_iff_dvd' (by omega)).mpr hd
-    have hjMod : j ≡ n [MOD p] := (Nat.modEq_iff_dvd' (by omega : j ≤ n)).mpr h
-    have hEq := hjMod.trans hiMod.symm
-    exact hjne (by simpa only [Nat.ModEq,Nat.mod_eq_of_lt ((mem_range.mp hj).trans_le hLarge),
-      Nat.mod_eq_of_lt (hi.trans_le hLarge)] using hEq)
-  · intro h
-    exact (h (mem_range.mpr hi)).elim
-
 /-- At a selected offset, the entire eighteen-term valuation comparison is
 automatic for a prime in the stated large range. -/
 theorem quartic_good_offset_window_valuation {t i p : ℕ} (ht : Odd t) (htLarge : 11 ≤ t)
@@ -132,7 +104,10 @@ theorem quartic_good_offset_window_valuation {t i p : ℕ} (ht : Odd t) (htLarge
     unfold quarticEndpoint
     exact (Nat.le_div_iff_mul_le (by decide)).mpr (by omega)
   obtain ⟨hSupply,hNoSquare⟩ := quartic_large_prime_at_good_offset ht htLarge hi hp hpLarge hCut hDiv
-  rw [window_factorization_of_large_prime hWindow (by omega) hiRange hDiv]
+  have hWidth : 18 ≤ p := by omega
+  have hResidue := Erdos396ModeratePrimeTails.offset_eq_remainder
+    (hiRange.trans_le hWindow).le (hiRange.trans_le hWidth) hDiv
+  rw [Erdos396OutputTails.window_factorization_unique hWindow hWidth hiRange hResidue]
   have hSmall : (quarticEndpoint t-i).factorization p ≤ 1 := by
     by_contra! hMore
     exact hNoSquare ((hp.pow_dvd_iff_le_factorization (by omega)).mpr (by omega))

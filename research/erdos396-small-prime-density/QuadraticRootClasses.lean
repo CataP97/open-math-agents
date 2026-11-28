@@ -1,3 +1,4 @@
+import OutputDigitCovers
 import QuadraticPrimeDensity
 
 /-! Root classes and the normalized high digits of a quadratic endpoint. -/
@@ -6,8 +7,8 @@ namespace Erdos396QuadraticTails
 
 open Finset Erdos396SmallPrimeDensity Erdos396QuadraticPrimeDensity
 
-def rootClasses (A B C W p : ℕ) : Finset ℕ :=
-  (range p).filter fun r => quadratic A B C r % p < W
+abbrev rootClasses (A B C W p : ℕ) : Finset ℕ :=
+  Erdos396OutputTails.rootClasses (quadratic A B C) W p
 
 def quotientQuadratic (A B C p r : ℕ) : ℕ → ℕ :=
   scaledQuadratic 1 (p*A) (2*A*r+B) (quadratic A B C r / p)
@@ -58,18 +59,8 @@ private theorem single_shift_roots_le_two {p A B C i : ℕ} (hp : p.Prime)
     decide
 
 theorem root_classes_card {p A : ℕ} (hp : p.Prime) (hA : ¬p ∣ A) (B C W : ℕ) :
-    (rootClasses A B C W p).card ≤ 2*W := by
-  classical
-  let R (i : ℕ) := (range p).filter fun r => quadratic A B C r % p = i
-  have hCover : rootClasses A B C W p ⊆ (range W).biUnion R := by
-    intro r hr
-    obtain ⟨hrP,hrW⟩ := mem_filter.mp hr
-    exact mem_biUnion.mpr ⟨quadratic A B C r % p,mem_range.mpr hrW,mem_filter.mpr ⟨hrP,rfl⟩⟩
-  calc
-    _ ≤ ((range W).biUnion R).card := card_le_card hCover
-    _ ≤ ∑ i ∈ range W, (R i).card := card_biUnion_le
-    _ ≤ ∑ _i ∈ range W, 2 := sum_le_sum (fun _ _ => single_shift_roots_le_two hp hA)
-    _ = _ := by simp [Nat.mul_comm]
+    (rootClasses A B C W p).card ≤ 2*W :=
+  Erdos396OutputTails.root_classes_card_of_each fun _ _ => single_shift_roots_le_two hp hA
 
 /-- A root at a shifted endpoint has invertible derivative when the
 corresponding discriminant is nonzero in the residue field. -/

@@ -68,12 +68,6 @@ $t\ge9$. Each of the 64 residue classes of the odd-parameter index
 has a natural polynomial expression of degree four. The large-prime
 comparisons still need a separate argument to obtain an 18-term witness.
 
-Compile `SmallPrimeDensity.lean`, `QuadraticPrimeDensity.lean`,
-`PrimePowerPolynomialRoots.lean`, and `PolynomialPrimeResidues.lean`
-to files of the same basename with extension `.olean`. Then check
-`PolynomialPrimeDensity.lean` with the source directory on `LEAN_PATH`.
-The proof audits use only the usual three axioms.
-
 ## A uniform moderate-prime cutoff for a quadratic family
 
 Let $f(t)=At^2+Bt+C$ and fix a window width $W$. For a prime $p\ge W$,
@@ -113,12 +107,6 @@ and dyadic arguments from the unrestricted endpoint calculation.
 [Erdős #396](https://www.erdosproblems.com/396) ·
 [Unrestricted endpoint estimate](https://github.com/CataP97/open-math-agents/tree/98fa7b33c1651a09a8eb386390961896fe10e078/research/erdos396-moderate-prime-tails)
 
-Compile `SmallPrimeDensity.lean`, `QuadraticPrimeDensity.lean`,
-`Erdos396ModeratePrimeTails.lean`, `QuadraticRootClasses.lean`,
-`GeometricPrimeTails.lean`, `QuadraticDigitCovers.lean`, and
-`InverseSquarePrimeTails.lean` into local `.olean` files. Compile
-`QuadraticModeratePrimeDensity.lean` and check
-`QuadraticModerateBridge.lean` in the pinned project environment.
 The included `verify-counts.py` independently enumerates root classes,
 copies demanded and supplied, and high-digit residues on four samples.
 
@@ -157,15 +145,56 @@ comes from the earlier checked cofactor development. The independent
 script checks 263 large-prime divisors at 324 selected offsets over
 108 odd parameters. [Prime-power block proof](https://github.com/CataP97/open-math-agents/tree/bdfffe97295e0902f3b50a3a16ca3a1441cecd6f/research/erdos396-prime-power-blocks)
 
-From the pinned checkout, with `proof_dir` set to this directory, run
+## A geometric moderate-prime cutoff for the quartic family
+
+For a fixed odd class $t=a+128x$, the endpoint is a degree-four
+polynomial $F_a(x)$ with leading coefficient $2^{21}$. Its derivative
+is $4t(t^2-69)$, and $128F_a(x)+16=(t^2-69)^2$. If a prime
+$p>4761$ divides $F_a(x)-i$ for $0\le i<18$, a zero derivative
+would imply $128i+16\equiv0$ or $4761\pmod p$. The bounds
+$16\le128i+16\le2192$ exclude both. Each shift therefore has at
+most four root classes modulo $p$, and the normalized quotient
+has one preimage per output residue in each class.
+
+The dyadic sum keeps $2^k$ of the geometric digit factor when
+$2k+1\le d$. It uses the larger of $k$ and the number of admissible
+digit pairs from the dyadic prime band. With $D$ root classes per
+offset at width $W$, the resulting bound for the single-copy tail
+is $2^k\#F\le208DWN$. The square-demand tail and the fixed-prime
+part each contribute at most $N$ after scaling by $2^k$, for a
+sufficiently large fixed prime cutoff and then sufficiently large $N$.
+This argument uses shared residue covers for the quadratic and
+quartic families.
+
+Write $B_d(N)$ for the number of indices $x<N$ at which
+$n=(( (9+2x)^2-69)^2-16)/128$ has $n\ge18$ and at least one
+unsupplied valuation at a prime with $p^d\le N$. For each fixed
+$d\ge2$, Lean verifies that eventually
+\[
+2^{\lfloor(d-1)/2\rfloor}B_{d+1}(N)\le14978(N+63).
+\]
+The extra power accommodates the partition into 64 classes. Taking
+$d=43$ gives $100B_{44}(N)<N$ for sufficiently large $N$.
+A full width-eighteen witness still requires the comparisons above
+this cutoff. The separate signed-polynomial sieve gives a finite
+estimate for arbitrary translated intervals under a derivative
+content bound. [Uniform interval sieve](https://github.com/wtho704/open-math-agents/blob/1cc92d646e7e198bb2fc364699cc7f3e6a7cb90e/research/erdos396/UniformPolynomialIntervals.lean#L1131)
+
+## Verification
+
+From the pinned formal-conjectures checkout, with `proof_dir` set to
+this directory, run
 
 ```sh
 for module in SmallPrimeDensity QuadraticPrimeDensity PrimePowerPolynomialRoots \
-  PolynomialPrimeResidues PolynomialPrimeDensity Erdos396PrimePowerBlocks \
-  Erdos396AdjacentFactors; do
+  PolynomialPrimeResidues Erdos396ModeratePrimeTails OutputDigitCovers \
+  GeometricPrimeTails InverseSquarePrimeTails OutputModeratePrimeDensity \
+  PolynomialPrimeDensity QuadraticRootClasses QuadraticDigitCovers \
+  QuadraticModeratePrimeDensity QuadraticModerateBridge Erdos396PrimePowerBlocks \
+  Erdos396AdjacentFactors Erdos396QuarticLargeFactors; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
     sh "$proof_dir" "$module" || exit
 done
-lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" "$1/Erdos396QuarticLargeFactors.lean"' sh "$proof_dir"
+python3 "$proof_dir/verify-counts.py"
 python3 "$proof_dir/verify-quartic-pairs.py"
 ```

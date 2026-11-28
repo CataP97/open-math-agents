@@ -41,11 +41,27 @@ private theorem square_linear_le_pow (r : ℕ) : (2*r+3)^2 ≤ 13*2^r := by
         _ ≤ 2*(13*2^r) := Nat.mul_le_mul_left _ ih
         _ = _ := by rw [pow_succ]; ring
 
-private theorem geometric_dyadic_point (F : ℕ → Finset ℕ) {p N w d j : ℕ}
+private theorem scaled_square_linear_le_pow (r k : ℕ) :
+    (2*r+3)^2*2^k ≤ (13*2^(max r k))*(2*k+1)^2 := by
+  let q := max r k-k
+  have hR : r ≤ max r k := le_max_left _ _
+  have hK : k ≤ max r k := le_max_right _ _
+  have hQ : q+k = max r k := by dsimp [q]; omega
+  have hBound : 2*r+3 ≤ (2*q+3)*(2*k+1) := calc
+    _ ≤ 2*(q+k)+3 := by omega
+    _ ≤ _ := by nlinarith only [Nat.zero_le k,Nat.zero_le (q*k)]
+  calc
+    _ ≤ ((2*q+3)*(2*k+1))^2*2^k := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hBound 2)
+    _ = ((2*q+3)^2*2^k)*(2*k+1)^2 := by rw [mul_pow]; ring
+    _ ≤ ((13*2^q)*2^k)*(2*k+1)^2 :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (square_linear_le_pow q))
+    _ = _ := by rw [mul_assoc 13,← pow_add,hQ]
+
+private theorem geometric_dyadic_point (F : ℕ → Finset ℕ) {p N w d j k : ℕ}
     (hF : ∀ r, p^(2*r+1) ≤ N → (F p).card*p*2^r ≤ 2*N*w)
-    (hN : N ≠ 0) (hd : 2 ≤ d) (hj : 0 < j)
+    (hN : N ≠ 0) (hd : 2 ≤ d) (hk : 2*k+1 ≤ d) (hj : 0 < j)
     (hp : p ∈ dyadicPrimes j) (hCut : p^d ≤ N) :
-    (F p).card * p * (Nat.log 2 N)^2 ≤ 26*N*w*(j+1)^2 := by
+    (F p).card * p * ((Nat.log 2 N)^2*2^k) ≤ 26*N*w*(2*k+1)^2*(j+1)^2 := by
   let b := Nat.log 2 N
   let m := b/(j+1)
   let r := (m-1)/2
@@ -64,22 +80,29 @@ private theorem geometric_dyadic_point (F : ℕ → Finset ℕ) {p N w d j : ℕ
     _ = 2^((j+1)*(2*r+1)) := (pow_mul _ _ _).symm
     _ ≤ 2^b := Nat.pow_le_pow_right (by decide) hBudget
     _ ≤ N := Nat.pow_log_le_self 2 hN
-  have hCount := hF r hPeriod
+  have hPeriodMax : p^(2*(max r k)+1) ≤ N := by
+    rcases le_total r k with h | h
+    · rw [max_eq_right h]
+      exact (Nat.pow_le_pow_right (mem_filter.mp hp).2.pos hk).trans hCut
+    · rwa [max_eq_left h]
+  have hCount := hF (max r k) hPeriodMax
   have hbnd : b < (m+1)*(j+1) := calc
     b = (j+1)*m + b%(j+1) := (Nat.div_add_mod b (j+1)).symm
     _ < (j+1)*m + (j+1) := Nat.add_lt_add_left (Nat.mod_lt _ (Nat.succ_pos j)) _
     _ = _ := by ring
-  have hBSq : b^2 ≤ (13*2^r)*(j+1)^2 := calc
-    _ ≤ ((m+1)*(j+1))^2 := Nat.pow_le_pow_left hbnd.le _
-    _ ≤ ((2*r+3)*(j+1))^2 := Nat.pow_le_pow_left (Nat.mul_le_mul_right _ hHi) _
-    _ = (2*r+3)^2*(j+1)^2 := mul_pow _ _ _
-    _ ≤ _ := Nat.mul_le_mul_right _ (square_linear_le_pow r)
+  have hBSq : b^2*2^k ≤ ((13*2^(max r k))*(2*k+1)^2)*(j+1)^2 := calc
+    _ ≤ ((m+1)*(j+1))^2*2^k := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hbnd.le _)
+    _ ≤ ((2*r+3)*(j+1))^2*2^k :=
+      Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (Nat.mul_le_mul_right _ hHi) _)
+    _ = ((2*r+3)^2*2^k)*(j+1)^2 := by rw [mul_pow]; ring
+    _ ≤ _ := Nat.mul_le_mul_right _ (scaled_square_linear_le_pow r k)
   calc
-    _ ≤ ((F p).card*p)*((13*2^r)*(j+1)^2) :=
+    _ ≤ ((F p).card*p)*(((13*2^(max r k))*(2*k+1)^2)*(j+1)^2) :=
       Nat.mul_le_mul_left _ hBSq
-    _ = ((F p).card*p*2^r)*(13*(j+1)^2) := by ring
-    _ ≤ (2*N*w)*(13*(j+1)^2) := Nat.mul_le_mul_right _ hCount
+    _ = ((F p).card*p*2^(max r k))*(13*(2*k+1)^2*(j+1)^2) := by ring
+    _ ≤ (2*N*w)*(13*(2*k+1)^2*(j+1)^2) := Nat.mul_le_mul_right _ hCount
     _ = _ := by ring
+
 private noncomputable def activePrimes (N T d j : ℕ) : Finset ℕ := by
   classical
   exact (dyadicPrimes j).filter fun p => T < p ∧ p^d ≤ N
@@ -87,37 +110,37 @@ private noncomputable def activePrimes (N T d j : ℕ) : Finset ℕ := by
 private noncomputable def bandCount (F : ℕ → Finset ℕ) (N T d j : ℕ) : ℕ :=
   ∑ p ∈ activePrimes N T d j, (F p).card
 
-private theorem geometric_dyadic_band (F : ℕ → Finset ℕ) {N w T d j : ℕ}
+private theorem geometric_dyadic_band (F : ℕ → Finset ℕ) {N w T d j k : ℕ}
     (hF : ∀ p, p.Prime → 3 ≤ p → T < p → ∀ r,
       p^(2*r+1) ≤ N → (F p).card*p*2^r ≤ 2*N*w) (hN : N ≠ 0)
-    (hd : 2 ≤ d) (hj : 0 < j) (hT : 2 ≤ T) :
-    (Nat.log 2 N)^2 * bandCount F N T d j ≤ 208*N*w*j := by
+    (hd : 2 ≤ d) (hk : 2*k+1 ≤ d) (hj : 0 < j) (hT : 2 ≤ T) :
+    ((Nat.log 2 N)^2*2^k) * bandCount F N T d j ≤ 208*N*w*(2*k+1)^2*j := by
   classical
   let s := activePrimes N T d j
-  let b := Nat.log 2 N
+  let b := (Nat.log 2 N)^2*2^k
   let c := bandCount F N T d j
-  let R := 26*N*w*(j+1)^2
+  let R := 26*N*w*(2*k+1)^2*(j+1)^2
   have hCard : j*s.card ≤ 2^(j+1) := by
     apply le_trans (Nat.mul_le_mul_left j ?_) (prime_count_dyadic j)
     exact card_filter_le _ _
   have hEach (p : ℕ) (hp : p ∈ s) :
-      2^j * (b^2 * (F p).card) ≤ R := by
+      2^j * (b * (F p).card) ≤ R := by
     obtain ⟨hBand, hpT, hPd⟩ := mem_filter.mp hp
     have hLower := (mem_Ioc.mp (mem_filter.mp hBand).1).1
     calc
-      _ ≤ p * (b^2 * (F p).card) := Nat.mul_le_mul_right _ hLower.le
-      _ = (F p).card * p * b^2 := by ring
-      _ ≤ R := geometric_dyadic_point F (hF p (mem_filter.mp hBand).2 (by omega) hpT) hN hd hj hBand hPd
-  have hSum : 2^j * (b^2*c) ≤ s.card*R := calc
-    _ = ∑ p ∈ s, 2^j*(b^2*(F p).card) := by
+      _ ≤ p * (b * (F p).card) := Nat.mul_le_mul_right _ hLower.le
+      _ = (F p).card * p * b := by ring
+      _ ≤ R := geometric_dyadic_point F (hF p (mem_filter.mp hBand).2 (by omega) hpT) hN hd hk hj hBand hPd
+  have hSum : 2^j * (b*c) ≤ s.card*R := calc
+    _ = ∑ p ∈ s, 2^j*(b*(F p).card) := by
       dsimp [c, bandCount, s]
       rw [Finset.mul_sum, Finset.mul_sum]
     _ ≤ ∑ _p ∈ s, R := sum_le_sum hEach
     _ = _ := by simp
-  have hJBound : j*(b^2*c) ≤ 2*R := by
+  have hJBound : j*(b*c) ≤ 2*R := by
     refine Nat.le_of_mul_le_mul_left (c := 2^j) ?_ (by positivity)
     calc
-      _ = j*(2^j*(b^2*c)) := by ring
+      _ = j*(2^j*(b*c)) := by ring
       _ ≤ j*(s.card*R) := Nat.mul_le_mul_left _ hSum
       _ = (j*s.card)*R := by ring
       _ ≤ 2^(j+1)*R := Nat.mul_le_mul_right _ hCard
@@ -128,20 +151,22 @@ private theorem geometric_dyadic_band (F : ℕ → Finset ℕ) {N w T d j : ℕ}
     _ = _ := by ring
   calc
     _ ≤ 2*R := hJBound
-    _ = (52*N*w)*(j+1)^2 := by dsimp [R]; ring
-    _ ≤ (52*N*w)*(4*j^2) := Nat.mul_le_mul_left _ hJSq
+    _ = (52*N*w*(2*k+1)^2)*(j+1)^2 := by dsimp [R]; ring
+    _ ≤ (52*N*w*(2*k+1)^2)*(4*j^2) := Nat.mul_le_mul_left _ hJSq
     _ = _ := by ring
 
 
-/-- The dyadic estimate uses only the geometric bounds for individual primes. -/
-theorem geometric_prime_tail (family : ℕ → Finset ℕ) {N w T d : ℕ}
+/-- Retain a factor of `2^k` from the prime cutoff before summing
+the remaining digit decay over dyadic prime bands. -/
+theorem geometric_prime_tail_weighted (family : ℕ → Finset ℕ) {N w T d k : ℕ}
     (hEach : ∀ p, p.Prime → 3 ≤ p → T < p → ∀ r,
       p^(2*r+1) ≤ N → (family p).card*p*2^r ≤ 2*N*w) (hN : 2 ≤ N) (hd : 2 ≤ d)
-    (hT : 2 ≤ T) :
-    d^2 * (screenedPrimeTail N T d family).card ≤ 208*N*w := by
+    (hT : 2 ≤ T) (hk : 2*k+1 ≤ d) :
+    d^2 * (2^k * (screenedPrimeTail N T d family).card) ≤ 208*N*w*(2*k+1)^2 := by
   classical
   let b := Nat.log 2 N
   let B := Icc 1 (b/d)
+  let Q := b^2*2^k
   let F := screenedPrimeTail N T d family
   let U (j : ℕ) := (activePrimes N T d j).biUnion family
   have hCover : F ⊆ B.biUnion U := by
@@ -157,19 +182,19 @@ theorem geometric_prime_tail (family : ℕ → Finset ℕ) {N w T d : ℕ}
     exact mem_biUnion.mpr ⟨j, mem_Icc.mpr ⟨hj,hjd⟩, mem_biUnion.mpr
       ⟨p, mem_filter.mpr ⟨hMem,hpT,hpD⟩, hMember⟩⟩
   have hCard : B.card = b/d := by simp [B, Nat.card_Icc]
-  have hBound : b^2 * F.card ≤ (208*N*w)*(b/d)^2 := calc
-    _ ≤ b^2*(B.biUnion U).card := Nat.mul_le_mul_left _ (card_le_card hCover)
-    _ ≤ b^2 * ∑ j ∈ B, (U j).card := Nat.mul_le_mul_left _ card_biUnion_le
-    _ = ∑ j ∈ B, b^2*(U j).card := Finset.mul_sum _ _ _
-    _ ≤ ∑ j ∈ B, b^2*bandCount family N T d j := by
+  have hBound : Q * F.card ≤ (208*N*w*(2*k+1)^2)*(b/d)^2 := calc
+    _ ≤ Q*(B.biUnion U).card := Nat.mul_le_mul_left _ (card_le_card hCover)
+    _ ≤ Q * ∑ j ∈ B, (U j).card := Nat.mul_le_mul_left _ card_biUnion_le
+    _ = ∑ j ∈ B, Q*(U j).card := Finset.mul_sum _ _ _
+    _ ≤ ∑ j ∈ B, Q*bandCount family N T d j := by
       apply sum_le_sum
       intro j _
       exact Nat.mul_le_mul_left _ card_biUnion_le
-    _ ≤ ∑ j ∈ B, 208*N*w*j := by
+    _ ≤ ∑ j ∈ B, 208*N*w*(2*k+1)^2*j := by
       apply sum_le_sum
       intro j hj
-      exact geometric_dyadic_band family hEach (by omega) hd (mem_Icc.mp hj).1 hT
-    _ ≤ ∑ _j ∈ B, 208*N*w*(b/d) := by
+      exact geometric_dyadic_band family hEach (by omega) hd hk (mem_Icc.mp hj).1 hT
+    _ ≤ ∑ _j ∈ B, 208*N*w*(2*k+1)^2*(b/d) := by
       apply sum_le_sum
       intro j hj
       exact Nat.mul_le_mul_left _ (mem_Icc.mp hj).2
@@ -179,11 +204,19 @@ theorem geometric_prime_tail (family : ℕ → Finset ℕ) {N w T d : ℕ}
   rw [mul_pow] at hDiv
   refine Nat.le_of_mul_le_mul_left (c := b^2) ?_ (pow_pos hB _)
   calc
-    _ = d^2*(b^2*F.card) := by ring
-    _ ≤ d^2*((208*N*w)*(b/d)^2) := Nat.mul_le_mul_left _ hBound
-    _ = ((b/d)^2*d^2)*(208*N*w) := by ring
-    _ ≤ b^2*(208*N*w) := Nat.mul_le_mul_right _ hDiv
+    _ = d^2*(Q*F.card) := by dsimp only [Q]; ring
+    _ ≤ d^2*((208*N*w*(2*k+1)^2)*(b/d)^2) := Nat.mul_le_mul_left _ hBound
+    _ = ((b/d)^2*d^2)*(208*N*w*(2*k+1)^2) := by ring
+    _ ≤ b^2*(208*N*w*(2*k+1)^2) := Nat.mul_le_mul_right _ hDiv
 
+theorem geometric_prime_tail (family : ℕ → Finset ℕ) {N w T d : ℕ}
+    (hEach : ∀ p, p.Prime → 3 ≤ p → T < p → ∀ r,
+      p^(2*r+1) ≤ N → (family p).card*p*2^r ≤ 2*N*w) (hN : 2 ≤ N) (hd : 2 ≤ d)
+    (hT : 2 ≤ T) :
+    d^2 * (screenedPrimeTail N T d family).card ≤ 208*N*w := by
+  simpa using geometric_prime_tail_weighted (k := 0) family hEach hN hd hT (by omega)
+
+#print axioms geometric_prime_tail_weighted
 #print axioms geometric_prime_tail
 
 end Erdos396ModeratePrimeTails

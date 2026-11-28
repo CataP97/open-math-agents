@@ -100,4 +100,33 @@ theorem polynomial_good_class_fibers {p : ℕ} (hp : p.Prime) (P : Polynomial �
 
 #print axioms polynomial_good_class_fibers
 
+
+/-- Dividing the output by p on an input class with a unit derivative
+gives a permutation at every higher power of p. -/
+theorem polynomial_quotient_fibers_of_unit_derivative {p : ℕ} (hp : p.Prime)
+    (P : Polynomial ℕ) (r : ℕ) (hUnit : ¬p ∣ P.derivative.eval r) :
+    PeriodicFiberBound p (fun t => P.eval (r+p*t)/p) 1 := by
+  let Q := (P.taylor r).divX.divX
+  let F (t : ℕ) := t^2*Q.eval (p*t)
+  have hF (m : ℕ) {x y : ℕ} (h : x ≡ y [MOD m]) : F x ≡ F y [MOD m] :=
+    (h.pow 2).mul (eval_modEq Q (h.mul_left p))
+  have hForm : (fun t => P.eval (r+p*t)/p) =
+      fun t => P.eval r/p+(p*F t+P.derivative.eval r*t) := by
+    funext t
+    have hTaylor : P.eval (r+p*t) =
+        P.eval r+p*(p*F t+P.derivative.eval r*t) := by
+      rw [taylor_split_two]
+      unfold F Q
+      ring
+    rw [hTaylor,Nat.add_mul_div_left _ _ hp.pos]
+  rw [hForm]
+  simpa only [pow_zero,one_mul] using
+    scaled_unit_sequence_periodic_fibers hp 0 _ _ hUnit F hF
+
+theorem polynomial_eval_residue (P : Polynomial ℕ) (p t : ℕ) :
+    (P.eval (t%p))%p = (P.eval t)%p :=
+  eval_modEq P (by simp [Nat.ModEq])
+
+#print axioms polynomial_quotient_fibers_of_unit_derivative
+
 end Erdos396PolynomialPrimeDensity
