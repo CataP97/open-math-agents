@@ -2,6 +2,8 @@ import Mathlib.Combinatorics.Nullstellensatz
 import Erdos101PolynomialCoordinates
 import Erdos101SixAnchorCodes
 import PascalAnchorCodes
+import PascalQuadratic
+import PolynomialHasNoConic
 import FormalConjecturesForMathlib.Geometry.«2d»
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Localization.FractionRing
@@ -2325,13 +2327,11 @@ private theorem opposite_side_rep {B : Finset ℝ²} (hSpec : AnchorSpecializati
   exact ⟨A.injective.ne hab,A.injective.ne hcd,
     by simpa [map_insert] using (Finset.disjoint_map A).mpr hDisj,hLines,hFirst,hSecond⟩
 
-/-- Three distinct points at the opposite-side intersections of the
-ordered hexagon are collinear. -/
-theorem parabola_pascal_points_collinear {B : Finset ℝ²}
-    (hInd : ParabolaIndependent B) (A : Fin 6 ↪ ℝ²) (hA : ∀ i, A i ∈ B)
+private theorem pascal_determinant_iff_collinear {B : Finset ℝ²}
+    (hSpec : AnchorSpecialization B) (A : Fin 6 ↪ ℝ²) (hA : ∀ i, A i ∈ B)
     (P : Fin 3 ↪ ℝ²) (hInc : PascalIncidences A P) :
-    P 2 ∈ line[ℝ,P 0,P 1] := by
-  let hSpec := hInd.toPolynomialGraph.toCurve.specialization
+    determinant ((pascalWitness A 0).eval planeVariables) ((pascalWitness A 1).eval planeVariables)
+      ((pascalWitness A 2).eval planeVariables) = 0 ↔ P 2 ∈ line[ℝ,P 0,P 1] := by
   have h0 : (pascalWitness A 0).Rep (P 0) :=
     opposite_side_rep hSpec A hA (by decide : (0:Fin 6) ≠ 1)
       (by decide : (3:Fin 6) ≠ 4) (by decide) hInc.1.1 hInc.1.2
@@ -2341,6 +2341,16 @@ theorem parabola_pascal_points_collinear {B : Finset ℝ²}
   have h2 : (pascalWitness A 2).Rep (P 2) :=
     opposite_side_rep hSpec A hA (by decide : (2:Fin 6) ≠ 3)
       (by decide : (5:Fin 6) ≠ 0) (by decide) hInc.2.2.1 hInc.2.2.2
+  exact (witness_determinant_iff h0 h1 h2).trans
+    (line_iff_determinant (P.injective.ne (by decide : (0:Fin 3) ≠ 1))).symm
+
+/-- Three distinct points at the opposite-side intersections of the
+ordered hexagon are collinear. -/
+theorem parabola_pascal_points_collinear {B : Finset ℝ²}
+    (hInd : ParabolaIndependent B) (A : Fin 6 ↪ ℝ²) (hA : ∀ i, A i ∈ B)
+    (P : Fin 3 ↪ ℝ²) (hInc : PascalIncidences A P) :
+    P 2 ∈ line[ℝ,P 0,P 1] := by
+  let hSpec := hInd.toPolynomialGraph.toCurve.specialization
   let param (p : ℝ²) := p.ofLp 0
   have hCurve (i : Fin 6) : (A i).ofLp 1 = ((A i).ofLp 0)^2 := hInd.1 _ (hA i)
   have hEval (j : Fin 3) :
@@ -2349,9 +2359,161 @@ theorem parabola_pascal_points_collinear {B : Finset ℝ²}
     fin_cases j <;> simp [pascalWitness,Witness.eval,anchorPoint,planeVariables,param,hCurve]
   have hDet := pascal_parabola_determinant A param
   rw [← hEval 0,← hEval 1,← hEval 2] at hDet
-  exact (line_iff_determinant (P.injective.ne (by decide : (0:Fin 3) ≠ 1))).mpr
-    ((witness_determinant_iff h0 h1 h2).mp hDet)
+  exact (pascal_determinant_iff_collinear hSpec A hA P hInc).mp hDet
 
 #print axioms parabola_pascal_points_collinear
+
+
+/-- A parametrization satisfies no conic equation with nonzero coefficients. -/
+def HasNoConicEquation (p q : ℝ → ℝ) : Prop :=
+  ∀ a b c u v w : ℝ,
+    (∀ t : ℝ, a+b*p t+c*(p t)^2+u*q t+v*(p t*q t)+w*(q t)^2 = 0) →
+      a = 0 ∧ b = 0 ∧ c = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0
+
+theorem polynomial_graph_has_no_conic_equation (f : Polynomial ℚ)
+    (hf : 3 ≤ f.natDegree) :
+    HasNoConicEquation id (fun t : ℝ => Polynomial.aeval t f) := by
+  intro a b c u v w h
+  let g := f.map (algebraMap ℚ ℝ)
+  have hg : 3 ≤ g.natDegree := by simpa only [g,Polynomial.natDegree_map] using hf
+  apply conic_coefficients_zero_of_polynomial_values g hg
+  intro t
+  simpa only [g,Polynomial.eval_map,← Polynomial.aeval_def,id_eq] using h t
+
+theorem semicubical_curve_has_no_conic_equation :
+    HasNoConicEquation (fun t : ℝ => t^2) (fun t : ℝ => t^3) :=
+  fun _ _ _ _ _ _ => conic_coefficients_zero_of_semicubical_values
+
+private theorem evaluated_pascal_determinant {V K : Type*} [CommRing K]
+    (A : Fin 6 → V) (v : V × Fin 2 → K) :
+    determinant ((pascalWitness A 0).eval v) ((pascalWitness A 1).eval v)
+      ((pascalWitness A 2).eval v) =
+      pascalDeterminant (anchorPoint v (A 0)) (anchorPoint v (A 1))
+        (anchorPoint v (A 2)) (anchorPoint v (A 3)) (anchorPoint v (A 4))
+        (anchorPoint v (A 5)) := rfl
+
+private theorem no_pascal_configuration_on_nonconic_curve
+    {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²}
+    (hInd : PolynomialCurveIndependent g f param B)
+    (hConic : HasNoConicEquation (fun t : ℝ => Polynomial.aeval t g)
+      (fun t : ℝ => Polynomial.aeval t f))
+    (P : Fin 3 ↪ ℝ²) (hCol : P 2 ∈ line[ℝ,P 0,P 1]) :
+    ¬ PascalConfiguration B P := by
+  rintro ⟨A,hAB,ρ,hInc⟩
+  let R := ρ.trans P
+  let hSpec := hInd.specialization
+  have hOn (j : Fin 3) : P j ∈ line[ℝ,P 0,P 1] := by
+    fin_cases j
+    · exact left_mem_affineSpan_pair ℝ (P 0) (P 1)
+    · exact right_mem_affineSpan_pair ℝ (P 0) (P 1)
+    · exact hCol
+  have hPermLine : line[ℝ,R 0,R 1] = line[ℝ,P 0,P 1] :=
+    line_through_distinct (P.injective.ne (by decide : (0:Fin 3) ≠ 1))
+      (R.injective.ne (by decide : (0:Fin 3) ≠ 1)) (hOn (ρ 0)) (hOn (ρ 1))
+  have hR : R 2 ∈ line[ℝ,R 0,R 1] := hPermLine.symm ▸ hOn (ρ 2)
+  have hDet := (pascal_determinant_iff_collinear hSpec A hAB R hInc).mpr hR
+  have hSupp (j : Fin 3) : (pascalWitness A j).support ⊆ B := by
+    fin_cases j <;> simp [pascalWitness,Witness.support,Finset.insert_subset_iff,hAB]
+  let Q (i : Fin 6) := liftPlane (A i)
+  have hDifferent (i j k : Fin 6) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+      determinant (Q i) (Q j) (Q k) ≠ 0 :=
+    locally_noncollinear hSpec (hAB i) (hAB j) (hAB k)
+      (A.injective.ne hij) (A.injective.ne hik) (A.injective.ne hjk)
+  have hCurve (t : ℝ) :
+      pascalDeterminant (Q 0) (Q 1) (Q 2) (Q 3) (Q 4)
+        (liftPoint (Polynomial.aeval t g) (Polynomial.aeval t f)) = 0 := by
+    let v := vary planeVariables (A 5) (curveSample g f t)
+    have hStationary (j : Fin 6) (hj : j ≠ 5) : anchorPoint v (A j) = Q j := by
+      have hne := A.injective.ne hj
+      simp [v,Q,anchorPoint,vary,planeVariables,liftPlane,hne]
+    have hMoving : anchorPoint v (A 5) =
+        liftPoint (Polynomial.aeval t g) (Polynomial.aeval t f) := by
+      simp [v,anchorPoint,vary,curveSample]
+    have hm := determinant_under_curve_move hInd (hSupp 0) (hSupp 1) (hSupp 2) hDet (A 5) t
+    change determinant ((pascalWitness A 0).eval v) ((pascalWitness A 1).eval v)
+      ((pascalWitness A 2).eval v) = 0 at hm
+    rwa [evaluated_pascal_determinant,hStationary 0 (by decide),hStationary 1 (by decide),
+      hStationary 2 (by decide),hStationary 3 (by decide),hStationary 4 (by decide),hMoving] at hm
+  obtain ⟨a,b,c,u,v,w,hNe,hEquation⟩ := conic_of_pascal_identity (Q 0) (Q 1) (Q 2) (Q 3) (Q 4)
+    (fun t : ℝ => Polynomial.aeval t g) (fun t : ℝ => Polynomial.aeval t f)
+    (hDifferent 4 0 3 (by decide) (by decide) (by decide))
+    (hDifferent 2 1 4 (by decide) (by decide) (by decide))
+    (hDifferent 0 4 2 (by decide) (by decide) (by decide))
+    (hDifferent 3 2 0 (by decide) (by decide) (by decide))
+    (hDifferent 0 1 3 (by decide) (by decide) (by decide))
+    (hDifferent 4 2 3 (by decide) (by decide) (by decide)) hCurve
+  exact hNe (hConic a b c u v w hEquation)
+
+/-- On a polynomial curve with no conic equation, any line through three
+distinct generated points is an anchor secant. -/
+theorem nonconic_polynomial_curve_three_collinear_on_anchor_secant
+    {g f : Polynomial ℚ} {param : ℝ² → ℝ} (T B : Finset ℝ²)
+    (hInd : PolynomialCurveIndependent g f param B)
+    (hConic : HasNoConicEquation (fun t : ℝ => Polynomial.aeval t g)
+      (fun t : ℝ => Polynomial.aeval t f))
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (P : Fin 3 ↪ ℝ²) (hMem : ∀ i, P i ∈ T) (hCol : P 2 ∈ line[ℝ,P 0,P 1]) :
+    ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ line[ℝ,P 0,P 1] = line[ℝ,a,b] :=
+  (collinear_triple_on_specializing_curve hInd.specialization hGenerated P hMem hCol).resolve_right
+    (no_pascal_configuration_on_nonconic_curve hInd hConic P hCol)
+
+/-- Any family of lines with three distinct generated points on a polynomial
+curve without a conic equation has at most one member per anchor pair. -/
+theorem nonconic_polynomial_curve_three_line_bound
+    {g f : Polynomial ℚ} {param : ℝ² → ℝ} (T B : Finset ℝ²)
+    (hInd : PolynomialCurveIndependent g f param B)
+    (hConic : HasNoConicEquation (fun t : ℝ => Polynomial.aeval t g)
+      (fun t : ℝ => Polynomial.aeval t f))
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (L : Set (AffineSubspace ℝ ℝ²))
+    (hThree : ∀ ℓ ∈ L, ∃ P : Fin 3 ↪ ℝ², (∀ i, P i ∈ T) ∧
+      ℓ = line[ℝ,P 0,P 1] ∧ P 2 ∈ ℓ) :
+    L.ncard ≤ B.card.choose 2 := by
+  apply count_of_secant_subset
+  intro ℓ hℓ
+  obtain ⟨P,hMem,rfl,hCol⟩ := hThree ℓ hℓ
+  exact nonconic_polynomial_curve_three_collinear_on_anchor_secant T B hInd hConic
+    hGenerated P hMem hCol
+
+theorem polynomial_graph_three_line_bound {f : Polynomial ℚ} (T B : Finset ℝ²)
+    (hInd : PolynomialGraphIndependent f B) (hf : 3 ≤ f.natDegree)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (L : Set (AffineSubspace ℝ ℝ²))
+    (hThree : ∀ ℓ ∈ L, ∃ P : Fin 3 ↪ ℝ², (∀ i, P i ∈ T) ∧
+      ℓ = line[ℝ,P 0,P 1] ∧ P 2 ∈ ℓ) :
+    L.ncard ≤ B.card.choose 2 := by
+  apply nonconic_polynomial_curve_three_line_bound T B hInd.toCurve
+  · simpa only [HasNoConicEquation, Polynomial.aeval_X, id_eq] using
+      polynomial_graph_has_no_conic_equation f hf
+  · exact hGenerated
+  · exact hThree
+
+theorem semicubical_curve_three_line_bound {param : ℝ² → ℝ} (T B : Finset ℝ²)
+    (hOn : ∀ p ∈ B, p.ofLp 0 = (param p)^2 ∧ p.ofLp 1 = (param p)^3)
+    (hInd : ∀ A : Finset ℝ², A ⊆ B → A.card ≤ 12 →
+      AlgebraicIndependent ℚ (fun p : {a : ℝ² // a ∈ A} => param p.val))
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (L : Set (AffineSubspace ℝ ℝ²))
+    (hThree : ∀ ℓ ∈ L, ∃ P : Fin 3 ↪ ℝ², (∀ i, P i ∈ T) ∧
+      ℓ = line[ℝ,P 0,P 1] ∧ P 2 ∈ ℓ) :
+    L.ncard ≤ B.card.choose 2 := by
+  apply nonconic_polynomial_curve_three_line_bound T B
+    (semicubical_curve_independent param B hOn hInd)
+  · simpa only [Polynomial.aeval_X_pow] using semicubical_curve_has_no_conic_equation
+  · exact hGenerated
+  · exact hThree
+
+#print axioms nonconic_polynomial_curve_three_collinear_on_anchor_secant
+#print axioms nonconic_polynomial_curve_three_line_bound
+#print axioms polynomial_graph_three_line_bound
+#print axioms semicubical_curve_three_line_bound
 
 end Erdos101GenericAnchors

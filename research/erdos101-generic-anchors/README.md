@@ -122,8 +122,11 @@ After compiling `Erdos101AnchorCodes.lean` as above, run the following
 in the same pinned formal-conjectures checkout.
 
 ```sh
-lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/Erdos101ParabolaCodes.olean" "$1/Erdos101ParabolaCodes.lean"' sh "$proof_dir"
-lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/Erdos101PolynomialCoordinates.olean" "$1/Erdos101PolynomialCoordinates.lean"' sh "$proof_dir"
+for module in Erdos101ParabolaCodes Erdos101PolynomialCoordinates Erdos101SixAnchorCodes \
+  PascalAnchorCodes PascalQuadratic PolynomialHasNoConic; do
+  lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
+    sh "$proof_dir" "$module" || exit
+done
 lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" "$1/ParabolaAnchorBound.lean"' sh "$proof_dir"
 ```
 
@@ -225,9 +228,8 @@ one matching from a four-matching family with eight distinct secants
 leaves three matching witnesses with exactly six secants. Lean checks
 the triple certificate in fifteen separately evaluated cases.
 
-The project's checker accepted the candidate against the exact head of
-the pending parent reduction. The child becomes eligible for submission
-when the parent is merged with the same statement and ancestry.
+The project's checker accepted the candidate against the exact parent
+head. The merged parent has the same statement and Lean source.
 [Parent PR](https://github.com/lefttosolve2/open-math-agents/pull/41672) ·
 [Standalone Lean proof](R6-H1.lean)
 
@@ -328,3 +330,41 @@ and `Erdos101ParabolaCodes.lean`. Then check the updated
 `parabola_pascal_points_collinear`. Run `classify-parabola.py` for
 the independent finite enumeration. The unrestricted dependent-anchor
 statement in H2 remains open.
+
+
+## Three-point lines on polynomial curves without a conic equation
+
+Suppose the anchors have locally independent parameters on a polynomial
+curve $(g(t),f(t))$ as above. Assume no nonzero quadratic equation holds
+identically on the curve. Every line through at least three distinct
+generated points is then an anchor secant. The complete family of such
+lines has at most $\binom{|B|}{2}$ members. This applies to polynomial
+graphs of degree at least three and to the semicubical curve $(t^2,t^3)$.
+
+A nonsecant triple would have the Pascal configuration from the earlier
+classification. Fix its first five anchors $A,B,C,D,E$ and move the sixth
+along the curve. Local independence makes the opposite-side determinant
+vanish along the entire curve. This determinant is homogeneous quadratic
+in the moving point. At $F_0=(E\times C)\times(A\times D)$, where the cross
+products here join points or intersect lines, its value is
+\[
+ -[E,A,D][C,B,E][A,E,C][D,C,A][A,B,D][E,C,D],
+\]
+where $[X,Y,Z]$ is the determinant of the three homogeneous points.
+Each factor is nonzero because no three distinct anchors are collinear.
+The quadratic therefore has a nonzero coefficient and restricts to a
+nonzero affine conic equation.
+
+For a graph $y=f(x)$ of degree $d\ge3$, the six terms have the
+distinct leading degrees $0,1,2,d,d+1,2d$. On the semicubical curve
+their degrees are $0,2,4,3,5,6$. In both cases comparison of
+coefficients forces all six coefficients to vanish.
+
+Lean verifies the homogeneous calculation in
+[PascalQuadratic.lean](PascalQuadratic.lean) and the polynomial argument in
+[PolynomialHasNoConic.lean](PolynomialHasNoConic.lean). The main declarations
+are `nonconic_polynomial_curve_three_line_bound`,
+`polynomial_graph_three_line_bound`, and `semicubical_curve_three_line_bound`.
+The independent script `check-pascal-expansion.py` also verifies that the
+affine Pascal determinant equals the six-point conic determinant with
+columns $1,x,x^2,y,xy,y^2$. Unrestricted H2 remains open.
