@@ -54,3 +54,44 @@ $(1-\sum_i t_i)\prod_i(1+t_i)\leq 1$, which yields the product estimate.
 The file was checked with Lean 4.33.1 and Mathlib commit
 0df444a360eaa60ab8c11dca51a86af692955474. Its public bounds use only
 propext, Classical.choice, and Quot.sound. [ShiftSupport.lean](ShiftSupport.lean)
+
+## Bounds by number of core primes
+
+Write $r$ for the number of distinct prime factors of $c$. The count
+below $X$ is at most
+
+$$
+\bigl(1+\lfloor\log_2(X+1)\rfloor\bigr)^{r+2}.
+$$
+
+In the leaf trace, only divisors $d\leq X+1$ of $c$ can occur. Each is
+determined by its $r$ prime valuations, and each valuation is at most
+$\lfloor\log_2(X+1)\rfloor$. This replaces the factor $\tau(c)$ in the
+fixed-core count by a bound independent of the identities and exponents
+of the core primes.
+
+For $r\leq1$, the same dyadic argument gives the following bound on the
+sum of $1/p$ for $p\in S$ with $p\geq 2^M$.
+
+$$
+E_M=\frac{2M^3+18M^2+66M+102}{2^M}.
+$$
+
+When $E_M<1$, the corresponding abundance product is at most
+$1/(1-E_M)$. Both estimates are uniform when the single repeated prime,
+its exponent, and the exponent of two all vary.
+
+For $c=z^e$, let $F$ be the product of $(1+1/p)$ over the simple primes
+$p<2^M$, and write $R=(1+z^{-e})F$. The exact unitary balance forces
+
+$$
+2(1-E_M)\le (1+2^{-a})R\le 2.
+$$
+
+The declaration one_repeated_prime_prefix_test takes the original
+natural-number product equality and verifies this interval over the
+rationals. A prefix satisfying $R<2(1-E_M)$ gives the bound
+$2^a\le R/(2(1-E_M)-R)$, as checked by two_power_bound_of_prefix_gap.
+The remaining step is to control which prefixes can arise uniformly.
+
+[One-repeated-prime step](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2)
