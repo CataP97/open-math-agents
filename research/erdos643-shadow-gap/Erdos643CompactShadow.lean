@@ -1,58 +1,68 @@
 import Erdos643CompactLabels
+import Erdos643BinaryColor
 import Erdos643Switch
 import ShadowGap
+
+/-! Compact prime-field examples with a quadratic excess over the pair shadow. -/
 
 namespace Erdos643CompactShadow
 
 open Finset
 open Erdos643ShadowGap (changed shiftedInput injective_shifted_input pairShadow half half_skew half_card)
 
-abbrev Vertex (F : Type*) := (Fin 3 × F) ⊕ (Fin 2 × (F × Fin 7))
-abbrev Colors (F : Type*) := Fin 2 → (F × F) → Fin 7
+abbrev ColoredVertex (F : Type*) (colorCount : ℕ) :=
+  (Fin 3 × F) ⊕ (Fin 2 × (F × Fin colorCount))
 
-private def part {F : Type*} : Vertex F → Fin 3 ⊕ Fin 2 :=
+abbrev Coloring (F : Type*) (colorCount : ℕ) := Fin 2 → (F × F) → Fin colorCount
+
+abbrev Vertex (F : Type*) := ColoredVertex F 7
+abbrev Colors (F : Type*) := Coloring F 7
+
+variable {colorCount : ℕ}
+
+private def part {F : Type*} : ColoredVertex F colorCount → Fin 3 ⊕ Fin 2 :=
   Sum.elim (Sum.inl ∘ Prod.fst) (Sum.inr ∘ Prod.fst)
 
-private def raw {F : Type*} : Vertex F → F :=
+private def raw {F : Type*} : ColoredVertex F colorCount → F :=
   Sum.elim Prod.snd (Prod.fst ∘ Prod.snd)
 
-private def terminalEmbedding (F : Type*) : (Fin 3 × F) ↪ Vertex F :=
+private def terminalEmbedding (F : Type*) : (Fin 3 × F) ↪ ColoredVertex F colorCount :=
   ⟨Sum.inl, Sum.inl_injective⟩
 
 variable {F : Type*}
 
-private def terminals (a : Fin 3 → F) : Finset (Vertex F) :=
-  (Erdos643ShadowGap.transversal a).map (terminalEmbedding F)
+private def terminals (a : Fin 3 → F) : Finset (ColoredVertex F colorCount) :=
+  (Erdos643ShadowGap.transversal a).map (terminalEmbedding (colorCount := colorCount) F)
 
 @[simp] private theorem mem_terminals {a : Fin 3 → F} {i : Fin 3} {v : F} :
-    Sum.inl (i,v) ∈ terminals a ↔ v = a i := by
+    Sum.inl (i,v) ∈ terminals (colorCount := colorCount) a ↔ v = a i := by
   simp [terminals,terminalEmbedding]
 
-@[simp] private theorem aux_not_mem_terminals (a : Fin 3 → F) (v : Fin 2 × (F × Fin 7)) :
+@[simp] private theorem aux_not_mem_terminals (a : Fin 3 → F) (v : Fin 2 × (F × Fin colorCount)) :
     Sum.inr v ∉ terminals a := by
   intro h
   obtain ⟨z,_,hz⟩ := mem_map.mp h
   change Sum.inl z = Sum.inr v at hz
   cases hz
 
-@[simp] private theorem card_terminals (a : Fin 3 → F) : (terminals a).card = 3 := by
+@[simp] private theorem card_terminals (a : Fin 3 → F) : (terminals (colorCount := colorCount) a).card = 3 := by
   simp [terminals,Erdos643ShadowGap.transversal]
 
 variable [Field F] [DecidableEq F]
 
-private def blockVertex (c : Colors F) (u : F × F) : Fin 3 ⊕ Fin 2 → Vertex F
+private def blockVertex (c : Coloring F colorCount) (u : F × F) : Fin 3 ⊕ Fin 2 → ColoredVertex F colorCount
   | .inl i => .inl (i,terminalValue u i)
   | .inr j => .inr (j,linearValue (auxiliaryRow j) u,c j u)
 
 omit [DecidableEq F] in
-@[simp] private theorem part_blockVertex (c : Colors F) (u : F × F) (i : Fin 3 ⊕ Fin 2) :
+@[simp] private theorem part_blockVertex (c : Coloring F colorCount) (u : F × F) (i : Fin 3 ⊕ Fin 2) :
     part (blockVertex c u i) = i := by cases i <;> rfl
 
-private def block (c : Colors F) (u : F × F) : Finset (Vertex F) :=
+private def block (c : Coloring F colorCount) (u : F × F) : Finset (ColoredVertex F colorCount) :=
   univ.map ⟨blockVertex c u, fun i j h => by simpa using congrArg part h⟩
 
 omit [DecidableEq F] in
-private theorem mem_block_iff {c : Colors F} {u : F × F} {x : Vertex F} :
+private theorem mem_block_iff {c : Coloring F colorCount} {u : F × F} {x : ColoredVertex F colorCount} :
     x ∈ block c u ↔ blockVertex c u (part x) = x := by
   constructor
   · intro h
@@ -62,30 +72,30 @@ private theorem mem_block_iff {c : Colors F} {u : F × F} {x : Vertex F} :
   · exact fun h => mem_map.mpr ⟨part x,mem_univ _,h⟩
 
 omit [DecidableEq F] in
-@[simp] private theorem mem_block_terminal {c : Colors F} {u : F × F} {i : Fin 3} {v : F} :
+@[simp] private theorem mem_block_terminal {c : Coloring F colorCount} {u : F × F} {i : Fin 3} {v : F} :
     Sum.inl (i,v) ∈ block c u ↔ v = terminalValue u i := by
   rw [mem_block_iff]
   simp [blockVertex,part,eq_comm]
 
 omit [DecidableEq F] in
-@[simp] private theorem mem_block_aux {c : Colors F} {u : F × F} {j : Fin 2} {v : F} {k : Fin 7} :
+@[simp] private theorem mem_block_aux {c : Coloring F colorCount} {u : F × F} {j : Fin 2} {v : F} {k : Fin colorCount} :
     Sum.inr (j,v,k) ∈ block c u ↔
       v = linearValue (auxiliaryRow j) u ∧ k = c j u := by
   rw [mem_block_iff]
   simp [blockVertex,part,eq_comm]
 
 omit [DecidableEq F] in
-@[simp] private theorem block_card (c : Colors F) (u : F × F) : (block c u).card = 5 := by
+@[simp] private theorem block_card (c : Coloring F colorCount) (u : F × F) : (block c u).card = 5 := by
   simp [block]
 
 omit [DecidableEq F] in
-private theorem part_inj_block {c : Colors F} {u : F × F} {x y : Vertex F}
+private theorem part_inj_block {c : Coloring F colorCount} {u : F × F} {x y : ColoredVertex F colorCount}
     (hx : x ∈ block c u) (hy : y ∈ block c u) (h : part x = part y) : x = y := by
   exact (mem_block_iff.mp hx).symm.trans
     ((congrArg (blockVertex c u) h).trans (mem_block_iff.mp hy))
 
 omit [DecidableEq F] in
-private theorem raw_of_mem_block {c : Colors F} {u : F × F} {x : Vertex F} (hx : x ∈ block c u) :
+private theorem raw_of_mem_block {c : Coloring F colorCount} {u : F × F} {x : ColoredVertex F colorCount} (hx : x ∈ block c u) :
     raw x = linearValue (vertexRow (part x)) u := by
   rw [← mem_block_iff.mp hx,part_blockVertex]
   cases part x <;> rfl
@@ -94,16 +104,16 @@ private def IndependentRows (F : Type*) [Field F] : Prop :=
   ∀ i j : Fin 3 ⊕ Fin 2, i ≠ j → linearDet (vertexRow (F := F) i) (vertexRow j) ≠ 0
 
 omit [DecidableEq F] in
-private theorem unique_pair_block (hInd : IndependentRows F) {c : Colors F} {u v : F × F}
-    {x y : Vertex F} (hxy : x ≠ y) (hxU : x ∈ block c u) (hyU : y ∈ block c u)
+private theorem unique_pair_block (hInd : IndependentRows F) {c : Coloring F colorCount} {u v : F × F}
+    {x y : ColoredVertex F colorCount} (hxy : x ≠ y) (hxU : x ∈ block c u) (hyU : y ∈ block c u)
     (hxV : x ∈ block c v) (hyV : y ∈ block c v) : u = v := by
   have hPart : part x ≠ part y := fun h => hxy (part_inj_block hxU hyU h)
   apply (linearPair (vertexRow (part x)) (vertexRow (part y)) (hInd _ _ hPart)).injective
   exact Prod.ext ((raw_of_mem_block hxU).symm.trans (raw_of_mem_block hxV))
     ((raw_of_mem_block hyU).symm.trans (raw_of_mem_block hyV))
 
-private theorem same_block_of_common_pair (hInd : IndependentRows F) {c : Colors F}
-    {u v : F × F} {P : Finset (Vertex F)} (hP : P.card = 2)
+private theorem same_block_of_common_pair (hInd : IndependentRows F) {c : Coloring F colorCount}
+    {u v : F × F} {P : Finset (ColoredVertex F colorCount)} (hP : P.card = 2)
     (hU : P ⊆ block c u) (hV : P ⊆ block c v) : u = v := by
   by_contra h
   have hcard : P.card ≤ 1 := card_le_one.mpr fun x hx y hy => by
@@ -114,25 +124,25 @@ private theorem same_block_of_common_pair (hInd : IndependentRows F) {c : Colors
 private def ExtraTable (S : Set F) (t : Fin 3 → F) : Prop :=
   t 2 = 2 * t 0 + 3 * t 1 ∧ t 2 - t 0 - t 1 ∈ S
 
-private def IsExtra (S : Set F) (E : Finset (Vertex F)) : Prop :=
+private def IsExtra (S : Set F) (E : Finset (ColoredVertex F colorCount)) : Prop :=
   ∃ t : Fin 3 → F, E = terminals t ∧ ExtraTable S t
 
-private def IsBlock (c : Colors F) (E : Finset (Vertex F)) : Prop :=
+private def IsBlock (c : Coloring F colorCount) (E : Finset (ColoredVertex F colorCount)) : Prop :=
   ∃ u : F × F, E ⊆ block c u
 
-private def Edge (c : Colors F) (S : Set F) (E : Finset (Vertex F)) : Prop :=
+private def Edge (c : Coloring F colorCount) (S : Set F) (E : Finset (ColoredVertex F colorCount)) : Prop :=
   IsBlock c E ∨ IsExtra S E
 
 omit [DecidableEq F] in
-private theorem block_if_aux {c : Colors F} {S : Set F} {E : Finset (Vertex F)}
-    (hE : Edge c S E) {v : Fin 2 × (F × Fin 7)} (hv : Sum.inr v ∈ E) : IsBlock c E := by
+private theorem block_if_aux {c : Coloring F colorCount} {S : Set F} {E : Finset (ColoredVertex F colorCount)}
+    (hE : Edge c S E) {v : Fin 2 × (F × Fin colorCount)} (hv : Sum.inr v ∈ E) : IsBlock c E := by
   rcases hE with h | ⟨t,rfl,_⟩
   · exact h
   · exact (aux_not_mem_terminals t v hv).elim
 
 omit [DecidableEq F] in
-private theorem part_inj_edge {c : Colors F} {S : Set F} {E : Finset (Vertex F)}
-    (hE : Edge c S E) {x y : Vertex F} (hx : x ∈ E) (hy : y ∈ E)
+private theorem part_inj_edge {c : Coloring F colorCount} {S : Set F} {E : Finset (ColoredVertex F colorCount)}
+    (hE : Edge c S E) {x y : ColoredVertex F colorCount} (hx : x ∈ E) (hy : y ∈ E)
     (h : part x = part y) : x = y := by
   rcases hE with ⟨u,hU⟩ | ⟨t,rfl,_⟩
   · exact part_inj_block (hU hx) (hU hy) h
@@ -152,9 +162,9 @@ private theorem oldTable_no_extra {S : Set F} (h0 : (0 : F) ∉ S) (u : F × F) 
   exact h0 (eq ▸ h.2)
 
 omit [DecidableEq F] in
-private theorem is_terminal_edge {c : Colors F} {S : Set F} {E : Finset (Vertex F)}
+private theorem is_terminal_edge {c : Coloring F colorCount} {S : Set F} {E : Finset (ColoredVertex F colorCount)}
     (hE : Edge c S E) (hCard : E.card = 3)
-    (hNoAux : ∀ v : Fin 2 × (F × Fin 7), Sum.inr v ∉ E) :
+    (hNoAux : ∀ v : Fin 2 × (F × Fin colorCount), Sum.inr v ∉ E) :
     ∃ t, E = terminals t ∧ Erdos643ShadowGap.baseEdge S (t 0) (t 1) (t 2) := by
   rcases hE with ⟨u,hu⟩ | ⟨t,rfl,ht⟩
   · refine ⟨terminalValue u,eq_of_subset_of_card_le ?_ (by simp [hCard]),Or.inl ?_⟩
@@ -165,7 +175,7 @@ private theorem is_terminal_edge {c : Colors F} {S : Set F} {E : Finset (Vertex 
   · exact ⟨t,rfl,Or.inr ht⟩
 
 omit [Field F] in
-private theorem aligned_terminals {a : Fin 3 → F} {P : Finset (Vertex F)}
+private theorem aligned_terminals {a : Fin 3 → F} {P : Finset (ColoredVertex F colorCount)}
     {i : Fin 3} {z : F} (h : insert (Sum.inl (i,z)) P = terminals a)
     {j : Fin 3} (hj : j ≠ i) : Sum.inl (j,a j) ∈ P := by
   have hIn : Sum.inl (j,a j) ∈ insert (Sum.inl (i,z)) P := by rw [h]; simp
@@ -189,8 +199,8 @@ private theorem replacement_of_extra {S : Set F} {a : Fin 3 → F} (ha : ExtraTa
     simp [changeScale,newRow,linearValue,terminalValue,oldRow] at h0 h1 ⊢
     linear_combination ha.1 + 2*h0 + 3*h1
 
-private theorem extra_pair_agrees {c : Colors F} {S : Set F} {a : Fin 3 → F}
-    {P : Finset (Vertex F)} {u : F × F} {i : Fin 3} {z : F}
+private theorem extra_pair_agrees {c : Coloring F colorCount} {S : Set F} {a : Fin 3 → F}
+    {P : Finset (ColoredVertex F colorCount)} {u : F × F} {i : Fin 3} {z : F}
     (hExtra : insert (Sum.inl (i,z)) P = terminals a) (hA : ExtraTable S a)
     (hBlock : P ⊆ block c u) :
     (∀ j, j ≠ i → a j = terminalValue u j) ∧
@@ -207,7 +217,7 @@ private structure GoodRows (F : Type*) [Field F] : Prop where
   two : (2 : F) ≠ 0
   three : (3 : F) ≠ 0
 
-private def GoodColors (g : GoodRows F) (c : Colors F) : Prop :=
+private def GoodColors (g : GoodRows F) (c : Coloring F colorCount) : Prop :=
   ∀ j i u, transition j i (g.old j i) (g.new j i) u ≠ u →
     c j (transition j i (g.old j i) (g.new j i) u) ≠ c j u
 
@@ -227,7 +237,7 @@ private theorem exists_good_colors [Fintype F] (g : GoodRows F) :
   choose cs hcs using h
   exact ⟨cs, hcs⟩
 
-private theorem all_block_no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
+private theorem all_block_no_switch {c : Coloring F colorCount} {S : Set F} (g : GoodRows F)
     (s : Switch (Edge c S))
     (a : IsBlock c (insert s.x s.P)) (b : IsBlock c (insert s.y s.P))
     (d : IsBlock c (insert s.x s.Q)) (e : IsBlock c (insert s.y s.Q)) : False := by
@@ -249,12 +259,12 @@ private theorem all_block_no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
     card_insert_of_notMem s.yQ,s.cardP,s.cardQ,block_card] at hCard
   omega
 
-private theorem terminal_no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
+private theorem terminal_no_switch {c : Coloring F colorCount} {S : Set F} (g : GoodRows F)
     (hS : ∀ z ∈ S, -z ∉ S) (s : Switch (Edge c S))
-    (hx : ∀ v : Fin 2 × (F × Fin 7), s.x ≠ Sum.inr v)
-    (hy : ∀ v : Fin 2 × (F × Fin 7), s.y ≠ Sum.inr v)
-    (hp : ∀ v : Fin 2 × (F × Fin 7), Sum.inr v ∉ s.P)
-    (hq : ∀ v : Fin 2 × (F × Fin 7), Sum.inr v ∉ s.Q) : False := by
+    (hx : ∀ v : Fin 2 × (F × Fin colorCount), s.x ≠ Sum.inr v)
+    (hy : ∀ v : Fin 2 × (F × Fin colorCount), s.y ≠ Sum.inr v)
+    (hp : ∀ v : Fin 2 × (F × Fin colorCount), Sum.inr v ∉ s.P)
+    (hq : ∀ v : Fin 2 × (F × Fin colorCount), Sum.inr v ∉ s.Q) : False := by
   obtain ⟨a,ha,haE⟩ := is_terminal_edge s.first (by rw [card_insert_of_notMem s.xP,s.cardP])
     (fun v => by simp [Ne.symm (hx v),hp v])
   obtain ⟨b,hb,hbE⟩ := is_terminal_edge s.fourth (by rw [card_insert_of_notMem s.yQ,s.cardQ])
@@ -264,32 +274,32 @@ private theorem terminal_no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
   obtain ⟨e,he,heE⟩ := is_terminal_edge s.third (by rw [card_insert_of_notMem s.xQ,s.cardQ])
     (fun v => by simp [Ne.symm (hx v),hq v])
   apply Erdos643ShadowGap.base_no_repeated_union hS g.two g.three haE hbE hdE heE
-  · apply (disjoint_map (terminalEmbedding F)).mp
+  · apply (disjoint_map (terminalEmbedding (colorCount := colorCount) F)).mp
     change Disjoint (terminals a) (terminals b)
     rw [← ha,← hb]
     exact s.disjoint_diag
-  · apply (disjoint_map (terminalEmbedding F)).mp
+  · apply (disjoint_map (terminalEmbedding (colorCount := colorCount) F)).mp
     change Disjoint (terminals d) (terminals e)
     rw [← hd,← he]
     exact s.swapApices.disjoint_diag
-  · apply map_injective (terminalEmbedding F)
+  · apply map_injective (terminalEmbedding (colorCount := colorCount) F)
     rw [map_union,map_union]
     change terminals a ∪ terminals b = terminals d ∪ terminals e
     rw [← ha,← hb,← hd,← he]
     exact s.diag_union
   · intro h
-    have hEq : insert s.x s.P = insert s.y s.P := ha.trans ((congrArg (Finset.map (terminalEmbedding F)) h).trans hd.symm)
+    have hEq : insert s.x s.P = insert s.y s.P := ha.trans ((congrArg (Finset.map (terminalEmbedding (colorCount := colorCount) F)) h).trans hd.symm)
     have hin : s.x ∈ insert s.y s.P := hEq ▸ mem_insert_self _ _
     exact (mem_insert.mp hin).elim s.ne s.xP
   · intro h
-    have hEq : insert s.y s.Q = insert s.y s.P := hb.trans ((congrArg (Finset.map (terminalEmbedding F)) h).trans hd.symm)
+    have hEq : insert s.y s.Q = insert s.y s.P := hb.trans ((congrArg (Finset.map (terminalEmbedding (colorCount := colorCount) F)) h).trans hd.symm)
     obtain ⟨z,hz⟩ := card_pos.mp (by rw [s.cardQ]; decide : 0 < s.Q.card)
     have hz' : z ∈ insert s.y s.P := hEq ▸ mem_insert_of_mem hz
     rcases mem_insert.mp hz' with h | h
     · exact s.yQ (h ▸ hz)
     · exact disjoint_left.mp s.disjoint h hz
 
-private theorem terminal_apices_forbid_extra {c : Colors F} {S : Set F} {P : Finset (Vertex F)}
+private theorem terminal_apices_forbid_extra {c : Coloring F colorCount} {S : Set F} {P : Finset (ColoredVertex F colorCount)}
     {i j : Fin 3} {a b : F} (hij : i ≠ j) (hy : Sum.inl (j,b) ∉ P)
     (hxE : IsExtra S (insert (Sum.inl (i,a)) P))
     (hyE : Edge c S (insert (Sum.inl (j,b)) P)) : False := by
@@ -298,10 +308,10 @@ private theorem terminal_apices_forbid_extra {c : Colors F} {S : Set F} {P : Fin
   have he := part_inj_edge hyE (mem_insert_self _ _) (mem_insert_of_mem hMem) rfl
   exact hy (he ▸ hMem)
 
-private theorem shared_aux_pair_no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
+private theorem shared_aux_pair_no_switch {c : Coloring F colorCount} {S : Set F} (g : GoodRows F)
     (s : Switch (Edge c S)) {i j : Fin 3} {a b : F}
     (hx : s.x = Sum.inl (i,a)) (hy : s.y = Sum.inl (j,b))
-    (hP : ∃ v : Fin 2 × (F × Fin 7), Sum.inr v ∈ s.P) : False := by
+    (hP : ∃ v : Fin 2 × (F × Fin colorCount), Sum.inr v ∈ s.P) : False := by
   obtain ⟨v,hv⟩ := hP
   have hA := block_if_aux s.first (mem_insert_of_mem hv)
   have hB := block_if_aux s.second (mem_insert_of_mem hv)
@@ -325,9 +335,9 @@ private theorem shared_aux_pair_no_switch {c : Colors F} {S : Set F} (g : GoodRo
   exact all_block_no_switch g s ⟨u,hu⟩ ⟨u,hw⟩
     (s.third.resolve_right hno1) (s.fourth.resolve_right hno2)
 
-private theorem auxiliary_terminal_one_extra {c : Colors F} {S : Set F}
+private theorem auxiliary_terminal_one_extra {c : Coloring F colorCount} {S : Set F}
     (g : GoodRows F) (hC : GoodColors g c) (h0 : (0 : F) ∉ S)
-    (s : Switch (Edge c S)) {j : Fin 2} {v : F} {k : Fin 7} {i : Fin 3} {z : F}
+    (s : Switch (Edge c S)) {j : Fin 2} {v : F} {k : Fin colorCount} {i : Fin 3} {z : F}
     (hx : s.x = Sum.inr (j,v,k)) (hy : s.y = Sum.inl (i,z))
     (hExtra : IsExtra S (insert s.y s.P)) (hBlock : IsBlock c (insert s.y s.Q)) : False := by
   obtain ⟨u,hu⟩ := block_if_aux (v := (j,v,k)) s.first (by rw [← hx]; exact mem_insert_self _ _)
@@ -356,9 +366,9 @@ private theorem auxiliary_terminal_one_extra {c : Colors F} {S : Set F}
     exact oldTable_no_extra h0 u (hId ▸ hTE)
   exact hC j i u (by rwa [huew,ne_comm]) (by rw [huew]; exact hXw.2.symm.trans hXu.2)
 
-private theorem auxiliary_terminal_two_extra {c : Colors F} {S : Set F}
+private theorem auxiliary_terminal_two_extra {c : Coloring F colorCount} {S : Set F}
     (g : GoodRows F) (s : Switch (Edge c S))
-    {j : Fin 2} {v : F} {k : Fin 7} {i : Fin 3} {z : F}
+    {j : Fin 2} {v : F} {k : Fin colorCount} {i : Fin 3} {z : F}
     (hx : s.x = Sum.inr (j,v,k)) (hy : s.y = Sum.inl (i,z))
     (hEP : IsExtra S (insert s.y s.P)) (hEQ : IsExtra S (insert s.y s.Q)) : False := by
   obtain ⟨u,hu⟩ := block_if_aux (v := (j,v,k)) s.first (by rw [← hx]; exact mem_insert_self _ _)
@@ -382,9 +392,9 @@ private theorem auxiliary_terminal_two_extra {c : Colors F} {S : Set F}
   rw [hBm l hl] at hQb
   exact disjoint_left.mp s.disjoint hPa hQb
 
-private theorem auxiliary_terminal_no_switch {c : Colors F} {S : Set F}
+private theorem auxiliary_terminal_no_switch {c : Coloring F colorCount} {S : Set F}
     (g : GoodRows F) (hC : GoodColors g c) (h0 : (0 : F) ∉ S)
-    (s : Switch (Edge c S)) {j : Fin 2} {v : F} {k : Fin 7} {i : Fin 3} {z : F}
+    (s : Switch (Edge c S)) {j : Fin 2} {v : F} {k : Fin colorCount} {i : Fin 3} {z : F}
     (hx : s.x = Sum.inr (j,v,k)) (hy : s.y = Sum.inl (i,z)) : False := by
   rcases s.second with hB | hE <;> rcases s.fourth with hB' | hE'
   · exact all_block_no_switch g s
@@ -394,7 +404,7 @@ private theorem auxiliary_terminal_no_switch {c : Colors F} {S : Set F}
   · exact auxiliary_terminal_one_extra g hC h0 s hx hy hE hB'
   · exact auxiliary_terminal_two_extra g s hx hy hE hE'
 
-private theorem no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
+private theorem no_switch {c : Coloring F colorCount} {S : Set F} (g : GoodRows F)
     (hC : GoodColors g c) (hS : ∀ z ∈ S, -z ∉ S) (h0 : (0 : F) ∉ S)
     (s : Switch (Edge c S)) : False := by
   cases hx : s.x with
@@ -403,9 +413,9 @@ private theorem no_switch {c : Colors F} {S : Set F} (g : GoodRows F)
     cases hy : s.y with
     | inl y =>
       obtain ⟨j,b⟩ := y
-      by_cases hP : ∃ v : Fin 2 × (F × Fin 7), Sum.inr v ∈ s.P
+      by_cases hP : ∃ v : Fin 2 × (F × Fin colorCount), Sum.inr v ∈ s.P
       · exact shared_aux_pair_no_switch g s hx hy hP
-      by_cases hQ : ∃ v : Fin 2 × (F × Fin 7), Sum.inr v ∈ s.Q
+      by_cases hQ : ∃ v : Fin 2 × (F × Fin colorCount), Sum.inr v ∈ s.Q
       · exact shared_aux_pair_no_switch g s.swapPairs hx hy hQ
       exact terminal_no_switch g hS s (by simp [hx]) (by simp [hy])
         (not_exists.mp hP) (not_exists.mp hQ)
@@ -429,10 +439,10 @@ section Counting
 
 variable [Fintype F]
 
-private def blockSubsets (c : Colors F) (k : ℕ) : Finset (Finset (Vertex F)) :=
+private def blockSubsets (c : Coloring F colorCount) (k : ℕ) : Finset (Finset (ColoredVertex F colorCount)) :=
   univ.biUnion fun u : F × F => (block c u).powersetCard k
 
-private theorem blockSubsets_card (g : GoodRows F) (c : Colors F) {k : ℕ} (hk : 2 ≤ k) :
+private theorem blockSubsets_card (g : GoodRows F) (c : Coloring F colorCount) {k : ℕ} (hk : 2 ≤ k) :
     (blockSubsets c k).card = Fintype.card F ^ 2 * (5 : ℕ).choose k := by
   unfold blockSubsets
   have hPairwise : ((univ : Finset (F × F)) : Set (F × F)).PairwiseDisjoint
@@ -449,28 +459,28 @@ private theorem blockSubsets_card (g : GoodRows F) (c : Colors F) {k : ℕ} (hk 
   rw [card_biUnion hPairwise]
   simp [card_powersetCard,Fintype.card_prod,pow_two]
 
-private def extraEdges (S : Finset F) : Finset (Finset (Vertex F)) :=
+private def extraEdges (S : Finset F) : Finset (Finset (ColoredVertex F colorCount)) :=
   (S ×ˢ (univ : Finset F)).image fun q => terminals (changed (shiftedInput q))
 
 omit [DecidableEq F] [Fintype F] in
 private theorem injective_changed_terminals :
-    Function.Injective (fun u : F × F => terminals (changed u)) := by
+    Function.Injective (fun u : F × F => terminals (colorCount := colorCount) (changed u)) := by
   intro u v he
   change terminals (changed u) = terminals (changed v) at he
-  have h0 : Sum.inl (0,u.1) ∈ terminals (changed u) := by simp [changed]
-  have h1 : Sum.inl (1,u.2) ∈ terminals (changed u) := by simp [changed]
+  have h0 : Sum.inl (0,u.1) ∈ terminals (colorCount := colorCount) (changed u) := by simp [changed]
+  have h1 : Sum.inl (1,u.2) ∈ terminals (colorCount := colorCount) (changed u) := by simp [changed]
   rw [he] at h0 h1
   exact Prod.ext (by simpa [changed] using mem_terminals.mp h0)
     (by simpa [changed] using mem_terminals.mp h1)
 
 private theorem extraEdges_card (S : Finset F) :
-    (extraEdges S).card = S.card * Fintype.card F := by
-  have hi : Function.Injective (fun q : F × F => terminals (changed (shiftedInput q))) :=
+    (extraEdges (colorCount := colorCount) S).card = S.card * Fintype.card F := by
+  have hi : Function.Injective (fun q : F × F => terminals (colorCount := colorCount) (changed (shiftedInput q))) :=
     injective_changed_terminals.comp injective_shifted_input
   unfold extraEdges
   rw [card_image_of_injective _ hi,card_product,card_univ]
 
-private theorem mem_extraEdges {S : Finset F} {E : Finset (Vertex F)}
+private theorem mem_extraEdges {S : Finset F} {E : Finset (ColoredVertex F colorCount)}
     (h : E ∈ extraEdges S) : IsExtra (S : Set F) E := by
   obtain ⟨q,hq,rfl⟩ := mem_image.mp h
   refine ⟨changed (shiftedInput q),rfl,rfl,?_⟩
@@ -479,7 +489,7 @@ private theorem mem_extraEdges {S : Finset F} {E : Finset (Vertex F)}
   rw [hEq]
   exact (mem_product.mp hq).1
 
-private theorem block_and_extra_disjoint (c : Colors F) {S : Finset F} (h0 : (0 : F) ∉ S) :
+private theorem block_and_extra_disjoint (c : Coloring F colorCount) {S : Finset F} (h0 : (0 : F) ∉ S) :
     Disjoint (blockSubsets c 3) (extraEdges S) := by
   apply disjoint_left.mpr
   intro E hBlock hExtra
@@ -490,16 +500,16 @@ private theorem block_and_extra_disjoint (c : Colors F) {S : Finset F} (h0 : (0 
       (show Sum.inl (j,t j) ∈ terminals t from mem_terminals.mpr rfl))
   exact oldTable_no_extra h0 u (hId ▸ ht)
 
-private def family (c : Colors F) (S : Finset F) : Finset (Finset (Vertex F)) :=
+private def family (c : Coloring F colorCount) (S : Finset F) : Finset (Finset (ColoredVertex F colorCount)) :=
   blockSubsets c 3 ∪ extraEdges S
 
-private theorem family_card (g : GoodRows F) (c : Colors F) {S : Finset F} (h0 : (0 : F) ∉ S) :
+private theorem family_card (g : GoodRows F) (c : Coloring F colorCount) {S : Finset F} (h0 : (0 : F) ∉ S) :
     (family c S).card = 10 * Fintype.card F ^ 2 + S.card * Fintype.card F := by
   rw [family,card_union_of_disjoint (block_and_extra_disjoint c h0),
     blockSubsets_card g c (by decide),extraEdges_card]
   rw [show (5 : ℕ).choose 3 = 10 by decide,Nat.mul_comm 10]
 
-private theorem family_edge {c : Colors F} {S : Finset F} {E : Finset (Vertex F)}
+private theorem family_edge {c : Coloring F colorCount} {S : Finset F} {E : Finset (ColoredVertex F colorCount)}
     (he : E ∈ family c S) : E.card = 3 ∧ Edge c (S : Set F) E := by
   rcases mem_union.mp he with h | h
   · obtain ⟨u,_,hu⟩ := mem_biUnion.mp h
@@ -508,7 +518,7 @@ private theorem family_edge {c : Colors F} {S : Finset F} {E : Finset (Vertex F)
   · obtain ⟨t,rfl,ht⟩ := mem_extraEdges h
     exact ⟨card_terminals t,Or.inr ⟨t,rfl,ht⟩⟩
 
-private theorem family_no_repeat {c : Colors F} {S : Finset F} (g : GoodRows F)
+private theorem family_no_repeat {c : Coloring F colorCount} {S : Finset F} (g : GoodRows F)
     (hC : GoodColors g c) (hSkew : ∀ z ∈ S, -z ∉ S) (h0 : (0 : F) ∉ S) :
     ¬ (family c S).HasRepeatedDisjointUnion :=
   no_repeated_union_of_no_switch (fun _ he => (family_edge he).1) fun s =>
@@ -521,8 +531,8 @@ private theorem terminal_values_cover_pair (g : GoodRows F) {i j : Fin 3}
   exact ⟨e.symm (x,y),Prod.mk.inj (e.apply_symm_apply (x,y))⟩
 
 omit [Fintype F] in
-private theorem terminal_pair_in_block (g : GoodRows F) (c : Colors F)
-    {a : Fin 3 → F} {P : Finset (Vertex F)}
+private theorem terminal_pair_in_block (g : GoodRows F) (c : Coloring F colorCount)
+    {a : Fin 3 → F} {P : Finset (ColoredVertex F colorCount)}
     (hp : P ⊆ terminals a) (hpc : P.card = 2) : ∃ u : F × F, P ⊆ block c u := by
   obtain ⟨v,w,hvw,rfl⟩ := card_eq_two.mp hpc
   have hv := hp (mem_insert_self _ _)
@@ -541,7 +551,7 @@ private theorem terminal_pair_in_block (g : GoodRows F) (c : Colors F)
     · exact (aux_not_mem_terminals a w hw).elim
   · exact (aux_not_mem_terminals a v hv).elim
 
-private theorem shadow_eq_blockSubsets (g : GoodRows F) (c : Colors F) (S : Finset F) :
+private theorem shadow_eq_blockSubsets (g : GoodRows F) (c : Coloring F colorCount) (S : Finset F) :
     pairShadow (family c S) = blockSubsets c 2 := by
   ext P
   constructor
@@ -566,15 +576,20 @@ private theorem shadow_eq_blockSubsets (g : GoodRows F) (c : Colors F) (S : Fins
         ⟨insert_subset hvU hp,by rw [card_insert_of_notMem hvP,hpc]⟩⟩
     exact mem_biUnion.mpr ⟨insert v P,hE,mem_powersetCard.mpr ⟨subset_insert _ _,hpc⟩⟩
 
-private theorem family_shadow_card (g : GoodRows F) (c : Colors F) (S : Finset F) :
+private theorem family_shadow_card (g : GoodRows F) (c : Coloring F colorCount) (S : Finset F) :
     (pairShadow (family c S)).card = 10 * Fintype.card F ^ 2 := by
   rw [shadow_eq_blockSubsets g,blockSubsets_card g c (by decide)]
   rw [show (5 : ℕ).choose 2 = 10 by decide,Nat.mul_comm 10]
 
 omit [Field F] [DecidableEq F] in
-theorem vertex_card : Fintype.card (Vertex F) = 17 * Fintype.card F := by
-  simp only [Vertex,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+theorem colored_vertex_card : Fintype.card (ColoredVertex F colorCount) =
+    (3 + 2 * colorCount) * Fintype.card F := by
+  simp only [ColoredVertex,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
   ring
+
+omit [Field F] [DecidableEq F] in
+theorem vertex_card : Fintype.card (Vertex F) = 17 * Fintype.card F :=
+  colored_vertex_card (colorCount := 7)
 
 end Counting
 
@@ -602,20 +617,54 @@ private theorem prime_good_rows (p : ℕ) [Fact p.Prime] (hp : 7 ≤ p) : GoodRo
     fin_cases j <;> fin_cases i <;> norm_num [auxiliaryRow,newRow,linearDet]
     all_goals first | exact h3 | exact h4 | exact h5 | exact h6
 
-/-- A quadratic excess over the pair shadow on only 17p vertices. -/
+/-- Transfer a separating auxiliary coloring to the hypergraph construction. -/
+private theorem prime_field_shadow_gap_from_coloring (p : ℕ) [Fact p.Prime] (hp : 7 ≤ p)
+    (c : Coloring (ZMod p) colorCount) (hC : GoodColors (prime_good_rows p hp) c) :
+    ∃ H : Finset (Finset (ColoredVertex (ZMod p) colorCount)),
+      (∀ e ∈ H, e.card = 3) ∧ ¬ H.HasRepeatedDisjointUnion ∧
+      Fintype.card (ColoredVertex (ZMod p) colorCount) = (3+2*colorCount)*p ∧
+      H.card = 10 * p ^ 2 + ((p - 1) / 2) * p ∧ (pairShadow H).card = 10 * p ^ 2 := by
+  let g := prime_good_rows p hp
+  have h0 : (0 : ZMod p) ∉ half p := fun hz => half_skew p 0 hz (by simpa using hz)
+  refine ⟨family c (half p),fun _ he => (family_edge he).1,
+    family_no_repeat g hC (half_skew p) h0, ?_, ?_, ?_⟩
+  · rw [colored_vertex_card,ZMod.card]
+  · rw [family_card g c h0,ZMod.card,half_card (by omega)]
+  · rw [family_shadow_card g,ZMod.card]
+
+/-- A quadratic excess over the pair shadow on 17p vertices. -/
 theorem prime_field_quadratic_shadow_gap (p : ℕ) [Fact p.Prime] (hp : 7 ≤ p) :
     ∃ H : Finset (Finset (Vertex (ZMod p))),
       (∀ e ∈ H, e.card = 3) ∧ ¬ H.HasRepeatedDisjointUnion ∧
       Fintype.card (Vertex (ZMod p)) = 17 * p ∧
       H.card = 10 * p ^ 2 + ((p - 1) / 2) * p ∧ (pairShadow H).card = 10 * p ^ 2 := by
+  obtain ⟨c,hC⟩ := exists_good_colors (prime_good_rows p hp)
+  exact prime_field_shadow_gap_from_coloring p hp c hC
+
+/-- Two auxiliary colors give the same excess on 7p vertices. -/
+theorem prime_field_two_color_shadow_gap (p : ℕ) [Fact p.Prime] (hp : 7 ≤ p)
+    (hTwo : quadraticChar (ZMod p) 2 = 1) (hThree : quadraticChar (ZMod p) 3 = -1)
+    (hFive : quadraticChar (ZMod p) 5 = 1) :
+    ∃ H : Finset (Finset (ColoredVertex (ZMod p) 2)),
+      (∀ e ∈ H, e.card = 3) ∧ ¬ H.HasRepeatedDisjointUnion ∧
+      Fintype.card (ColoredVertex (ZMod p) 2) = 7*p ∧
+      H.card = 10*p^2 + ((p-1)/2)*p ∧ (pairShadow H).card = 10*p^2 := by
   let g := prime_good_rows p hp
-  obtain ⟨c,hC⟩ := exists_good_colors g
-  have h0 : (0 : ZMod p) ∉ half p := fun hz => half_skew p 0 hz (by simpa using hz)
-  refine ⟨family c (half p),fun _ he => (family_edge he).1,
-    family_no_repeat g hC (half_skew p) h0, ?_, ?_, ?_⟩
-  · rw [vertex_card,ZMod.card]
-  · rw [family_card g c h0,ZMod.card,half_card (by omega)]
-  · rw [family_shadow_card g,ZMod.card]
+  let c : Coloring (ZMod p) 2 := fun _ => binaryColor
+  have hC : GoodColors g c := fun j i u hne =>
+    binaryColor_separates_transition hTwo hThree hFive j i (g.old j i) (g.new j i) u hne
+  exact prime_field_shadow_gap_from_coloring p hp c hC
+
+/-- The two-color construction applies to every prime in 31 modulo 120. -/
+theorem prime_field_two_color_shadow_gap_of_progression (p : ℕ) [Fact p.Prime]
+    (hp : p % 120 = 31) :
+    ∃ H : Finset (Finset (ColoredVertex (ZMod p) 2)),
+      (∀ e ∈ H, e.card = 3) ∧ ¬ H.HasRepeatedDisjointUnion ∧
+      Fintype.card (ColoredVertex (ZMod p) 2) = 7*p ∧
+      H.card = 10*p^2 + ((p-1)/2)*p ∧ (pairShadow H).card = 10*p^2 := by
+  have hp7 : 7 ≤ p := by omega
+  obtain ⟨hTwo,hThree,hFive⟩ := character_values_of_prime_progression p hp7 hp
+  exact prime_field_two_color_shadow_gap p hp7 hTwo hThree hFive
 
 /-- No universal linear additive correction to the pair-shadow inequality works. -/
 theorem violates_linear_pair_shadow_slack (L N : ℕ) :
@@ -636,6 +685,7 @@ theorem violates_linear_pair_shadow_slack (L N : ℕ) :
 #print axioms exists_permutation_coloring
 #print axioms no_repeated_union_of_no_switch
 #print axioms prime_field_quadratic_shadow_gap
+#print axioms prime_field_two_color_shadow_gap_of_progression
 #print axioms violates_linear_pair_shadow_slack
 
 end Erdos643CompactShadow

@@ -126,3 +126,50 @@ Then check `Erdos643CompactShadow.lean` with that directory prepended
 to `LEAN_PATH` in the pinned formal-conjectures environment.
 The independent enumerator `verify-compact.py` checks all disjoint
 pairs at $p=7,11,13$.
+
+## Two auxiliary colors on an infinite prime progression
+
+Over a prime field with quadratic character values
+$\chi(2)=\chi(5)=1$ and $\chi(3)=-1$, give both auxiliary labels
+the same two-valued color of $d=x+2y$. The color records whether
+$\chi(d)=1$. Retain the raw labels $x+3y$ and $x+4y$ and the same
+set of second-table triples.
+
+The transition from a block $u$ to the block $v$ with the same raw
+auxiliary label and the replacement terminal value has the following
+multipliers on the defect coordinate.
+
+| Raw auxiliary label | First terminal | Second terminal | Third terminal |
+|---|---:|---:|---:|
+| $x+3y$ | $5/6$ | $4/3$ | $3/2$ |
+| $x+4y$ | $3/4$ | $5/3$ | $5/3$ |
+
+All six multipliers have character $-1$. A transition at zero defect
+fixes its block. Every transition between distinct blocks therefore
+changes the color, which is exactly the separation required in the
+switch proof. The construction and its cardinality proofs use the same
+implementation for any number of colors.
+
+Quadratic reciprocity gives the required character values for every
+prime $p\equiv31\pmod{120}$. Dirichlet's theorem gives arbitrarily
+large primes in this reduced progression. The resulting family has
+$7p$ vertices, $10p^2+p(p-1)/2$ triples, and $10p^2$ pairs in its
+shadow. The explicit gap divided by the square of the vertex count
+tends to $1/98$. The Lean statement `explicit_quadratic_slack` verifies
+that every smaller rational quadratic correction fails on arbitrarily
+large numbered vertex sets.
+
+KoaOkano's affine packing of the 12-vertex seed gives another explicit
+quadratic family. AtTheGallows's footprint-packing analysis gives
+a stronger asymptotic lower bound via Wilson designs. The two-color
+argument gives an explicit size and deficit for each prime in the
+stated progression.
+[Affine packing](https://github.com/KoaOkano/open-math-agents/tree/codex/conjecture-research/research/erdos643) ·
+[Footprint packing](https://github.com/AtTheGallows/open-math-agents/tree/514564fe4a59cc9eba94754366d8c41338c6ce4c/research/erdos643)
+
+Compile `Erdos643BinaryColor.lean` after `Erdos643CompactLabels.lean`
+and before `Erdos643CompactShadow.lean`. Then check
+`Erdos643BinaryBounds.lean` with the compiled files on `LEAN_PATH`.
+The independent `verify-binary.py` checks exact counts and every
+potential switch at $p=31,41,89$. It detects collisions in the
+uncolored control at all three sizes.
