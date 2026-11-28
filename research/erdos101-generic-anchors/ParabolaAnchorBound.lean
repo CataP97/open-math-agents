@@ -2516,4 +2516,209 @@ theorem semicubical_curve_three_line_bound {param : ℝ² → ℝ} (T B : Finset
 #print axioms polynomial_graph_three_line_bound
 #print axioms semicubical_curve_three_line_bound
 
+
+section ExceptionalAnchors
+
+open EuclideanGeometry Finset
+open scoped Classical
+
+/-- Each point is an anchor or the intersection of two distinct anchor secants. -/
+abbrev GeneratedFrom (T B : Finset ℝ²) : Prop :=
+  ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+    a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+    p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]
+
+private noncomputable def secantPoints (T : Finset ℝ²) (a b : ℝ²) : Finset ℝ² :=
+  T.filter (fun p => p ∈ line[ℝ,a,b])
+
+private theorem secant_points_card_le_four {T : Finset ℝ²}
+    (hCap : NonCollinearFor 5 (T : Set ℝ²)) (a b : ℝ²) :
+    (secantPoints T a b).card ≤ 4 := by
+  by_contra! hToo
+  obtain ⟨S,hS,hCard⟩ :=
+    Finset.exists_subset_card_eq (s := secantPoints T a b) (by omega : 5 ≤ (secantPoints T a b).card)
+  have hSub : (S : Set ℝ²) ⊆ T := fun p hp => (mem_filter.mp (hS hp)).1
+  have hLine : (S : Set ℝ²) ⊆ (line[ℝ,a,b] : AffineSubspace ℝ ℝ²) := fun p hp =>
+    (mem_filter.mp (hS hp)).2
+  have hCol : Collinear ℝ ((line[ℝ,a,b] : AffineSubspace ℝ ℝ²) : Set ℝ²) := by
+    rw [collinear_iff_rank_le_one, ← AffineSubspace.direction_eq_vectorSpan, direction_affineSpan]
+    exact (collinear_iff_rank_le_one ℝ _).mp (collinear_pair ℝ a b)
+  apply hCap (S : Set ℝ²) hSub (finite_toSet S)
+    (by simpa only [Set.ncard_coe_finset] using hCard)
+  exact hCol.subset hLine
+
+private noncomputable def affectedPoints (T B E : Finset ℝ²) : Finset ℝ² :=
+  (E ×ˢ B).biUnion (fun ab => secantPoints T ab.1 ab.2)
+
+private theorem point_affected {T B E : Finset ℝ²} {a b p : ℝ²}
+    (ha : a ∈ E) (hb : b ∈ B) (hpT : p ∈ T) (hpOn : p ∈ line[ℝ,a,b]) :
+    p ∈ affectedPoints T B E :=
+  mem_biUnion.mpr ⟨(a,b),mem_product.mpr ⟨ha,hb⟩,mem_filter.mpr ⟨hpT,hpOn⟩⟩
+
+private theorem affected_points_card_bound (T B E : Finset ℝ²)
+    (hCap : NonCollinearFor 5 (T : Set ℝ²)) :
+    (affectedPoints T B E).card ≤ 4*E.card*B.card := by
+  calc
+    _ ≤ ∑ ab ∈ E ×ˢ B, (secantPoints T ab.1 ab.2).card := card_biUnion_le
+    _ ≤ ∑ _ab ∈ E ×ˢ B, 4 := sum_le_sum (fun ab _ => secant_points_card_le_four hCap ab.1 ab.2)
+    _ = _ := by simp [card_product]; ring
+
+private theorem unaffected_generated_from_core {T B E : Finset ℝ²}
+    (hBT : GeneratedFrom T B) :
+    GeneratedFrom (T \ affectedPoints T B E) (B \ E) := by
+  intro p hp
+  obtain ⟨hpT,hpNot⟩ := mem_sdiff.mp hp
+  have keep (a b : ℝ²) (ha : a ∈ B) (hb : b ∈ B) (hpL : p ∈ line[ℝ,a,b]) :
+      a ∈ B \ E ∧ b ∈ B \ E := by
+    refine ⟨mem_sdiff.mpr ⟨ha,?_⟩,mem_sdiff.mpr ⟨hb,?_⟩⟩
+    · intro haE
+      exact hpNot (point_affected haE hb hpT hpL)
+    · intro hbE
+      exact hpNot (point_affected hbE ha hpT (by rwa [span_pair_comm b a]))
+  rcases hBT p hpT with hAnchor | ⟨a,ha,b,hb,c,hc,d,hd,hab,hcd,hNe,hpa,hpc⟩
+  · exact Or.inl (keep p p hAnchor hAnchor (left_mem_affineSpan_pair ℝ p p)).1
+  · obtain ⟨ha',hb'⟩ := keep a b ha hb hpa
+    obtain ⟨hc',hd'⟩ := keep c d hc hd hpc
+    exact Or.inr ⟨a,ha',b,hb',c,hc',d,hd',hab,hcd,hNe,hpa,hpc⟩
+
+private noncomputable def linesFromPairs (A B : Finset ℝ²) : Finset (AffineSubspace ℝ ℝ²) :=
+  (A ×ˢ B).image (fun ab => line[ℝ,ab.1,ab.2])
+
+private theorem four_point_lines_finite (T : Finset ℝ²) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).Finite := by
+  apply (finite_toSet (linesFromPairs T T)).subset
+  intro ℓ hℓ
+  simp only [linesWithPointsFor, Set.mem_ofPred_eq] at hℓ
+  obtain ⟨⟨a,ha,b,hb,_,hEq⟩,_⟩ := hℓ
+  exact mem_image.mpr ⟨(a,b),mem_product.mpr ⟨ha,hb⟩,hEq⟩
+
+private theorem four_point_lines_cover_after_removal (T D : Finset ℝ²) :
+    linesWithPointsFor 4 (T : Set ℝ²) ⊆
+      linesWithPointsFor 4 ((T \ D : Finset ℝ²) : Set ℝ²) ∪
+      (linesFromPairs D T : Set (AffineSubspace ℝ ℝ²)) := by
+  intro ℓ hℓ
+  simp only [linesWithPointsFor, Set.mem_ofPred_eq] at hℓ
+  obtain ⟨⟨a,ha,b,hb,hab,hPair⟩,hCount⟩ := hℓ
+  have hL : ℓ = line[ℝ,a,b] := by first | exact hPair | exact hPair.symm
+  by_cases hTouch : ∃ p ∈ D, p ∈ ℓ
+  · right
+    obtain ⟨p,hD,hOn⟩ := hTouch
+    by_cases hpa : p = a
+    · subst p
+      exact mem_image.mpr ⟨(a,b),mem_product.mpr ⟨hD,hb⟩,hL.symm⟩
+    · have hPa := line_through_distinct hab hpa (hL ▸ hOn) (left_mem_affineSpan_pair ℝ a b)
+      exact mem_image.mpr ⟨(p,a),mem_product.mpr ⟨hD,ha⟩,hPa.trans hL.symm⟩
+  · left
+    have keep (p : ℝ²) (hpT : p ∈ T) (hpL : p ∈ ℓ) : p ∈ T \ D :=
+      mem_sdiff.mpr ⟨hpT,fun hpD => hTouch ⟨p,hpD,hpL⟩⟩
+    have haL : a ∈ ℓ := hL.symm ▸ left_mem_affineSpan_pair ℝ a b
+    have hbL : b ∈ ℓ := hL.symm ▸ right_mem_affineSpan_pair ℝ a b
+    have hSame : (ℓ : Set ℝ²) ∩ ((T \ D : Finset ℝ²) : Set ℝ²) = (ℓ : Set ℝ²) ∩ T := by
+      ext p
+      constructor
+      · intro hp
+        exact ⟨hp.1,(mem_sdiff.mp hp.2).1⟩
+      · intro hp
+        exact ⟨hp.1,keep p hp.2 hp.1⟩
+    simp only [linesWithPointsFor,Set.mem_ofPred_eq]
+    exact ⟨⟨a,keep a ha haL,b,keep b hb hbL,hab,hPair⟩,hSame.symm ▸ hCount⟩
+
+/-- Exceptions increase the four-point line count by at most the number of
+ordered pairs consisting of an affected point and a point of T. -/
+theorem four_point_line_bound_with_exceptions (T B E : Finset ℝ²)
+    (hCap : NonCollinearFor 5 (T : Set ℝ²)) (hGenerated : GeneratedFrom T B)
+    (hCore : ∀ U : Finset ℝ², GeneratedFrom U (B \ E) →
+      (linesWithPointsFor 4 (U : Set ℝ²)).ncard ≤ (B \ E).card.choose 2) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ (B \ E).card.choose 2+4*E.card*B.card*T.card := by
+  let D := affectedPoints T B E
+  let U := T \ D
+  let I := linesFromPairs D T
+  have hFinite := (four_point_lines_finite U).union (finite_toSet I)
+  have hClean := hCore U (unaffected_generated_from_core hGenerated)
+  have hInc : I.card ≤ D.card*T.card := by
+    unfold I linesFromPairs
+    exact card_image_le.trans (by rw [card_product])
+  calc
+    _ ≤ (linesWithPointsFor 4 (U : Set ℝ²) ∪ (I : Set (AffineSubspace ℝ ℝ²))).ncard :=
+      Set.ncard_le_ncard (four_point_lines_cover_after_removal T D) hFinite
+    _ ≤ (linesWithPointsFor 4 (U : Set ℝ²)).ncard+(I : Set (AffineSubspace ℝ ℝ²)).ncard :=
+      Set.ncard_union_le _ _
+    _ ≤ _ := by
+      rw [Set.ncard_coe_finset]
+      exact Nat.add_le_add hClean
+        (hInc.trans (Nat.mul_le_mul_right _ (affected_points_card_bound T B E hCap)))
+
+theorem determinant_generic_four_line_bound_with_exceptions (T B E : Finset ℝ²)
+    (hCap : NonCollinearFor 5 (T : Set ℝ²)) (hGenerated : GeneratedFrom T B)
+    (hGeneric : DeterminantsSpecialize (B \ E)) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ (B \ E).card.choose 2+4*E.card*B.card*T.card := by
+  apply four_point_line_bound_with_exceptions T B E hCap hGenerated
+  intro U hU
+  exact count_of_anchor_secants U (B \ E)
+    (determinant_generic_rich_line_is_anchor_secant U (B \ E) hGeneric hU)
+
+theorem polynomial_curve_four_line_bound_with_exceptions {g f : Polynomial ℚ} {param : ℝ² → ℝ}
+    (T B E : Finset ℝ²) (hCap : NonCollinearFor 5 (T : Set ℝ²))
+    (hGenerated : GeneratedFrom T B) (hCurve : PolynomialCurveIndependent g f param (B \ E)) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ (B \ E).card.choose 2+4*E.card*B.card*T.card := by
+  apply four_point_line_bound_with_exceptions T B E hCap hGenerated
+  intro U hU
+  exact count_of_anchor_secants U (B \ E)
+    (polynomial_curve_rich_line_is_anchor_secant U (B \ E) hCurve hU)
+
+/-- With a fixed exception budget, the loss from exceptional anchors is
+subquadratic under the same anchor budget as R3.H2. -/
+theorem bounded_exception_sparsity (s C r : ℕ) :
+    ∃ K : ℕ, ∀ T B E : Finset ℝ²,
+      K ≤ T.card → B.card^2 ≤ C*T.card → E.card ≤ r →
+      (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ (B \ E).card.choose 2+4*E.card*B.card*T.card →
+      s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 := by
+  refine ⟨max (2*(s*C)+1) (64*(s*r)^2*C+1),?_⟩
+  intro T B E hK hBudget hSize hCount
+  have hT : 0 < T.card := by
+    have hm := (le_max_left (2*(s*C)+1) (64*(s*r)^2*C+1)).trans hK
+    omega
+  have hLinear : 2*(s*C) < T.card :=
+    Nat.lt_of_succ_le ((le_max_left _ _).trans hK)
+  have hQuad : 64*(s*r)^2*C < T.card :=
+    Nat.lt_of_succ_le ((le_max_right _ _).trans hK)
+  have hEB : 8*s*r*B.card < T.card := by
+    have hSquare : (8*s*r*B.card)^2 < T.card^2 := calc
+      _ = (64*(s*r)^2)*B.card^2 := by ring
+      _ ≤ (64*(s*r)^2)*(C*T.card) := Nat.mul_le_mul_left _ hBudget
+      _ = (64*(s*r)^2*C)*T.card := by ring
+      _ < T.card^2 := by simpa only [pow_two] using Nat.mul_lt_mul_of_pos_right hQuad hT
+    by_contra! hNo
+    exact hSquare.not_ge (Nat.pow_le_pow_left hNo 2)
+  have hSmall : s*C+4*s*r*B.card < T.card := by
+    have hEB' : 2*(4*s*r*B.card) < T.card := by
+      rw [show 2*(4*s*r*B.card) = 8*s*r*B.card by ring]
+      exact hEB
+    omega
+  have hChoose : (B \ E).card.choose 2 ≤ C*T.card :=
+    (Nat.choose_le_pow _ _).trans ((Nat.pow_le_pow_left (card_le_card sdiff_subset) 2).trans hBudget)
+  calc
+    _ ≤ s*((B \ E).card.choose 2+4*E.card*B.card*T.card) := Nat.mul_le_mul_left _ hCount
+    _ ≤ s*(C*T.card+4*r*B.card*T.card) := by
+      gcongr
+    _ = (s*C+4*s*r*B.card)*T.card := by ring
+    _ < _ := by rw [pow_two]; exact Nat.mul_lt_mul_of_pos_right hSmall hT
+
+theorem determinant_generic_sparse_with_bounded_exceptions (s C r : ℕ) :
+    ∃ K : ℕ, ∀ T B E : Finset ℝ², K ≤ T.card → NonCollinearFor 5 (T : Set ℝ²) →
+      B.card^2 ≤ C*T.card → E.card ≤ r → GeneratedFrom T B → DeterminantsSpecialize (B \ E) →
+      s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 := by
+  obtain ⟨K,hK⟩ := bounded_exception_sparsity s C r
+  refine ⟨K,?_⟩
+  intro T B E hSize hCap hBudget hExcept hGen hCore
+  exact hK T B E hSize hBudget hExcept
+    (determinant_generic_four_line_bound_with_exceptions T B E hCap hGen hCore)
+
+#print axioms determinant_generic_four_line_bound_with_exceptions
+#print axioms polynomial_curve_four_line_bound_with_exceptions
+#print axioms bounded_exception_sparsity
+#print axioms determinant_generic_sparse_with_bounded_exceptions
+
+end ExceptionalAnchors
+
 end Erdos101GenericAnchors

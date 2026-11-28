@@ -368,3 +368,39 @@ are `nonconic_polynomial_curve_three_line_bound`,
 The independent script `check-pascal-expansion.py` also verifies that the
 affine Pascal determinant equals the six-point conic determinant with
 columns $1,x,x^2,y,xy,y^2$. Unrestricted H2 remains open.
+
+## Four-point lines with exceptional anchors
+
+Let $E$ be a subset of the anchors $B$ and set $A=B\setminus E$.
+Suppose no five points of $T$ are collinear. Assume that the anchors
+in $A$ obey the secant classification, for example through determinant
+specialization or the locally independent polynomial-curve hypotheses.
+Then the number of lines through exactly four points of $T$ is at most
+\[
+ \binom{|A|}{2}+4|E||B||T|.
+\]
+
+For each ordered pair from $E\times B$, delete the points of $T$ on its
+affine span. Each span contains at most four points. This includes each
+exceptional anchor, by using that anchor twice. Each retained point
+is an anchor of $A$ or has generating secants whose endpoints all belong
+to $A$. A four-point line untouched by the deletion still has exactly
+four retained points, so it is an anchor secant of $A$. Every touched
+line is determined by a discarded point and one other point of $T$.
+There are at most $4|E||B|$ discarded points.
+
+The bound proves the required strict inequality
+$s\,|\mathrm{Lines}_4(T)|<|T|^2$ when $|B|^2\le C|T|$, $|E|\le r$,
+and
+\[
+ |T|\ge\max(2sC+1,\ 64(sr)^2C+1).
+\]
+The bound also gives a subquadratic error whenever
+$|E||B|=o(|T|)$. The existence of a small dependent subset in R6.H2
+alone does not ensure that the remaining anchors satisfy the
+classification, so the unrestricted step remains open.
+
+Lean checks `four_point_line_bound_with_exceptions`, the instances
+for determinant specialization and polynomial curves, and
+`determinant_generic_sparse_with_bounded_exceptions` in
+[ParabolaAnchorBound.lean](ParabolaAnchorBound.lean).
