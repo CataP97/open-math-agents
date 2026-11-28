@@ -146,3 +146,85 @@ local files in this order.
 10. FermatNineSupplier.lean
 
 Each file uses the axioms audit for the principal declarations.
+
+## Forced factors in higher Fermat strata
+
+The following certificates extend the exponent divisibility calculation
+to 20 factors in 17 additional strata. For each displayed factor $p$,
+the certified power of two dividing $p-1$ exceeds $\sqrt p$. The partial
+Pocklington test uses just that power of two. Repeated squaring verifies
+$p\mid F_k$ without constructing $F_k$. The obstruction primes force
+successive doublings of the divisor of $v_p(n)$.
+[Fermat Search factor records](https://www.fermatsearch.org/factors/faclist.php)
+
+| $k$ | Factor $p$ | Divisor of $v_p(n)$ | Obstruction primes |
+|---|---:|---:|---|
+| 15 | 1214251009 | 4 | 5, 37 |
+| 16 | 825753601 | 16 | 113, 17, 353, 97 |
+| 18 | 13631489 | 2 | 3 |
+| 19 | 70525124609 | 4 | 3, 29 |
+| 21 | 4485296422913 | 64 | 3, 5, 977, 17, 193, 769 |
+| 23 | 167772161 | 2 | 3 |
+| 25 | 25991531462657 | 4 | 3, 5 |
+| 26 | 76861124116481 | 2 | 3 |
+| 27 | 151413703311361 | 2 | 179 |
+| 28 | 1766730974551267606529 | 16 | 3, 17, 41, 401 |
+| 29 | 2405286912458753 | 4 | 3, 5 |
+| 30 | 640126220763137 | 128 | 3, 5, 113, 17, 97, 1153, 257 |
+| 30 | 1095981164658689 | 2 | 3 |
+| 36 | 2748779069441 | 4 | 3, 101 |
+| 36 | 1033434552359452673 | 64 | 3, 5, 113, 97, 193, 257 |
+| 38 | 6597069766657 | 4 | 7, 5 |
+| 38 | 2917004348489729 | 8 | 3, 29, 17 |
+| 39 | 46179488366593 | 16 | 11, 5, 17, 193 |
+| 42 | 1529992420282859521 | 2 | 11 |
+| 43 | 7482850493766970889994241 | 32 | 43, 37, 89, 17, 97 |
+
+For $k=21,30,36$, the tracked set $U$ consists of the factors in the
+corresponding table rows. Every tracked factor is $2\bmod 3$ and occurs
+to the first power in $F_k$. The upper bounds on $|S|$ and the
+thickness inequalities give a repeated prime below $2424833$. The
+disjoint prime stages for $U$ and that smaller member give a joint
+upper bound of $|S|-1$ for the supply from the component at 2. Write
+$E=\sum_{p\in U}v_p(n)$, let $I$ count the valuations supplied by
+components at primes in $U$, and let $X$ count the valuations supplied
+by odd components outside $U$. Then $E+1\le |S|+I+X$.
+
+For $F_{21}$, $I=0$ because a prime cannot supply itself. For the pairs
+in $F_{30}$ and $F_{36}$, the four cross-congruences give the divisors
+below, in the respective directions. A crossed valuation is at most
+$1+v_p(e)$ when the source exponent is $e$ and the receiving prime is
+$p$, as checked by reduction modulo $p^2$. It follows that $4I\le8+E$.
+
+| Stratum | Receiving prime $p$ | Source prime $q$ | Divisor of the source exponent |
+|---|---:|---:|---:|
+| $F_{30}$ | 640126220763137 | 1095981164658689 | $2^{31}$ |
+| $F_{30}$ | 1095981164658689 | 640126220763137 | $2^{32}$ |
+| $F_{36}$ | 1033434552359452673 | 2748779069441 | $2^{37}$ |
+| $F_{36}$ | 2748779069441 | 1033434552359452673 | $2^{38}$ |
+
+Let $T$ be the smaller cross-exponent divisor for the given pair. If
+$E<T$, there is no internal contribution. If $E\ge T$, the two supply
+inequalities give $3T\le4(|S|+X)+4$. In this range the external bound is
+stronger than the one from the minimum forced demand. In particular,
+the following lower bounds on $X$ hold in the two branches. A single
+odd component can supply more than one copy.
+
+| Stratum | $E$ at least | 223/607 | 223/991/1783 |
+|---|---:|---:|---:|
+| $F_{21}$ | 64 | 21 | 45 |
+| $F_{30}$ | 130 | 87 | 111 |
+| $F_{36}$ | 68 | 25 | 49 |
+
+The stronger bounds when $E\ge T$ are $1610612691$ and $1610612715$
+respectively for $F_{30}$, and $103079215059$ and $103079215083$ for
+$F_{36}$. These also apply when a tracked component supplies the other
+tracked prime. The estimates are necessary conditions on the higher
+strata and leave the uniform upper bound on $a$ open.
+
+Run `python3 build-higher-strata.py` to regenerate `FermatHigherStrata.lean`.
+In the pinned project environment, compile `FermatHigherCertificate.lean`
+and `FermatHigherStrata.lean`, then `FermatHigherCross.lean` and
+`FermatHigherSupplyCore.lean`. Check `FermatHigherSupply.lean`. These files
+use the prior kernel and seed-capacity modules. Axiom audits are included
+in the Lean sources.

@@ -209,12 +209,12 @@ private instance (q : ℕ) : Decidable (smallObstructionPrime q) := by
   unfold smallObstructionPrime
   infer_instance
 
-private def validObstructions (z : ℕ) : ℕ → List ℕ → Prop
+def validObstructions (z : ℕ) : ℕ → List ℕ → Prop
   | _, [] => True
   | e, q :: rest => smallObstructionPrime q ∧ q ∣ 1+z^e ∧
       validObstructions z (2*e) rest
 
-private instance (z e : ℕ) (l : List ℕ) : Decidable (validObstructions z e l) := by
+instance (z e : ℕ) (l : List ℕ) : Decidable (validObstructions z e l) := by
   induction l generalizing e with
   | nil => exact isTrue trivial
   | cons q rest ih =>
@@ -233,7 +233,7 @@ private theorem obstruction_list_multiple {n z : ℕ} (h : Branch n)
     have hd := force_next_power_two h hz hzLarge hq hq2 hqLow hqRemain hBad hPrev
     simpa [pow_succ,mul_assoc] using ih (2*e) hOther hd
 
-private theorem power_dvd_of_fermat_obstructions {n z b : ℕ} (h : Branch n)
+theorem power_dvd_of_fermat_obstructions {n z b : ℕ} (h : Branch n)
     (hz : z.Prime) (hzLarge : 223 < z) (hFact : z ∣ 2^b+1)
     (hStratum : padicValNat 2 n % (2*b) = b) (l : List ℕ)
     (hValid : validObstructions z 1 l) :

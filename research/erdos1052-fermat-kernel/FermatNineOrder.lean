@@ -88,6 +88,20 @@ private theorem exists_cross_minus_one_exponent {p q : ℕ}
   · exact ⟨185410015656882700381196785475484368514985195274379755976455329036103939876176252023204677923485184,by decide +kernel,power_minus_one_2_1⟩
   · exact (hne rfl).elim
 
+/-- A checked negative-one power forces every contributing exponent to
+contain its stated power of two. -/
+theorem cross_supply_requires_two_power {p q e d k : ℕ} (hp : 2 < p)
+    (hD : 2^k ∣ d) (hQ : (q : ZMod p)^d = -1) (hd : p ∣ q^e+1) : 2^k ∣ e := by
+  have hZ := (ZMod.natCast_eq_zero_iff (q^e+1) p).mpr hd
+  push_cast at hZ
+  have hE : (q : ZMod p)^e = -1 := eq_neg_of_add_eq_zero_left hZ
+  have hOne : (-1 : ZMod p) ≠ 1 := by
+    intro he
+    have hTwo : (2 : ZMod p) = 0 := by linear_combination -he
+    have hDiv := (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa only [Nat.cast_ofNat] using hTwo)
+    exact (not_le_of_gt hp) (Nat.le_of_dvd (by decide : 0 < 2) hDiv)
+  exact two_power_divides_of_common_minus_one hOne hD hQ hE
+
 /-- Internal odd supply between distinct F₉ factors requires an
 exponent divisible by 512. -/
 theorem cross_supply_requires_512 {p q e : ℕ}
@@ -95,16 +109,7 @@ theorem cross_supply_requires_512 {p q e : ℕ}
     (hd : p ∣ q^e+1) : 512 ∣ e := by
   have hp4 := (info hp).2.1
   obtain ⟨d,hd512,hQ⟩ := exists_cross_minus_one_exponent hp hq hne
-  have hZ := (ZMod.natCast_eq_zero_iff (q^e+1) p).mpr hd
-  push_cast at hZ
-  have hE : (q : ZMod p)^e = -1 := eq_neg_of_add_eq_zero_left hZ
-  have hOne : (-1 : ZMod p) ≠ 1 := by
-    intro he
-    have hTwo : (2 : ZMod p) = 0 := by linear_combination -he
-    have hD := (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa only [Nat.cast_ofNat] using hTwo)
-    have h := Nat.le_of_dvd (by decide : 0 < 2) hD
-    omega
-  exact two_power_divides_of_common_minus_one (k := 9) hOne hd512 hQ hE
+  exact cross_supply_requires_two_power (k := 9) (by omega) hd512 hQ hd
 
 #print axioms cross_supply_requires_512
 
