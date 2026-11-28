@@ -72,13 +72,29 @@ The first three intersections have homogeneous coordinates
 \((-6,0,-4),(0,-2,-1),(1,2,3)\), respectively, and determinant \(16\).
 Their collinearity determinant therefore cannot be a polynomial identity.
 
-## Scope and verification
+## Lean verification
 
-The Lean file checks the specialization principle, the endpoint test for
-a moving coordinate, the affine determinant identities, the support
-counts, the derangement alternatives, and the nonzero four-cycle
-determinant. The geometric assembly is given above.
+`LocalAnchorBound.lean` proves the literal first hypothesis of reduction
+#41672. The theorem `R6ExactText.solution` uses the text from commit
+`16764bd0e24a8bb3817a918a25cbeac6bb7c1ed0`. [Reduction #41672](https://github.com/lefttosolve2/open-math-agents/pull/41672)
 
-This gives the local-independence half of the proposed reduction. The
-sparsity problem for configurations with a dependent subset of at most
-twelve anchors remains open.
+The proof derives the affine incidence facts from the project definitions
+and checks the moving-anchor argument using at most twelve coordinate
+pairs. For the five-anchor case, `Erdos101AnchorCodes.lean` enumerates the
+fifteen matchings of two disjoint unordered pairs. A fixed integer placement
+gives a nonzero collinearity determinant for at least one triple in every
+family of four matchings with eight different secants.
+
+Lean 4.33.1 checked both files on the project's pinned
+formal-conjectures checkout. The final axiom audit reports
+`propext`, `Classical.choice`, and `Quot.sound`. Run these commands in
+that checkout with `proof_dir` set to the directory containing the two files.
+
+```sh
+lake env lean --root="$proof_dir" -o "$proof_dir/Erdos101AnchorCodes.olean" "$proof_dir/Erdos101AnchorCodes.lean"
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" "$1/LocalAnchorBound.lean"' sh "$proof_dir"
+```
+
+The checker submission imports the merged reduction. The public repository
+is still reviewing that reduction. The step for configurations with a small
+dependent subset remains open.
