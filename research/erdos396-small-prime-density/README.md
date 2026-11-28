@@ -73,3 +73,51 @@ Compile `SmallPrimeDensity.lean`, `QuadraticPrimeDensity.lean`,
 to files of the same basename with extension `.olean`. Then check
 `PolynomialPrimeDensity.lean` with the source directory on `LEAN_PATH`.
 The proof audits use only the usual three axioms.
+
+## A uniform moderate-prime cutoff for a quadratic family
+
+Let $f(t)=At^2+Bt+C$ and fix a window width $W$. For a prime $p\ge W$,
+only the term at offset $f(t)\bmod p$ can contribute a valuation. If
+$p\nmid A$, each shift $f(t)-i$ has at most two root classes modulo
+$p$. If its discriminant is nonzero modulo $p$, the derivative is
+invertible at these roots.
+
+In a root class $t=r+pu$, divide the endpoint by $p$. The quotient
+is $\lfloor f(r)/p\rfloor+(2Ar+B)u+pAu^2$. Its linear coefficient
+is a unit and its quadratic coefficient is divisible by $p$, so
+its high digits have one preimage per parameter residue. There are
+at most $2W$ root classes. For $p^{2r+1}\le N$, the count $F_p$ of
+single-copy valuation failures satisfies $p\,2^r F_p\le4NW$. A
+demand of at least two requires that the normalized quotient vanish
+modulo $p$. If $p^2\le N$, its count $Q_p$ satisfies $p^2Q_p\le4NW$.
+
+The dyadic prime-counting argument gives
+$d^2\lvert\bigcup_{p>T,\,p^d\le N}F_p\rvert\le416NW$.
+Summing the inverse-square estimate gives
+$T\lvert\bigcup_{p>T,\,p^d\le N}Q_p\rvert\le4NW$.
+For $d\ge2496W$ and $T\ge24dW$, each count is at most $N/(6d)$.
+The fixed finite set of primes at most $T$ contributes at most the
+same count for sufficiently large $N$.
+
+For the reflected quadratic $f(t)=210(673+2310t)^2-13(673+2310t)+1$,
+the discriminant at offset $i$ is $2310^2(840i-671)$. At width
+18 the unit-derivative condition holds for every prime $p>14280$.
+Thus for each $d\ge44928$ and sufficiently large $N$, at most
+$N/(2d)$ parameters $t<N$ fail at any prime $p$ with $p^d\le N$.
+A count of at least $N/d$ reflected parameters passing every
+remaining prime test for arbitrarily large $N$ would yield a full
+18-term witness. This remaining lower bound is open.
+
+The proof reuses the fixed-prime estimates and the elementary digit
+and dyadic arguments from the unrestricted endpoint calculation.
+[Erdős #396](https://www.erdosproblems.com/396) ·
+[Unrestricted endpoint estimate](https://github.com/CataP97/open-math-agents/tree/98fa7b33c1651a09a8eb386390961896fe10e078/research/erdos396-moderate-prime-tails)
+
+Compile `SmallPrimeDensity.lean`, `QuadraticPrimeDensity.lean`,
+`Erdos396ModeratePrimeTails.lean`, `QuadraticRootClasses.lean`,
+`GeometricPrimeTails.lean`, `QuadraticDigitCovers.lean`, and
+`InverseSquarePrimeTails.lean` into local `.olean` files. Compile
+`QuadraticModeratePrimeDensity.lean` and check
+`QuadraticModerateBridge.lean` in the pinned project environment.
+The included `verify-counts.py` independently enumerates root classes,
+copies demanded and supplied, and high-digit residues on four samples.
