@@ -294,3 +294,37 @@ Compile `Erdos101SixAnchorCodes.lean` after `Erdos101AnchorCodes.lean`
 and before checking `ParabolaAnchorBound.lean`. Lean verifies
 `determinant_generic_three_collinear_on_anchor_secant` and
 `determinant_generic_three_line_bound` with the usual three axioms.
+
+## Pascal triples on the parabola
+
+Suppose the anchors lie on $y=x^2$ and the abscissae of each set of
+at most twelve anchors are algebraically independent over $\mathbb Q$.
+For three distinct collinear generated points, their line is an
+anchor secant or the points are the three opposite-side intersections
+of a hexagon on six distinct anchors.
+
+The witness multiplicity argument reduces a nonsecant line to three
+disjoint pairs of secants on at most six labels. Each label used must
+appear in at least two witnesses. For the integer parabola sample at
+parameters $0,1,2,4,9,17$, the finite determinant check leaves 60
+distinct Pascal signatures. Each signature has an explicit ordered
+hexagon and a matching-code certificate. The independent enumeration
+checks all 795 compatible unordered triples. Lean transfers the
+result back to the real anchors using the same six-label argument
+as the plane specialization.
+
+The symbolic determinant of the three opposite-side intersections
+vanishes over any commutative ring. On the real parabola, when the
+three intersections are distinct affine points, the determinant gives
+collinearity. For the sample hexagon in increasing parameter order,
+the three points are $(3,3)$, $(151/23,407/23)$, and
+$(-8/11,-136/11)$. They lie on $41y=169x-384$. Every secant of the
+integer sample has an integer slope, so this line is a nonsecant.
+
+Compile `PascalAnchorCodes.lean` after `Erdos101SixAnchorCodes.lean`
+and `Erdos101ParabolaCodes.lean`. Then check the updated
+`ParabolaAnchorBound.lean`. The main declarations are
+`parabola_collinear_triple_secant_or_pascal` and
+`parabola_pascal_points_collinear`. Run `classify-parabola.py` for
+the independent finite enumeration. The unrestricted dependent-anchor
+statement in H2 remains open.

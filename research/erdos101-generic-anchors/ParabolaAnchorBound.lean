@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.Nullstellensatz
 import Erdos101PolynomialCoordinates
 import Erdos101SixAnchorCodes
+import PascalAnchorCodes
 import FormalConjecturesForMathlib.Geometry.«2d»
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Localization.FractionRing
@@ -2015,13 +2016,17 @@ private theorem Witness.eval_at_six_sample (w : Witness (Fin 6)) (F : Fin 6 ↪ 
   rw [labelled_witness_eval,he,Witness.map_eval]
   rfl
 
-private theorem nonsecant_three_line_impossible {B : Finset ℝ²} (hSpec : DeterminantsSpecialize B)
+private theorem nonsecant_three_codes {B : Finset ℝ²} (hSpec : AnchorSpecialization B)
     {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 3 ↪ ℝ²) (W : Fin 3 → Witness ℝ²)
     (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
     (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
-    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) : False := by
+    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) :
+    ∃ F : Fin 6 ↪ ℝ², ∃ code : Fin 3 → Fin 45,
+      (∀ i, ((sixMatching (code i)).map F).Rep (P i)) ∧
+      (∀ i, ((sixMatching (code i)).map F).support ⊆ B) ∧
+      mutuallySupported (code 0) (code 1) (code 2) := by
   obtain ⟨hDisjoint,hMany,hCross⟩ :=
-    nonsecant_witness_properties (by decide) hSpec.specialization P W hRep hWB hOn hLine hNoSecant
+    nonsecant_witness_properties (by decide) hSpec P W hRep hWB hOn hLine hNoSecant
   let U := (univ : Finset (Fin 3)).biUnion (fun i => (W i).support)
   have hWU (i : Fin 3) : (W i).support ⊆ U :=
     fun _ hx => mem_biUnion.mpr ⟨i,mem_univ _,hx⟩
@@ -2074,9 +2079,6 @@ private theorem nonsecant_three_line_impossible {B : Finset ℝ²} (hSpec : Dete
       exact hPresent z j
     rw [hFilter]
     exact hMany ((hPresent z i).mp hi)
-  have hRow := six_matching_sample (code 0)
-  unfold sampleRow at hRow
-  have hDet := hRow (code 1) (code 2) hComp
   have hMP (i : Fin 3) : (M i).Rep (P i) := by
     rcases hl : sixMatchingLabels (code i) with ⟨a,b,c,d⟩
     have hValid := six_matching_valid (code i)
@@ -2084,17 +2086,35 @@ private theorem nonsecant_three_line_impossible {B : Finset ℝ²} (hSpec : Dete
     obtain ⟨hab,hcd,hD⟩ := hValid
     have hs := hCode i
     simp only [M,sixMatching,hl,Witness.map] at hs ⊢
-    exact intersection_rep_of_same_secants hSpec.specialization (hRep i) (hWB i)
+    exact intersection_rep_of_same_secants hSpec (hRep i) (hWB i)
       (F.injective.ne hab) (F.injective.ne hcd)
       (by simpa [map_insert] using (Finset.disjoint_map F).mpr hD) hs
-  have hCol : affineDeterminant (coordinates (P 0)) (coordinates (P 1)) (coordinates (P 2)) = 0 :=
-    (line_iff_determinant (P.injective.ne (by decide : (0 : Fin 3) ≠ 1))).mp
-      (by rw [hLine 0 1 (by decide)]; exact hOn 2)
-  have hBase := (witness_determinant_iff (hMP 0) (hMP 1) (hMP 2)).mpr hCol
   have hMB (i : Fin 3) : (M i).support ⊆ B := by rw [hMS]; exact hWB i
+  exact ⟨F,code,hMP,hMB,hComp⟩
+
+private theorem six_matching_collinear_determinant
+    {F : Fin 6 ↪ ℝ²} {code : Fin 3 → Fin 45} {P : Fin 3 ↪ ℝ²}
+    (hRep : ∀ i, ((sixMatching (code i)).map F).Rep (P i))
+    (hCol : P 2 ∈ line[ℝ,P 0,P 1]) :
+    determinant (((sixMatching (code 0)).map F).eval planeVariables)
+      (((sixMatching (code 1)).map F).eval planeVariables)
+      (((sixMatching (code 2)).map F).eval planeVariables) = 0 := by
+  have hDist := P.injective.ne (by decide : (0 : Fin 3) ≠ 1)
+  exact (witness_determinant_iff (hRep 0) (hRep 1) (hRep 2)).mpr
+    ((line_iff_determinant hDist).mp hCol)
+
+private theorem nonsecant_three_line_impossible {B : Finset ℝ²} (hSpec : DeterminantsSpecialize B)
+    {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 3 ↪ ℝ²) (W : Fin 3 → Witness ℝ²)
+    (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
+    (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
+    (hNoSecant : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → ℓ ≠ line[ℝ,b,c]) : False := by
+  obtain ⟨F,code,hMP,hMB,hComp⟩ :=
+    nonsecant_three_codes hSpec.specialization P W hRep hWB hOn hLine hNoSecant
+  have hBase := six_matching_collinear_determinant hMP
+    (by rw [hLine 0 1 (by decide)]; exact hOn 2)
+  have hDet := six_matching_sample (code 0) (code 1) (code 2) hComp
   have hSpecial := hSpec (hMB 0) (hMB 1) (hMB 2) hBase
     (extendSpecialization F (fun z => (sixAnchorSample z : ℝ)))
-  dsimp [M] at hSpecial
   rw [Witness.eval_at_six_sample,Witness.eval_at_six_sample,Witness.eval_at_six_sample,
     ← map_determinant] at hSpecial
   exact hDet (Int.cast_injective (α := ℝ)
@@ -2150,5 +2170,188 @@ theorem determinant_generic_three_line_bound (T B : Finset ℝ²)
 
 #print axioms determinant_generic_three_line_bound
 #print axioms determinant_generic_three_collinear_on_anchor_secant
+
+/-- The three points are on the respective pairs of opposite sides of
+the ordered six-anchor hexagon. -/
+def PascalIncidences (A : Fin 6 → ℝ²) (P : Fin 3 → ℝ²) : Prop :=
+  (P 0 ∈ line[ℝ,A 0,A 1] ∧ P 0 ∈ line[ℝ,A 3,A 4]) ∧
+  (P 1 ∈ line[ℝ,A 1,A 2] ∧ P 1 ∈ line[ℝ,A 4,A 5]) ∧
+  (P 2 ∈ line[ℝ,A 2,A 3] ∧ P 2 ∈ line[ℝ,A 5,A 0])
+
+def PascalConfiguration (B : Finset ℝ²) (P : Fin 3 → ℝ²) : Prop :=
+  ∃ A : Fin 6 ↪ ℝ², (∀ j, A j ∈ B) ∧
+    ∃ ρ : Fin 3 ↪ Fin 3, PascalIncidences A (fun j => P (ρ j))
+
+private noncomputable def realParabolaSixSample (F : Fin 6 ↪ ℝ²) (p : ℝ²) : ℝ :=
+  extendSpecialization F (fun z => (parabolaSixParameters z.1 : ℝ)) (p,0)
+
+private theorem Witness.eval_at_parabola_six_sample (w : Witness (Fin 6)) (F : Fin 6 ↪ ℝ²) :
+    (w.map F).eval (parabolaCoordinates (realParabolaSixSample F)) =
+      mapPoint (Int.castRingHom ℝ) (w.eval parabolaSixSample) := by
+  cases w <;> simp [Witness.map,Witness.eval,anchorPoint,realParabolaSixSample,meet,parabolaSixSample]
+
+private theorem pascalWitness_map (a : Fin 6 → Fin 6) (F : Fin 6 ↪ ℝ²) (j : Fin 3) :
+    (pascalWitness a j).map F = pascalWitness (fun i => F (a i)) j := by
+  fin_cases j <;> rfl
+
+private theorem pascal_witness_indices (A : Fin 6 → ℝ²) (j : Fin 3) :
+    ∃ a b c d : Fin 6, pascalWitness A j = .intersection (A a) (A b) (A c) (A d) ∧
+      a ≠ b ∧ c ≠ d ∧ Disjoint ({a,b} : Finset (Fin 6)) {c,d} := by
+  fin_cases j
+  · exact ⟨0,1,3,4,rfl,by decide⟩
+  · exact ⟨1,2,4,5,rfl,by decide⟩
+  · exact ⟨2,3,5,0,rfl,by decide⟩
+
+private theorem indexed_pascal_from_codes {B : Finset ℝ²} (hSpec : AnchorSpecialization B)
+    {F : Fin 6 ↪ ℝ²} {code : Fin 3 → Fin 45} {P : Fin 3 ↪ ℝ²}
+    (hMP : ∀ i, ((sixMatching (code i)).map F).Rep (P i))
+    (hMB : ∀ i, ((sixMatching (code i)).map F).support ⊆ B)
+    (hSig : ∃ row : Fin 60, ∀ j : Fin 3,
+      pascalCodes row j = code 0 ∨ pascalCodes row j = code 1 ∨ pascalCodes row j = code 2) :
+    PascalConfiguration B P := by
+  obtain ⟨row,hRow⟩ := hSig
+  obtain ⟨hHex,hCodeInj,hRowSec⟩ := pascal_hexagon_certified row
+  let A : Fin 6 ↪ ℝ² := ⟨fun i => F (pascalHexagon row i),F.injective.comp hHex⟩
+  have hIndex (j : Fin 3) : ∃ i : Fin 3, pascalCodes row j = code i := by
+    rcases hRow j with h | h | h
+    · exact ⟨0,h⟩
+    · exact ⟨1,h⟩
+    · exact ⟨2,h⟩
+  choose idx hIdx using hIndex
+  let ρ : Fin 3 ↪ Fin 3 := ⟨idx,fun i j he => hCodeInj
+    ((hIdx i).trans ((congrArg code he).trans (hIdx j).symm))⟩
+  have hSecEq (j : Fin 3) :
+      (pascalWitness A j).secants = ((sixMatching (code (idx j))).map F).secants := by
+    have h := congrArg (Finset.map (pairEmbedding F)) (hRowSec j)
+    rw [← Witness.secants_map,← Witness.secants_map,pascalWitness_map,hIdx j] at h
+    exact h.symm
+  have hPascalRep (j : Fin 3) : (pascalWitness A j).Rep (P (ρ j)) := by
+    obtain ⟨a,b,c,d,hForm,hab,hcd,hD⟩ := pascal_witness_indices A j
+    have hs := hSecEq j
+    rw [hForm] at hs ⊢
+    exact intersection_rep_of_same_secants hSpec (hMP (idx j)) (hMB (idx j))
+      (A.injective.ne hab) (A.injective.ne hcd)
+      (by simpa [map_insert] using (Finset.disjoint_map A).mpr hD) hs
+  have hSupport (j : Fin 3) : (pascalWitness A j).support ⊆ B := by
+    obtain ⟨a,b,c,d,hForm,_,_,_⟩ := pascal_witness_indices A j
+    have hCodeForm : ∃ a b c d, (sixMatching (code (idx j))).map F = .intersection a b c d := by
+      rcases he : sixMatchingLabels (code (idx j)) with ⟨a,b,c,d⟩
+      exact ⟨F a,F b,F c,F d,by simp [sixMatching,he,Witness.map]⟩
+    rw [← Witness.secants_union_eq_support ⟨A a,A b,A c,A d,hForm⟩,hSecEq j,
+      Witness.secants_union_eq_support hCodeForm]
+    exact hMB (idx j)
+  have hAB (i : Fin 6) : A i ∈ B := by
+    fin_cases i
+    · exact hSupport 0 (by simp [pascalWitness,Witness.support])
+    · exact hSupport 0 (by simp [pascalWitness,Witness.support])
+    · exact hSupport 1 (by simp [pascalWitness,Witness.support])
+    · exact hSupport 0 (by simp [pascalWitness,Witness.support])
+    · exact hSupport 0 (by simp [pascalWitness,Witness.support])
+    · exact hSupport 1 (by simp [pascalWitness,Witness.support])
+  exact ⟨A,hAB,ρ,(hPascalRep 0).2.2.2.2,(hPascalRep 1).2.2.2.2,(hPascalRep 2).2.2.2.2⟩
+
+private theorem collinear_triple_on_specializing_curve {T B : Finset ℝ²}
+    (hSpec : AnchorSpecialization B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (P : Fin 3 ↪ ℝ²) (hMem : ∀ i, P i ∈ T) (hCol : P 2 ∈ line[ℝ,P 0,P 1]) :
+    (∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ line[ℝ,P 0,P 1] = line[ℝ,a,b]) ∨
+      PascalConfiguration B P := by
+  classical
+  by_cases hSecant : ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ line[ℝ,P 0,P 1] = line[ℝ,a,b]
+  · exact Or.inl hSecant
+  right
+  let ℓ := line[ℝ,P 0,P 1]
+  have hOn (i : Fin 3) : P i ∈ ℓ := by
+    fin_cases i
+    · exact left_mem_affineSpan_pair ℝ (P 0) (P 1)
+    · exact right_mem_affineSpan_pair ℝ (P 0) (P 1)
+    · exact hCol
+  have hLine (i j : Fin 3) (hne : i ≠ j) : line[ℝ,P i,P j] = ℓ :=
+    line_through_distinct (P.injective.ne (by decide : (0 : Fin 3) ≠ 1))
+      (P.injective.ne hne) (hOn i) (hOn j)
+  have hNo (a) (ha : a ∈ B) (b) (hb : b ∈ B) (hne : a ≠ b) : ℓ ≠ line[ℝ,a,b] :=
+    fun he => hSecant ⟨a,ha,b,hb,hne,he⟩
+  have hRaw (i : Fin 3) : ∃ w : Witness ℝ², w.support ⊆ B ∧ w.Rep (P i) :=
+    witness_of_generation (hGenerated (P i) (hMem i))
+  choose W hWB hRep using hRaw
+  obtain ⟨F,code,hMP,hMB,hComp⟩ := nonsecant_three_codes hSpec P W hRep hWB hOn hLine hNo
+  have hBase := six_matching_collinear_determinant hMP hCol
+  have hSub := hSpec.to_parabola (hMB 0) (hMB 1) (hMB 2) hBase (realParabolaSixSample F)
+  rw [Witness.eval_at_parabola_six_sample,Witness.eval_at_parabola_six_sample,
+    Witness.eval_at_parabola_six_sample,← map_determinant] at hSub
+  have hDet : determinant ((sixMatching (code 0)).eval parabolaSixSample)
+      ((sixMatching (code 1)).eval parabolaSixSample)
+      ((sixMatching (code 2)).eval parabolaSixSample) = 0 :=
+    Int.cast_injective (α := ℝ) (by simpa only [Int.coe_castRingHom,Int.cast_zero] using hSub)
+  exact indexed_pascal_from_codes hSpec hMP hMB
+    (parabola_sample_classifies (code 0) (code 1) (code 2) hComp hDet)
+
+/-- On a parabola with locally independent abscissae every nonsecant
+collinear triple of generated points is a Pascal configuration. -/
+theorem parabola_collinear_triple_secant_or_pascal (T B : Finset ℝ²)
+    (hInd : ParabolaIndependent B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (P : Fin 3 ↪ ℝ²) (hMem : ∀ i, P i ∈ T) (hCol : P 2 ∈ line[ℝ,P 0,P 1]) :
+    (∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ line[ℝ,P 0,P 1] = line[ℝ,a,b]) ∨
+      PascalConfiguration B P :=
+  collinear_triple_on_specializing_curve hInd.toPolynomialGraph.toCurve.specialization
+    hGenerated P hMem hCol
+
+#print axioms parabola_collinear_triple_secant_or_pascal
+
+private theorem opposite_side_rep {B : Finset ℝ²} (hSpec : AnchorSpecialization B)
+    (A : Fin 6 ↪ ℝ²) (hA : ∀ i, A i ∈ B)
+    {a b c d : Fin 6} (hab : a ≠ b) (hcd : c ≠ d)
+    (hDisj : Disjoint ({a,b} : Finset (Fin 6)) {c,d})
+    {p : ℝ²} (hFirst : p ∈ line[ℝ,A a,A b]) (hSecond : p ∈ line[ℝ,A c,A d]) :
+    (Witness.intersection (A a) (A b) (A c) (A d)).Rep p := by
+  have hAC : a ≠ c := fun h => disjoint_left.mp hDisj
+    (show a ∈ ({a,b} : Finset (Fin 6)) by simp)
+    (show a ∈ ({c,d} : Finset (Fin 6)) by simp [h])
+  have hBC : b ≠ c := fun h => disjoint_left.mp hDisj
+    (show b ∈ ({a,b} : Finset (Fin 6)) by simp)
+    (show b ∈ ({c,d} : Finset (Fin 6)) by simp [h])
+  have hLines : line[ℝ,A a,A b] ≠ line[ℝ,A c,A d] := by
+    intro hEq
+    have hOn : A c ∈ line[ℝ,A a,A b] := hEq.symm ▸ left_mem_affineSpan_pair ℝ (A c) (A d)
+    have hDet := (line_iff_value (A.injective.ne hab)).mp hOn
+    apply locally_noncollinear hSpec (hA a) (hA b) (hA c)
+      (A.injective.ne hab) (A.injective.ne hAC) (A.injective.ne hBC)
+    simpa only [determinant,lineValue,liftPlane,liftPoint,mul_one] using hDet
+  exact ⟨A.injective.ne hab,A.injective.ne hcd,
+    by simpa [map_insert] using (Finset.disjoint_map A).mpr hDisj,hLines,hFirst,hSecond⟩
+
+/-- Three distinct points at the opposite-side intersections of the
+ordered hexagon are collinear. -/
+theorem parabola_pascal_points_collinear {B : Finset ℝ²}
+    (hInd : ParabolaIndependent B) (A : Fin 6 ↪ ℝ²) (hA : ∀ i, A i ∈ B)
+    (P : Fin 3 ↪ ℝ²) (hInc : PascalIncidences A P) :
+    P 2 ∈ line[ℝ,P 0,P 1] := by
+  let hSpec := hInd.toPolynomialGraph.toCurve.specialization
+  have h0 : (pascalWitness A 0).Rep (P 0) :=
+    opposite_side_rep hSpec A hA (by decide : (0:Fin 6) ≠ 1)
+      (by decide : (3:Fin 6) ≠ 4) (by decide) hInc.1.1 hInc.1.2
+  have h1 : (pascalWitness A 1).Rep (P 1) :=
+    opposite_side_rep hSpec A hA (by decide : (1:Fin 6) ≠ 2)
+      (by decide : (4:Fin 6) ≠ 5) (by decide) hInc.2.1.1 hInc.2.1.2
+  have h2 : (pascalWitness A 2).Rep (P 2) :=
+    opposite_side_rep hSpec A hA (by decide : (2:Fin 6) ≠ 3)
+      (by decide : (5:Fin 6) ≠ 0) (by decide) hInc.2.2.1 hInc.2.2.2
+  let param (p : ℝ²) := p.ofLp 0
+  have hCurve (i : Fin 6) : (A i).ofLp 1 = ((A i).ofLp 0)^2 := hInd.1 _ (hA i)
+  have hEval (j : Fin 3) :
+      (pascalWitness A j).eval planeVariables =
+        (pascalWitness A j).eval (parabolaCoordinates param) := by
+    fin_cases j <;> simp [pascalWitness,Witness.eval,anchorPoint,planeVariables,param,hCurve]
+  have hDet := pascal_parabola_determinant A param
+  rw [← hEval 0,← hEval 1,← hEval 2] at hDet
+  exact (line_iff_determinant (P.injective.ne (by decide : (0:Fin 3) ≠ 1))).mpr
+    ((witness_determinant_iff h0 h1 h2).mp hDet)
+
+#print axioms parabola_pascal_points_collinear
 
 end Erdos101GenericAnchors
