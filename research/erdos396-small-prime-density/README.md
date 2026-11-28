@@ -219,6 +219,39 @@ large-prime obstructions for odd `t ≤ 5001`. Of these, 4,626
 have demand one and pass the general cutoff. The remaining
 offsets and intermediate primes still require a separate argument.
 
+## Carry classification for a larger factor scale
+
+Suppose a window term factors as $n-i=ab$, with odd $b=pk$ for a
+prime $p$, and $Ma=b+d$ or $b=Ma+d$ for a positive multiple $M$
+of four. Assume $db<p^2$ and $2i<p$. Write
+$k^2=Mq+r$ with $0\le r<M$. The cofactor $ak$ is $pq+u$
+with $0\le u<p$, and $Mu=pr\pm dk$. The correction satisfies
+$dk<p$. Since $r$ is odd and $M/2$ is even, the second digit
+causes a carry exactly when $M\le2r$, for either orientation.
+
+If $b^2<p^3$ as well, then $k^2<p$. There are no higher carries
+and the complete valuation of the central binomial at $p$ is one
+if the second digit carries and zero otherwise. The proof uses the
+existing block recurrence to remove the offset and then the
+second digit.
+
+The positive multiples of four for which every odd square residue
+lies in the lower half are exactly $4,8,20,24$. For $M\ge26$, take
+the largest odd $k$ with $k^2<M$. The next odd square is at least
+$M$. If $2k^2<M$, then $2k^2<(k+2)^2$, which gives $k\le3$ and
+$M\le25$. The remaining scales are checked by their small residue
+tables. The four scales therefore have zero supply in the stated
+prime range. Every other positive multiple of four has supply
+examples at arbitrarily large primes.
+
+At $n=3813=31\cdot123$, with $p=41$ and $k=3$, the scale is four
+and the valuation is zero even though $p(p+1)\le2n$. At
+$n=984=8\cdot123$ with the same prime and $k$, the scale is
+sixteen and the valuation is one. Lean checks both examples.
+Independent factorial floor sums checked 36,080 complete
+valuations. They include 31,829 zero supplies, of which 20,296
+pass the general cofactor cutoff.
+
 ## Verification
 
 From the pinned formal-conjectures checkout, with `proof_dir` set to
@@ -231,7 +264,8 @@ for module in SmallPrimeDensity QuadraticPrimeDensity PrimePowerPolynomialRoots 
   PolynomialPrimeDensity QuadraticRootClasses QuadraticDigitCovers \
   QuadraticModeratePrimeDensity QuadraticModerateBridge Erdos396PrimePowerBlocks \
   Erdos396AdjacentFactors Erdos396QuarticLargeFactors \
-  Erdos396ReversedAdjacentFactors Erdos396QuarticObstructions; do
+  Erdos396ReversedAdjacentFactors Erdos396QuarticObstructions \
+  OddSquareResidues ScaledOddFactor; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
     sh "$proof_dir" "$module" || exit
 done
