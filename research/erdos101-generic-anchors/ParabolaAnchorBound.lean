@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.Nullstellensatz
 import Erdos101PolynomialCoordinates
 import FormalConjecturesForMathlib.Geometry.«2d»
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
@@ -1633,5 +1634,301 @@ theorem rational_curve_anchor_coordinate_dependence {U V W : Polynomial ℚ}
 
 #print axioms rational_curve_independent_of_not_affine
 #print axioms rational_curve_anchor_coordinate_dependence
+
+
+/-- Simultaneous nonvanishing on finite grids of sufficient cardinality. -/
+theorem finite_grid_avoids_polynomial_zeros {V : Type*} [Finite V]
+    (F : Finset (MvPolynomial V ℚ)) (hF : ∀ q ∈ F, q ≠ 0) (G : V → Finset ℚ)
+    (hGrid : ∀ i, (∏ q ∈ F, q).totalDegree < (G i).card) :
+    ∃ x : V → ℚ, (∀ i, x i ∈ G i) ∧ ∀ q ∈ F, MvPolynomial.eval x q ≠ 0 := by
+  classical
+  let P := ∏ q ∈ F, q
+  have hP : P ≠ 0 := Finset.prod_ne_zero_iff.mpr hF
+  have hx : ∃ x : V → ℚ, (∀ i, x i ∈ G i) ∧ MvPolynomial.eval x P ≠ 0 := by
+    by_contra! hBad
+    exact hP (MvPolynomial.eq_zero_of_eval_zero_at_prod_finset P G
+      (fun i => (MvPolynomial.degreeOf_le_totalDegree P i).trans_lt (hGrid i)) hBad)
+  obtain ⟨x,hx,hNZ⟩ := hx
+  refine ⟨x,hx,?_⟩
+  intro q hq hzero
+  apply hNZ
+  unfold P
+  rw [map_prod]
+  exact Finset.prod_eq_zero hq hzero
+
+private def Witness.equivSum (V : Type*) : Witness V ≃ (V ⊕ (V × V × V × V)) where
+  toFun
+    | .anchor a => Sum.inl a
+    | .intersection a b c d => Sum.inr (a,b,c,d)
+  invFun
+    | Sum.inl a => .anchor a
+    | Sum.inr (a,b,c,d) => .intersection a b c d
+  left_inv := by intro w; cases w <;> rfl
+  right_inv := by rintro (a | ⟨a,b,c,d⟩) <;> rfl
+
+private noncomputable def symbolicDet {V : Type*} (u v w : Witness V) :
+    MvPolynomial (V × Fin 2) ℚ :=
+  determinant (u.eval MvPolynomial.X) (v.eval MvPolynomial.X) (w.eval MvPolynomial.X)
+
+private theorem eval_symbolicDet {V K : Type*} [CommRing K] (u v w : Witness V)
+    (f : MvPolynomial (V × Fin 2) ℚ →+* K) (x : V × Fin 2 → K)
+    (hVar : ∀ z, f (MvPolynomial.X z) = x z) :
+    f (symbolicDet u v w) = determinant (u.eval x) (v.eval x) (w.eval x) := by
+  unfold symbolicDet
+  rw [map_determinant,Witness.map_eval,Witness.map_eval,Witness.map_eval]
+  have h : (fun z => f (MvPolynomial.X z)) = x := funext hVar
+  rw [h]
+
+private def PointDegreeLE {V : Type*} (p : Homogeneous (MvPolynomial V ℚ)) (d : ℕ) : Prop :=
+  p.1.totalDegree ≤ d ∧ p.2.1.totalDegree ≤ d ∧ p.2.2.totalDegree ≤ d
+
+private theorem point_degree_cross {V : Type*} {p q : Homogeneous (MvPolynomial V ℚ)}
+    {a b : ℕ} (hp : PointDegreeLE p a) (hq : PointDegreeLE q b) :
+    PointDegreeLE (cross p q) (a+b) := by
+  have prodLE (x y : MvPolynomial V ℚ) (hx : x.totalDegree ≤ a) (hy : y.totalDegree ≤ b) :
+      (x*y).totalDegree ≤ a+b :=
+    (MvPolynomial.totalDegree_mul x y).trans (Nat.add_le_add hx hy)
+  have subLE (x y : MvPolynomial V ℚ) (hx : x.totalDegree ≤ a+b) (hy : y.totalDegree ≤ a+b) :
+      (x-y).totalDegree ≤ a+b :=
+    (MvPolynomial.totalDegree_sub x y).trans (max_le hx hy)
+  exact ⟨subLE _ _ (prodLE _ _ hp.2.1 hq.2.2) (prodLE _ _ hp.2.2 hq.2.1),
+    subLE _ _ (prodLE _ _ hp.2.2 hq.1) (prodLE _ _ hp.1 hq.2.2),
+    subLE _ _ (prodLE _ _ hp.1 hq.2.1) (prodLE _ _ hp.2.1 hq.1)⟩
+
+private theorem witness_polynomial_degree {V : Type*} (w : Witness V) :
+    PointDegreeLE (w.eval MvPolynomial.X) 4 := by
+  have hA (a : V) (d : ℕ) (hd : 1 ≤ d) :
+      PointDegreeLE (anchorPoint (K := MvPolynomial (V × Fin 2) ℚ) MvPolynomial.X a) d := by
+    simp [PointDegreeLE,anchorPoint,liftPoint,hd]
+  cases w with
+  | anchor a => exact hA a 4 (by decide)
+  | intersection a b c d =>
+    exact point_degree_cross (point_degree_cross (hA a 1 le_rfl) (hA b 1 le_rfl))
+      (point_degree_cross (hA c 1 le_rfl) (hA d 1 le_rfl))
+
+private theorem symbolic_det_degree {V : Type*} (u v w : Witness V) :
+    (symbolicDet u v w).totalDegree ≤ 12 := by
+  have h := point_degree_cross (witness_polynomial_degree u) (witness_polynomial_degree v)
+  have hw := witness_polynomial_degree w
+  have pLE (x y : MvPolynomial (V × Fin 2) ℚ) (hx : x.totalDegree ≤ 8) (hy : y.totalDegree ≤ 4) :
+      (x*y).totalDegree ≤ 12 :=
+    (MvPolynomial.totalDegree_mul x y).trans (Nat.add_le_add hx hy)
+  have sLE (x y : MvPolynomial (V × Fin 2) ℚ) (hx : x.totalDegree ≤ 12) (hy : y.totalDegree ≤ 12) :
+      (x+y).totalDegree ≤ 12 :=
+    (MvPolynomial.totalDegree_add x y).trans (max_le hx hy)
+  exact sLE _ _ (sLE _ _ (pLE _ _ h.1 hw.1) (pLE _ _ h.2.1 hw.2.1)) (pLE _ _ h.2.2 hw.2.2)
+
+/-- A uniform upper bound on coordinates needed for the finite avoidance construction. -/
+def integerAnchorGridBound (n : ℕ) : ℕ := 12 * ((n + n^4)^3 + n^2)
+
+private theorem symbolic_det_integer_sample (n : ℕ) :
+    ∃ a : Fin n × Fin 2 → ℕ,
+      (∀ z, a z ≤ integerAnchorGridBound n) ∧ Function.Injective (fun i => a (i,0)) ∧
+      ∀ u v w : Witness (Fin n), symbolicDet u v w ≠ 0 →
+        MvPolynomial.eval (fun i => (a i : ℚ)) (symbolicDet u v w) ≠ 0 := by
+  classical
+  let _ : Fintype (Witness (Fin n)) :=
+    Fintype.ofEquiv (Fin n ⊕ (Fin n × Fin n × Fin n × Fin n)) (Witness.equivSum (Fin n)).symm
+  let dets := (univ : Finset (Witness (Fin n) × Witness (Fin n) × Witness (Fin n))).image
+    (fun z => symbolicDet z.1 z.2.1 z.2.2)
+  let separates := (univ : Finset (Fin n × Fin n)).image (fun z =>
+    (MvPolynomial.X (z.1,(0 : Fin 2)) - MvPolynomial.X (z.2,(0 : Fin 2)) :
+      MvPolynomial (Fin n × Fin 2) ℚ))
+  let F := (dets ∪ separates).filter (fun q => q ≠ 0)
+  let D := (∏ q ∈ F, q).totalDegree
+  have hW : Fintype.card (Witness (Fin n)) = n + n^4 := by
+    rw [Fintype.card_congr (Witness.equivSum (Fin n))]
+    simp [pow_succ,Nat.mul_assoc]
+  have hCard : F.card ≤ (n + n^4)^3 + n^2 := by
+    have hd : dets.card ≤ (n + n^4)^3 := by
+      refine card_image_le.trans ?_
+      simp [hW,pow_succ,Nat.mul_assoc]
+    have hs : separates.card ≤ n^2 := by
+      refine card_image_le.trans ?_
+      simp [pow_two]
+    exact (card_filter_le _ _).trans ((card_union_le _ _).trans (Nat.add_le_add hd hs))
+  have hDegrees (q) (hq : q ∈ F) : q.totalDegree ≤ 12 := by
+    rcases mem_union.mp (mem_filter.mp hq).1 with h | h
+    · obtain ⟨⟨u,v,w⟩,_,rfl⟩ := mem_image.mp h
+      exact symbolic_det_degree u v w
+    · obtain ⟨⟨i,j⟩,_,rfl⟩ := mem_image.mp h
+      exact (MvPolynomial.totalDegree_sub _ _).trans (by simp)
+  have hD : D ≤ integerAnchorGridBound n := by
+    change (∏ q ∈ F, q).totalDegree ≤ _
+    calc
+      _ ≤ ∑ q ∈ F, q.totalDegree := MvPolynomial.totalDegree_finsetProd F id
+      _ ≤ ∑ _q ∈ F, 12 := sum_le_sum hDegrees
+      _ = 12 * F.card := by simp [Nat.mul_comm]
+      _ ≤ integerAnchorGridBound n := Nat.mul_le_mul_left _ hCard
+  let castNat : ℕ ↪ ℚ := ⟨fun x => x,Nat.cast_injective⟩
+  let G := (range (D+1)).map castNat
+  obtain ⟨x,hx,hNonzero⟩ := finite_grid_avoids_polynomial_zeros F
+    (fun p hp => (mem_filter.mp hp).2) (fun _ => G) (by intro i; simp [G,D])
+  have hNat (i : Fin n × Fin 2) : ∃ z : ℕ, (z : ℚ) = x i ∧ z ≤ integerAnchorGridBound n := by
+    obtain ⟨z,hzG,hz⟩ := mem_map.mp (hx i)
+    exact ⟨z,hz,Nat.le_of_lt_succ (mem_range.mp hzG) |>.trans hD⟩
+  choose a ha hBound using hNat
+  have hxEq : (fun i => (a i : ℚ)) = x := funext ha
+  refine ⟨a,hBound,?_,?_⟩
+  · intro i j he
+    by_contra hij
+    let d := (MvPolynomial.X (i,(0 : Fin 2)) - MvPolynomial.X (j,(0 : Fin 2)) :
+      MvPolynomial (Fin n × Fin 2) ℚ)
+    have hd : d ≠ 0 := by
+      intro hZero
+      have heval := congrArg (MvPolynomial.eval (fun z : Fin n × Fin 2 => if z.1=i then (1:ℚ) else 0)) hZero
+      simp [d,Ne.symm hij] at heval
+    have hdF : d ∈ F := mem_filter.mpr
+      ⟨mem_union.mpr (Or.inr (mem_image.mpr ⟨(i,j),mem_univ _,rfl⟩)),hd⟩
+    apply hNonzero d hdF
+    have he' : a (i,0) = a (j,0) := he
+    have hEqQ : x (i,0) = x (j,0) := (ha (i,0)).symm.trans
+      ((congrArg (fun m : ℕ => (m : ℚ)) he').trans (ha (j,0)))
+    simp [d,hEqQ]
+  · intro u v w hZero
+    rw [hxEq]
+    apply hNonzero
+    exact mem_filter.mpr ⟨mem_union.mpr (Or.inl (mem_image.mpr
+      ⟨(u,v,w),mem_univ _,rfl⟩)),hZero⟩
+
+/-- A zero witness determinant survives arbitrary moves of the labelled
+anchors. This is weaker than local algebraic independence. -/
+def DeterminantsSpecialize (B : Finset ℝ²) : Prop :=
+  ∀ {u v w : Witness ℝ²}, u.support ⊆ B → v.support ⊆ B → w.support ⊆ B →
+    determinant (u.eval planeVariables) (v.eval planeVariables) (w.eval planeVariables) = 0 →
+    ∀ target : ℝ² × Fin 2 → ℝ,
+      determinant (u.eval target) (v.eval target) (w.eval target) = 0
+
+private theorem DeterminantsSpecialize.specialization {B : Finset ℝ²}
+    (h : DeterminantsSpecialize B) : AnchorSpecialization B := by
+  refine ⟨fun hu hv hw hz target => h hu hv hw hz (parabolaCoordinates target),?_,?_⟩
+  · intro u v w hu hv hw hz a x _
+    exact h hu hv hw hz (vary planeVariables a (fun i => planeVariables (x,i)))
+  · intro a u v hu hv ha hNotU hNotV hz
+    apply unique_free_anchor_forces_cross_zero hNotU hNotV
+    intro t
+    exact h hu hv (by simpa [Witness.support] using ha) hz (vary planeVariables a ![t,t^2])
+
+private theorem witness_from_labelled_anchors {n : ℕ} (F : Fin n ↪ ℝ²)
+    (u : Witness ℝ²) (hU : u.support ⊆ univ.map F) :
+    ∃ w : Witness (Fin n), w.map F = u := by
+  classical
+  have hPre (p : ℝ²) (hp : p ∈ u.support) : ∃ i, F i = p := by
+    obtain ⟨i,_,hi⟩ := mem_map.mp (hU hp)
+    exact ⟨i,hi⟩
+  cases u with
+  | anchor a =>
+    obtain ⟨i,hi⟩ := hPre a (by simp [Witness.support])
+    exact ⟨.anchor i,by simp [Witness.map,hi]⟩
+  | intersection a b c d =>
+    obtain ⟨i,hi⟩ := hPre a (by simp [Witness.support])
+    obtain ⟨j,hj⟩ := hPre b (by simp [Witness.support])
+    obtain ⟨k,hk⟩ := hPre c (by simp [Witness.support])
+    obtain ⟨l,hl⟩ := hPre d (by simp [Witness.support])
+    exact ⟨.intersection i j k l,by simp [Witness.map,hi,hj,hk,hl]⟩
+
+private theorem labelled_witness_eval {n : ℕ} (F : Fin n ↪ ℝ²)
+    (w : Witness (Fin n)) (target : ℝ² × Fin 2 → ℝ) :
+    (w.map F).eval target = w.eval (fun z => target (F z.1,z.2)) := by
+  cases w <;> rfl
+
+/-- Every finite anchor budget has a determinant-generic realization
+with natural-number coordinates in the real plane. -/
+theorem exists_integer_anchors_with_specialization (n : ℕ) :
+    ∃ F : Fin n ↪ ℝ², (∀ j i, ∃ a : ℕ, a ≤ integerAnchorGridBound n ∧ (F j).ofLp i = (a : ℝ)) ∧
+      DeterminantsSpecialize (univ.map F) := by
+  obtain ⟨a,hBound,hInj,hSample⟩ := symbolic_det_integer_sample n
+  let pos (j : Fin n) : ℝ² := WithLp.toLp 2 (fun i => (a (j,i) : ℝ))
+  let F : Fin n ↪ ℝ² := ⟨pos, fun i j h => hInj (Nat.cast_injective
+    (show (a (i,0):ℝ) = (a (j,0):ℝ) from congrArg (fun q : ℝ² => q.ofLp 0) h))⟩
+  have hEval : (fun z : Fin n × Fin 2 => planeVariables (F z.1,z.2)) =
+      fun z => (algebraMap ℚ ℝ) (a z : ℚ) := by
+    funext z
+    change (a (z.1,z.2) : ℝ) = (algebraMap ℚ ℝ) (a z : ℚ)
+    simp
+  refine ⟨F,fun i j => ⟨a (i,j),hBound (i,j),rfl⟩,?_⟩
+  intro u v w hu hv hw hz target
+  obtain ⟨u',rfl⟩ := witness_from_labelled_anchors F u hu
+  obtain ⟨v',rfl⟩ := witness_from_labelled_anchors F v hv
+  obtain ⟨w',rfl⟩ := witness_from_labelled_anchors F w hw
+  simp only [labelled_witness_eval,hEval] at hz
+  have hQ := eval_symbolicDet u' v' w'
+    (MvPolynomial.eval (fun z => (a z : ℚ))) (fun z => (a z : ℚ)) MvPolynomial.eval_X
+  have hCast := congrArg (algebraMap ℚ ℝ) hQ
+  rw [map_determinant,Witness.map_eval,Witness.map_eval,Witness.map_eval] at hCast
+  change (algebraMap ℚ ℝ) (MvPolynomial.eval (fun z => (a z : ℚ)) (symbolicDet u' v' w')) =
+    determinant (u'.eval (fun z => (algebraMap ℚ ℝ) (a z : ℚ)))
+      (v'.eval (fun z => (algebraMap ℚ ℝ) (a z : ℚ)))
+      (w'.eval (fun z => (algebraMap ℚ ℝ) (a z : ℚ))) at hCast
+  have hActual : MvPolynomial.eval (fun z => (a z : ℚ)) (symbolicDet u' v' w') = 0 := by
+    apply (algebraMap ℚ ℝ).injective
+    rw [hCast,hz,map_zero]
+  have hSymbolic : symbolicDet u' v' w' = 0 := by
+    by_contra hNZ
+    exact hSample u' v' w' hNZ hActual
+  let t (z : Fin n × Fin 2) := target (F z.1,z.2)
+  have hTarget := eval_symbolicDet u' v' w' (MvPolynomial.aeval t).toRingHom t
+    (fun i => MvPolynomial.aeval_X _ _)
+  rw [hSymbolic,map_zero] at hTarget
+  simpa only [labelled_witness_eval] using hTarget.symm
+
+theorem determinant_generic_rich_line_is_anchor_secant (T B : Finset ℝ²)
+    (hSpec : DeterminantsSpecialize B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (ℓ : AffineSubspace ℝ ℝ²) (hℓ : ℓ ∈ linesWithPointsFor 4 (T : Set ℝ²)) :
+    ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ ℓ = line[ℝ,a,b] :=
+  specialized_rich_line_is_anchor_secant T B hSpec.specialization hGenerated ℓ hℓ
+
+theorem determinant_generic_anchor_bound (T B : Finset ℝ²) (hBT : B ⊆ T)
+    (hSpec : DeterminantsSpecialize B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2 :=
+  specialized_anchor_bound T B hBT hSpec.specialization hGenerated
+
+theorem determinant_generic_anchor_sparsity {T B : Finset ℝ²} (s C : ℕ)
+    (hSize : s*C < T.card) (hBT : B ⊆ T) (hSpec : DeterminantsSpecialize B)
+    (hBudget : B.card^2 ≤ C*T.card)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) :
+    s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 :=
+  sparsity_from_anchor_secant_count s C hSize hBudget
+    (determinant_generic_anchor_bound T B hBT hSpec hGenerated)
+
+/-- A single natural-coordinate anchor already violates ambient algebraic independence. -/
+theorem integer_anchor_singleton_coordinate_dependence {a : ℝ²} (m : ℕ)
+    (ha : a.ofLp 0 = (m : ℝ)) :
+    ¬ AlgebraicIndependent ℚ
+      (fun z : {p : ℝ² // p ∈ ({a} : Finset ℝ²)} × Fin 2 => z.1.val.ofLp z.2) := by
+  intro h
+  let point : {p : ℝ² // p ∈ ({a} : Finset ℝ²)} := ⟨a,by simp⟩
+  have hOne : AlgebraicIndependent ℚ (fun _ : Unit => a.ofLp 0) :=
+    h.comp (fun _ : Unit => (point,0)) (fun _ _ _ => Subsingleton.elim _ _)
+  have ht : Transcendental ℚ (a.ofLp 0) := algebraicIndependent_unique_type_iff.mp hOne
+  apply ht
+  rw [ha]
+  simpa using (isAlgebraic_algebraMap (A := ℝ) (m : ℚ))
+
+/-- Every finite cardinality occurs for a determinant-generic anchor set. -/
+theorem exists_integer_anchor_set (n : ℕ) :
+    ∃ B : Finset ℝ², B.card = n ∧ DeterminantsSpecialize B ∧
+      ∀ a ∈ B, ∀ i, ∃ m : ℕ, m ≤ integerAnchorGridBound n ∧ a.ofLp i = (m : ℝ) := by
+  obtain ⟨F,hNat,hSpec⟩ := exists_integer_anchors_with_specialization n
+  refine ⟨univ.map F,by simp,hSpec,?_⟩
+  intro a ha
+  obtain ⟨j,_,rfl⟩ := mem_map.mp ha
+  exact hNat j
+
+#print axioms finite_grid_avoids_polynomial_zeros
+#print axioms exists_integer_anchors_with_specialization
+#print axioms determinant_generic_rich_line_is_anchor_secant
+#print axioms determinant_generic_anchor_bound
+#print axioms determinant_generic_anchor_sparsity
+#print axioms integer_anchor_singleton_coordinate_dependence
+#print axioms exists_integer_anchor_set
 
 end Erdos101GenericAnchors
