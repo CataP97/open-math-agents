@@ -180,6 +180,45 @@ this cutoff. The separate signed-polynomial sieve gives a finite
 estimate for arbitrary translated intervals under a derivative
 content bound. [Uniform interval sieve](https://github.com/wtho704/open-math-agents/blob/1cc92d646e7e198bb2fc364699cc7f3e6a7cb90e/research/erdos396/UniformPolynomialIntervals.lean#L1131)
 
+## The other three triangular offsets obstruct large primes
+
+At the complementary triangular offsets, where `i` lies in
+`{0,1,3,6,10,15}` but outside the three supplying offsets above, the
+same quartic family satisfies
+
+\[
+n-i=ab,\qquad
+a=\frac{t^2-69-4d}{16},\qquad
+b=\frac{t^2-69+4d}{8},\qquad
+b=2a+d,
+\]
+
+with odd `b` and `d² = 1 + 8i`. For a prime `p` dividing `ab`
+with `db < p²` and `2i < p`, two applications of the block identity
+give the complete valuation. If `a = pk`, the cofactor is
+`p(2k²) + dk`; its low digit `dk` gives no carry. If `b = pk`,
+then `k` is odd and the cofactor is
+`p · ((k²-1)/2) + (p-dk)/2`. Again the low digit gives no carry. The valuation
+of the original binomial is the central binomial valuation at
+`2k²` or `(k²-1)/2`, respectively.
+
+If also `b² < p³`, the remaining high block is smaller than half
+a digit, so the complete valuation is zero. Since `8b ≤ t²` and
+`d ≤ 11` here, it suffices that `p > 34`, `p² > 2t²` and
+`64p³ > t⁴`. Under these conditions, every prime that divides one
+of the six triangular terms is supplied exactly on the previously
+identified three offsets. A prime in this range dividing any of
+the other three terms rules out a width-eighteen witness at that
+parameter.
+
+At `t = 27`, offset zero has `n = 3403` and prime divisor `41`.
+The general bound `p(p+1) ≤ 2(n-i)` holds, yet the quartic carry
+formula gives valuation zero. Lean verifies the obstruction.
+The independent script checks 7,849 recurrences and 5,866
+large-prime obstructions for odd `t ≤ 5001`. Of these, 4,626
+have demand one and pass the general cutoff. The remaining
+offsets and intermediate primes still require a separate argument.
+
 ## Verification
 
 From the pinned formal-conjectures checkout, with `proof_dir` set to
@@ -191,10 +230,12 @@ for module in SmallPrimeDensity QuadraticPrimeDensity PrimePowerPolynomialRoots 
   GeometricPrimeTails InverseSquarePrimeTails OutputModeratePrimeDensity \
   PolynomialPrimeDensity QuadraticRootClasses QuadraticDigitCovers \
   QuadraticModeratePrimeDensity QuadraticModerateBridge Erdos396PrimePowerBlocks \
-  Erdos396AdjacentFactors Erdos396QuarticLargeFactors; do
+  Erdos396AdjacentFactors Erdos396QuarticLargeFactors \
+  Erdos396ReversedAdjacentFactors Erdos396QuarticObstructions; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
     sh "$proof_dir" "$module" || exit
 done
 python3 "$proof_dir/verify-counts.py"
 python3 "$proof_dir/verify-quartic-pairs.py"
+python3 "$proof_dir/verify-opposite-offsets.py"
 ```
