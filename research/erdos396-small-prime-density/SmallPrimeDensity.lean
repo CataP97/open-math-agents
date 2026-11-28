@@ -149,7 +149,7 @@ private theorem card_periodic_le (R : Finset ℕ) (M N : ℕ) :
   · intro n _ m _ h
     rw [← Nat.div_add_mod n M, ← Nat.div_add_mod m M, Prod.mk.inj h |>.1, Prod.mk.inj h |>.2]
 
-private theorem scaled_card_periodic_le (R : Finset ℕ) {M N C : ℕ}
+theorem scaled_card_periodic_le (R : Finset ℕ) {M N C : ℕ}
     (hN : M ≤ N) (hR : 2 * C * R.card ≤ M) :
     C * ((range N).filter fun n => n % M ∈ R).card ≤ N := by
   have hh := Nat.mul_le_mul_left (2 * C) (card_periodic_le R M N)
@@ -162,6 +162,41 @@ private theorem scaled_card_periodic_le (R : Finset ℕ) {M N C : ℕ}
       (N / M + 1) * (2 * C * R.card) := by
     simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using hh
   exact Nat.le_of_mul_le_mul_left (hh'.trans (ht.trans hUpper)) (by decide)
+
+/-- Residues of parameters whose images lie in a prescribed residue set. -/
+def residuePreimage (p : ℕ) (f : ℕ → ℕ) (b : ℕ) (R : Finset ℕ) : Finset ℕ :=
+  (range (p^b)).filter fun t => f t % p^b ∈ R
+
+/-- A congruence-preserving sequence whose fibers modulo powers of a
+fixed prime have a cardinality bound independent of the modulus. -/
+structure PeriodicFiberBound (p : ℕ) (f : ℕ → ℕ) (D : ℕ) : Prop where
+  periodic : ∀ b t, f (t % p^b) % p^b = f t % p^b
+  card : ∀ b R, (residuePreimage p f b R).card ≤ D * R.card
+
+theorem scaled_card_periodic_le_along {p : ℕ} (hp : p.Prime) {f : ℕ → ℕ} {D : ℕ}
+    (hF : PeriodicFiberBound p f D) (R : Finset ℕ) {b N C : ℕ}
+    (hN : p^b ≤ N) (hR : 2 * (C * D) * R.card ≤ p^b) :
+    C * ((range N).filter fun t => f t % p^b ∈ R).card ≤ N := by
+  let pre := residuePreimage p f b R
+  have hEq : ((range N).filter fun t => f t % p^b ∈ R) =
+      ((range N).filter fun t => t % p^b ∈ pre) := by
+    ext t
+    simp [pre,residuePreimage,hF.periodic,Nat.mod_lt _ (pow_pos hp.pos b)]
+  rw [hEq]
+  apply scaled_card_periodic_le pre hN
+  calc
+    _ ≤ 2 * C * (D * R.card) := Nat.mul_le_mul_left _ (hF.card b R)
+    _ = 2 * (C * D) * R.card := by ring
+    _ ≤ _ := hR
+
+private theorem periodic_fiber_id (p : ℕ) : PeriodicFiberBound p id 1 := by
+  refine ⟨fun _ _ => by simp,?_⟩
+  intro b R
+  rw [one_mul]
+  apply card_le_card
+  intro t ht
+  obtain ⟨hi,hR⟩ := mem_filter.mp ht
+  simpa [id,Nat.mod_eq_of_lt (mem_range.mp hi)] using hR
 
 private theorem linear_pow_le (u B : ℕ) : (B + u) * u ^ B ≤ u * (u + 1) ^ B := by
   induction B with
@@ -176,38 +211,39 @@ private theorem linear_pow_le (u B : ℕ) : (B + u) * u ^ B ≤ u * (u + 1) ^ B 
       _ ≤ (u * (u + 1) ^ b) * (u + 1) := Nat.mul_le_mul_right _ ih
       _ = _ := by rw [pow_succ, Nat.mul_assoc]
 
-private theorem eventually_small_supply {p : ℕ} (hp : p.Prime) (K C : ℕ) :
+private theorem eventually_small_supply_along {p : ℕ} (hp : p.Prime)
+    {f : ℕ → ℕ} {D : ℕ} (hF : PeriodicFiberBound p f D) (K C : ℕ) :
     ∃ L : ℕ, ∀ N ≥ L,
-      C * ((range N).filter fun n => n.centralBinom.factorization p < K).card ≤ N := by
+      C * ((range N).filter fun n => (f n).centralBinom.factorization p < K).card ≤ N := by
   classical
-  let B := 2 * C * K * (p - 1) + 1
+  let B := 2 * (C * K * D) * (p - 1) + 1
   have hB : 0 < B := Nat.succ_pos _
   have hp' : 0 < p - 1 := by have := hp.two_le; omega
-  have hPower : 2 * C * K * (p - 1) ^ B ≤ p ^ B := by
+  have hPower : 2 * (C * K * D) * (p - 1) ^ B ≤ p ^ B := by
     have hLp := linear_pow_le (p - 1) B
     rw [show p - 1 + 1 = p by have := hp.two_le; omega] at hLp
-    have hB' : 2 * C * K * (p - 1) ≤ B + (p - 1) := by dsimp [B]; omega
+    have hB' : 2 * (C * K * D) * (p - 1) ≤ B + (p - 1) := by dsimp [B]; omega
     have h := (Nat.mul_le_mul_right ((p - 1)^B) hB').trans hLp
-    have h' : (p - 1) * (2 * C * K * (p - 1) ^ B) ≤ (p - 1) * p^B := by
+    have h' : (p - 1) * (2 * (C * K * D) * (p - 1) ^ B) ≤ (p - 1) * p^B := by
       simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using h
     exact Nat.le_of_mul_le_mul_left h' hp'
-  let E (N i : ℕ) := (range N).filter fun n => n % p ^ (i * B + B) ∈ blockResidues p (i * B) B
+  let E (N i : ℕ) := (range N).filter fun n => f n % p ^ (i * B + B) ∈ blockResidues p (i * B) B
   refine ⟨p ^ (K * B), fun N hN => ?_⟩
-  have hSub : ((range N).filter fun n => n.centralBinom.factorization p < K) ⊆ (range K).biUnion (E N) := by
+  have hSub : ((range N).filter fun n => (f n).centralBinom.factorization p < K) ⊆ (range K).biUnion (E N) := by
     intro n hn
     obtain ⟨hnR, hnS⟩ := mem_filter.mp hn
     obtain ⟨i, hi, hd⟩ := exists_block_if_supply_small hp hB hnS
     exact mem_biUnion.mpr ⟨i, hi, mem_filter.mpr ⟨hnR, mem_blockResidues_of_digits hp.two_le hd⟩⟩
   have hScale i (hi : i ∈ range K) : (C * K) * (E N i).card ≤ N := by
-    apply scaled_card_periodic_le _
+    apply scaled_card_periodic_le_along hp hF _
     · apply le_trans (b := p ^ (K * B)) _ hN
       have h := Nat.mul_le_mul_right B (Nat.succ_le_of_lt (mem_range.mp hi))
       rw [Nat.succ_mul] at h
       exact Nat.pow_le_pow_right hp.pos h
     · calc
-        _ ≤ 2 * (C * K) * (p ^ (i * B) * (p - 1) ^ B) :=
+        _ ≤ 2 * (C * K * D) * (p ^ (i * B) * (p - 1) ^ B) :=
           Nat.mul_le_mul_left _ (card_blockResidues_le _ _ _)
-        _ = p ^ (i * B) * (2 * C * K * (p - 1) ^ B) := by ring
+        _ = p ^ (i * B) * (2 * (C * K * D) * (p - 1) ^ B) := by ring
         _ ≤ p ^ (i * B) * p ^ B := Nat.mul_le_mul_left _ hPower
         _ = _ := (pow_add _ _ _).symm
   by_cases hK : K = 0
@@ -223,57 +259,59 @@ private theorem eventually_small_supply {p : ℕ} (hp : p.Prime) (K C : ℕ) :
   exact (Nat.mul_le_mul_left _ (card_le_card hSub)).trans
     (Nat.le_of_mul_le_mul_left hfinal (Nat.pos_of_ne_zero hK))
 
-private theorem eventually_large_demand {p : ℕ} (hp : p.Prime) (W C : ℕ) :
+private theorem eventually_large_demand_along {p : ℕ} (hp : p.Prime)
+    {f : ℕ → ℕ} {D : ℕ} (hF : PeriodicFiberBound p f D) (W C : ℕ) :
     ∃ K L : ℕ, ∀ N ≥ L,
-      C * ((range N).filter fun n => W * K < (n.descFactorial W).factorization p).card ≤ N := by
+      C * ((range N).filter fun n => W * K < ((f n).descFactorial W).factorization p).card ≤ N := by
   classical
-  let K := 2 * C * W + W + 1
+  let K := 2 * (C * D) * W + W + 1
   have hBig : K < p ^ K :=
     (show K < 2 ^ K from Nat.lt_two_pow_self).trans_le (Nat.pow_le_pow_left hp.two_le K)
   have hWK : W ≤ K := by dsimp [K]; omega
-  have hCK : 2 * C * W ≤ K := by dsimp [K]; omega
+  have hCK : 2 * (C * D) * W ≤ K := by dsimp [K]; omega
   refine ⟨K, p ^ K, fun N hN => ?_⟩
-  have hSub : ((range N).filter fun n => W * K < (n.descFactorial W).factorization p) ⊆
-      ((range N).filter fun n => n % p ^ K ∈ range W) := by
+  have hSub : ((range N).filter fun n => W * K < ((f n).descFactorial W).factorization p) ⊆
+      ((range N).filter fun n => f n % p ^ K ∈ range W) := by
     intro n hn
     obtain ⟨hnR, hBigDem⟩ := mem_filter.mp hn
-    have hWn : W ≤ n := by
+    have hWn : W ≤ f n := by
       by_contra! h
       simp [Nat.descFactorial_of_lt h] at hBigDem
     rw [Nat.descFactorial_eq_prod_range, Nat.factorization_prod
       (fun i hi => (Nat.sub_pos_of_lt ((mem_range.mp hi).trans_le hWn)).ne'),
       Finsupp.finsetSum_apply] at hBigDem
-    have hHit : ∃ i ∈ range W, K < (n-i).factorization p := by
+    have hHit : ∃ i ∈ range W, K < (f n-i).factorization p := by
       by_contra! hNone
-      have h := sum_le_card_nsmul (range W) (fun i => (n-i).factorization p) K hNone
+      have h := sum_le_card_nsmul (range W) (fun i => (f n-i).factorization p) K hNone
       simp only [card_range, nsmul_eq_mul] at h
       exact (not_lt_of_ge h) hBigDem
     obtain ⟨i, hi, hiV⟩ := hHit
     have hiW := mem_range.mp hi
     have hiLT := hiW.trans_le hWn
     have hiD := (hp.pow_dvd_iff_le_factorization (Nat.sub_pos_of_lt hiLT).ne').mpr hiV.le
-    have hMod : i % p ^ K = n % p ^ K := Nat.modEq_of_dvd' hiLT.le hiD
+    have hMod : i % p ^ K = f n % p ^ K := Nat.modEq_of_dvd' hiLT.le hiD
     rw [Nat.mod_eq_of_lt (hiW.trans_le (hWK.trans hBig.le))] at hMod
     exact mem_filter.mpr ⟨hnR, hMod ▸ hi⟩
   refine (Nat.mul_le_mul_left C (card_le_card hSub)).trans
-    (scaled_card_periodic_le (range W) hN ?_)
+    (scaled_card_periodic_le_along hp hF (range W) hN ?_)
   rw [card_range]
   exact hCK.trans hBig.le
 
-private theorem eventually_fixed_prime {p : ℕ} (hp : p.Prime) (W C : ℕ) :
+theorem eventually_fixed_prime_along {p : ℕ} (hp : p.Prime)
+    {f : ℕ → ℕ} {D : ℕ} (hF : PeriodicFiberBound p f D) (W C : ℕ) :
     ∃ L : ℕ, ∀ N ≥ L, C * ((range N).filter fun n =>
-      n.centralBinom.factorization p < (n.descFactorial W).factorization p).card ≤ N := by
+      (f n).centralBinom.factorization p < ((f n).descFactorial W).factorization p).card ≤ N := by
   classical
-  obtain ⟨K, L₁, hDemand⟩ := eventually_large_demand hp W (2 * C)
-  obtain ⟨L₂, hSupply⟩ := eventually_small_supply hp (W * K) (2 * C)
+  obtain ⟨K, L₁, hDemand⟩ := eventually_large_demand_along hp hF W (2 * C)
+  obtain ⟨L₂, hSupply⟩ := eventually_small_supply_along hp hF (W * K) (2 * C)
   refine ⟨max L₁ L₂, fun N hN => ?_⟩
-  let S := (range N).filter fun n => n.centralBinom.factorization p < W * K
-  let D := (range N).filter fun n => W * K < (n.descFactorial W).factorization p
-  let F := (range N).filter fun n => n.centralBinom.factorization p < (n.descFactorial W).factorization p
+  let S := (range N).filter fun n => (f n).centralBinom.factorization p < W * K
+  let D := (range N).filter fun n => W * K < ((f n).descFactorial W).factorization p
+  let F := (range N).filter fun n => (f n).centralBinom.factorization p < ((f n).descFactorial W).factorization p
   have hin : F ⊆ S ∪ D := by
     intro n hn
     obtain ⟨hnR, hnLt⟩ := mem_filter.mp hn
-    by_cases hd : W * K < (n.descFactorial W).factorization p
+    by_cases hd : W * K < ((f n).descFactorial W).factorization p
     · exact mem_union_right _ (mem_filter.mpr ⟨hnR, hd⟩)
     · exact mem_union_left _ (mem_filter.mpr ⟨hnR, by omega⟩)
   have hsum := Nat.mul_le_mul_left (2 * C) ((card_le_card hin).trans (card_union_le S D))
@@ -283,25 +321,25 @@ private theorem eventually_fixed_prime {p : ℕ} (hp : p.Prime) (W C : ℕ) :
   change C * F.card ≤ N
   omega
 
-/-- For any fixed window width and finite prime set, the endpoints failing
-any of those prime comparisons have density zero. The estimate uses only
-finite residue counts and Kummer's carry formula. -/
-theorem finite_prime_failures_density_zero (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime) (W C : ℕ) :
+/-- Combine relative density estimates for finitely many primes. -/
+theorem finite_prime_failures_density_zero_of_each (P : Finset ℕ) (f : ℕ → ℕ) (W C : ℕ)
+    (hEach : ∀ p ∈ P, ∃ L : ℕ, ∀ N ≥ L,
+      (C * P.card) * ((range N).filter fun n =>
+        (f n).centralBinom.factorization p < ((f n).descFactorial W).factorization p).card ≤ N) :
     ∃ L : ℕ, ∀ N ≥ L, C * ((range N).filter fun n => ∃ p ∈ P,
-      n.centralBinom.factorization p < (n.descFactorial W).factorization p).card ≤ N := by
+      (f n).centralBinom.factorization p < ((f n).descFactorial W).factorization p).card ≤ N := by
   classical
   by_cases hEmpty : P = ∅
   · subst P
     exact ⟨0, by simp⟩
-  have hEach (p : ℕ) (hp : p ∈ P) := eventually_fixed_prime (hP p hp) W (C * P.card)
   choose L hL using hEach
   -- The witness function can depend on the membership proof.
   let cutoff (p : ℕ) := if hp : p ∈ P then L p hp else 0
   refine ⟨P.sup cutoff, fun N hN => ?_⟩
   let F (p : ℕ) := (range N).filter fun n =>
-    n.centralBinom.factorization p < (n.descFactorial W).factorization p
+    (f n).centralBinom.factorization p < ((f n).descFactorial W).factorization p
   have hSub : ((range N).filter fun n => ∃ p ∈ P,
-      n.centralBinom.factorization p < (n.descFactorial W).factorization p) ⊆ P.biUnion F := by
+      (f n).centralBinom.factorization p < ((f n).descFactorial W).factorization p) ⊆ P.biUnion F := by
     intro n hn
     obtain ⟨hnR, p, hp, hbad⟩ := mem_filter.mp hn
     exact mem_biUnion.mpr ⟨p, hp, mem_filter.mpr ⟨hnR, hbad⟩⟩
@@ -319,6 +357,14 @@ theorem finite_prime_failures_density_zero (P : Finset ℕ) (hP : ∀ p ∈ P, p
     simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using hTotal
   exact (Nat.mul_le_mul_left _ (card_le_card hSub)).trans
     (Nat.le_of_mul_le_mul_left hScaled (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hEmpty)))
+
+/-- For any fixed window width and finite prime set, the endpoints failing
+any of those prime comparisons have density zero. -/
+theorem finite_prime_failures_density_zero (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime) (W C : ℕ) :
+    ∃ L : ℕ, ∀ N ≥ L, C * ((range N).filter fun n => ∃ p ∈ P,
+      n.centralBinom.factorization p < (n.descFactorial W).factorization p).card ≤ N :=
+  finite_prime_failures_density_zero_of_each P id W C fun p hp =>
+    eventually_fixed_prime_along (hP p hp) (periodic_fiber_id p) W (C * P.card)
 
 set_option maxHeartbeats 700000 in
 /-- The exact small-prime hypothesis of the two length-nine window reduction. -/
@@ -379,7 +425,8 @@ theorem paired_nine_small_prime_failures : (by
   rw [← hSplit, Nat.mul_add]
   omega
 
-#print axioms eventually_small_supply
+#print axioms eventually_fixed_prime_along
+#print axioms finite_prime_failures_density_zero_of_each
 #print axioms finite_prime_failures_density_zero
 #print axioms paired_nine_small_prime_failures
 
