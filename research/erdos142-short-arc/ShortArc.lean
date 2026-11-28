@@ -1,0 +1,167 @@
+import Mathlib
+
+/-! A sharp lower bound for the span of a wrapping progression in a short interval. -/
+
+namespace Erdos142ShortArc
+
+private theorem span_of_wrapping_oriented {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hp : Odd p) (hHalf : p ≤ 2*d)
+    (hShort : 3*L < 2*p) (hk : 3 ≤ k)
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧ (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
+    (p-1)/2 + (((k-1)/2 : ℕ) : ℤ) ≤ L := by
+  obtain ⟨i,hi,hiStep⟩ := hWrap.1
+  obtain ⟨j,hj,hjStep⟩ := hWrap.2
+  have hdL : d ≤ L := by
+    have h₁ := (hX i (by omega)).1
+    have h₂ := (hX (i+1) hi).2
+    omega
+  have hOtherL : p-d ≤ L := by
+    have h₁ := (hX j (by omega)).2
+    have h₂ := (hX (j+1) hj).1
+    omega
+  have hTwo (r : ℕ) (hr : r+2 < k) : x (r+2)=x r+(2*d-p) := by
+    have hFirst := hStep r (by omega)
+    have hSecond := hStep (r+1) (by omega)
+    rw [show (r+1)+1=r+2 by omega] at hSecond
+    have hFrom := hX r (by omega)
+    have hTo := hX (r+2) hr
+    rcases hFirst with h₁ | h₁ <;> rcases hSecond with h₂ | h₂ <;> omega
+  have hIter (r m : ℕ) (hm : r+2*m < k) :
+      x (r+2*m)=x r+(m : ℤ)*(2*d-p) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [show r+2*(m+1)=r+2*m+2 by omega,hTwo _ (by omega),ih (by omega),Nat.cast_succ]
+      ring
+  let m := (k-1)/2
+  have hm : 1 ≤ m := by dsimp [m]; omega
+  have hEvenIndex : 2*m < k := by dsimp [m]; omega
+  have hOddIndex : 1+2*(m-1) < k := by omega
+  have hDelta : 1 ≤ 2*d-p := by obtain ⟨u,hu⟩ := hp; omega
+  have hMinD : (p-1)/2+1 ≤ d := by obtain ⟨u,hu⟩ := hp; omega
+  have hMul : (((m-1 : ℕ) : ℤ)) ≤ ((m-1 : ℕ) : ℤ)*(2*d-p) := by
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hDelta
+      (show 0 ≤ ((m-1 : ℕ) : ℤ) by positivity)
+  change (p-1)/2 + (m:ℤ) ≤ L
+  have hAtZero := hStep 0 (by omega)
+  simp only [zero_add] at hAtZero
+  rcases hAtZero with hFirst | hFirst
+  · have hOdd := hIter 1 (m-1) hOddIndex
+    have hMax := (hX (1+2*(m-1)) hOddIndex).2
+    have hMin := (hX 0 (by omega)).1
+    omega
+  · have hEven := hIter 0 m (by simpa only [zero_add] using hEvenIndex)
+    simp only [zero_add] at hEven
+    have hMax := (hX (2*m) hEvenIndex).2
+    have hMin := (hX 1 (by omega)).1
+    have hMulEq : (m:ℤ)*(2*d-p) = ((m-1 : ℕ) : ℤ)*(2*d-p)+(2*d-p) := by
+      have hCast : (m:ℤ) = ((m-1 : ℕ) : ℤ)+1 := by omega
+      conv_lhs => rw [hCast]
+      ring
+    rw [hMulEq] at hEven
+    omega
+
+/-- For an odd modulus, a progression that uses both representatives of its
+step and is contained in a span shorter than two thirds of the modulus
+has span at least the stated bound. -/
+theorem span_of_wrapping {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hp : Odd p)
+    (hShort : 3*L < 2*p) (hk : 3 ≤ k)
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧ (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
+    (p-1)/2 + (((k-1)/2 : ℕ) : ℤ) ≤ L := by
+  by_cases h : p ≤ 2*d
+  · exact span_of_wrapping_oriented hp h hShort hk hX hStep hWrap
+  let y := fun r => L-x r
+  have hy (r : ℕ) (hr : r < k) : 0 ≤ y r ∧ y r ≤ L := by
+    dsimp [y]
+    have := hX r hr
+    omega
+  have hyStep (i : ℕ) (hi : i+1 < k) : y (i+1)-y i=p-d ∨ y (i+1)-y i=(p-d)-p := by
+    dsimp [y]
+    rcases hStep i hi with h₁ | h₂
+    · exact Or.inr (by omega)
+    · exact Or.inl (by omega)
+  obtain ⟨i,hi,hI⟩ := hWrap.1
+  obtain ⟨j,hj,hJ⟩ := hWrap.2
+  have hyWrap : (∃ i, i+1 < k ∧ y (i+1)-y i=p-d) ∧
+      (∃ j, j+1 < k ∧ y (j+1)-y j=(p-d)-p) := by
+    exact ⟨⟨j,hj,by dsimp [y]; omega⟩,⟨i,hi,by dsimp [y]; omega⟩⟩
+  exact span_of_wrapping_oriented hp (by omega) hShort hk hy hyStep hyWrap
+
+#print axioms span_of_wrapping
+
+private theorem constant_step {k : ℕ} {x : ℕ → ℤ} {e : ℤ}
+    (h : ∀ i, i+1 < k → x (i+1)-x i=e) : ∀ i < k, x i=x 0+(i:ℤ)*e := by
+  intro i
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    intro hi
+    have h₁ := h i hi
+    have h₂ := ih (by omega)
+    rw [Nat.cast_succ]
+    linear_combination h₁+h₂
+
+/-- In a shorter interval a modular step cannot change its integer
+representative. -/
+theorem constant_step_of_short_arc {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hp : Odd p) (hd : 0 < d) (hdp : d < p) (hk : 3 ≤ k)
+    (hShort : 3*L < 2*p) (hBound : L < (p-1)/2 + (((k-1)/2 : ℕ) : ℤ))
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p) :
+    ∃ e : ℤ, e ≠ 0 ∧ ∀ i < k, x i=x 0+(i:ℤ)*e := by
+  have hNoWrap : ¬ ((∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :=
+    fun h => hBound.not_ge (span_of_wrapping hp hShort hk hX hStep h)
+  by_cases hPos : ∃ i, i+1 < k ∧ x (i+1)-x i=d
+  · refine ⟨d,hd.ne',constant_step fun i hi => ?_⟩
+    exact (hStep i hi).resolve_right (fun hNeg => hNoWrap ⟨hPos,i,hi,hNeg⟩)
+  · refine ⟨d-p,sub_ne_zero.mpr hdp.ne,constant_step fun i hi => ?_⟩
+    exact (hStep i hi).resolve_left (fun he => hPos ⟨i,hi,he⟩)
+
+/-- The span bound is attained by alternating between two adjacent
+integer progressions. -/
+theorem alternating_example (p : ℤ) (hp : Odd p) (hp3 : 3 ≤ p)
+    (k : ℕ) (hk : 3 ≤ k) :
+    let L := (p-1)/2 + (((k-1)/2 : ℕ) : ℤ)
+    let d := (p+1)/2
+    ∃ x : ℕ → ℤ, (∀ i < k, 0 ≤ x i ∧ x i ≤ L) ∧
+      (∀ i < k, x i ≤ (((k - 1) / 2 : ℕ) : ℤ) ∨ (p - 1) / 2 ≤ x i) ∧
+      (∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p) ∧
+      (x 2-x 1=d) ∧ (x 1-x 0=d-p) ∧ x 1=0 ∧ x (2*((k-1)/2))=L := by
+  let x (i : ℕ) : ℤ := (i/2 : ℕ) + if i%2=0 then (p-1)/2 else 0
+  refine ⟨x, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i hi
+    by_cases h : i%2=0 <;> simp only [x,h,if_pos] <;> omega
+  · intro i hi
+    by_cases h : i % 2 = 0
+    · exact Or.inr (by dsimp [x]; rw [if_pos h]; omega)
+    · exact Or.inl (by dsimp [x]; rw [if_neg h]; omega)
+  · intro i _
+    by_cases h : i%2=0
+    · have hNext : (i+1)%2≠0 := by omega
+      exact Or.inr (by dsimp [x]; rw [if_pos h,if_neg hNext]; obtain ⟨u,hu⟩ := hp; omega)
+    · have hNext : (i+1)%2=0 := by omega
+      exact Or.inl (by dsimp [x]; rw [if_neg h,if_pos hNext]; obtain ⟨u,hu⟩ := hp; omega)
+  · dsimp [x]
+    norm_num
+    obtain ⟨u,hu⟩ := hp
+    omega
+  · dsimp [x]
+    norm_num
+    obtain ⟨u,hu⟩ := hp
+    omega
+  · simp [x]
+  · dsimp [x]
+    have hEven : 2*((k-1)/2)%2=0 := by omega
+    rw [if_pos hEven]
+    omega
+
+#print axioms constant_step_of_short_arc
+#print axioms alternating_example
+
+end Erdos142ShortArc
