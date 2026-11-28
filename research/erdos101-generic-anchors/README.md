@@ -156,3 +156,27 @@ The public declarations are polynomial_graph_rich_line_is_anchor_secant,
 polynomial_graph_anchor_bound, polynomial_graph_anchor_coordinate_dependence
 and polynomial_graph_anchor_sparsity. The formal specialization is in
 [Erdos101PolynomialCoordinates.lean](Erdos101PolynomialCoordinates.lean).
+
+## Polynomial parametrized curves
+
+The same count applies to anchors on $(x,y)=(g(t),f(t))$ with
+$g,f\in\mathbb Q[t]$, where $g$ is nonconstant and $f$ cannot be written
+as $ag+b$ for rational $a,b$. Require algebraic independence over
+$\mathbb Q$ of the parameters of every subset of at most twelve anchors.
+This includes the semicubical parabola $(t^2,t^3)$.
+
+Lean verifies that $g'f''-f'g''$ is nonzero under these assumptions.
+For unequal positive degrees this follows from the leading coefficient.
+For equal degrees one first subtracts a multiple of $g$ from $f$.
+Choose a rational parameter where both $g'$ and the determinant are
+nonzero. Subtract the tangent contribution from the second coordinate,
+extract powers $\varepsilon$ and $\varepsilon^2$ in the first and
+second coordinates, and evaluate at $\varepsilon=0$. This transfers
+the witness identity to the same unit-parabola certificate.
+
+The declaration polynomial_curve_anchor_bound gives the count, and
+polynomial_curve_anchor_sparsity gives the strict inequality under the
+anchor budget. The declaration polynomial_curve_anchor_coordinate_dependence
+checks dependence on a singleton, using the transcendence degree of the
+one-variable polynomial ring. The previous graph and parabola statements
+specialize the common incidence proof.
