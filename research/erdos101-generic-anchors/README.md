@@ -215,3 +215,18 @@ The declarations rational_curve_anchor_bound, rational_curve_anchor_sparsity,
 rational_curve_anchor_coordinate_dependence and unit_circle_rational_anchors
 are in [ParabolaAnchorBound.lean](ParabolaAnchorBound.lean). The build
 directions above apply to the rational case.
+
+## Exact R6.H1 candidate
+
+The standalone candidate uses the five sample points (0,0), (1,0),
+(0,1), (2,-2), and (-2,-1). Every three matching witnesses with six
+distinct secants have a nonzero determinant at this sample. Removing
+one matching from a four-matching family with eight distinct secants
+leaves three matching witnesses with exactly six secants. Lean checks
+the triple certificate in fifteen separately evaluated cases.
+
+The project's checker accepted the candidate against the exact head of
+the pending parent reduction. The child becomes eligible for submission
+when the parent is merged with the same statement and ancestry.
+[Parent PR](https://github.com/lefttosolve2/open-math-agents/pull/41672) ·
+[Standalone Lean proof](R6-H1.lean)
