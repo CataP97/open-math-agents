@@ -1,9 +1,10 @@
 # Fermat factors in the thick-kernel branch of Erdős #1052
 
 Write $a=v_2(n)$ and $S=\{p\text{ odd prime}:p^2\mid n\}$. The Lean
-results apply to the 223/991/1783 case of H3, with its small-prime list
-and admissibility product. The uniform upper bound on $a$ remains open.
+results apply to the 223/991/1783 case of H3 and the thick 223/607
+case of H1, with their small-prime lists and admissibility product. The uniform upper bound on $a$ remains open.
 [Assigned H3](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3) ·
+[Thick 223/607 H1](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1) ·
 [Erdős #1052](https://www.erdosproblems.com/1052)
 
 The product identity $\prod_{p\mid n}(1+p^{v_p(n)})=2n$ forces the factors
@@ -72,11 +73,25 @@ $\lvert S\rvert$ are 4, 5, 7, and 5.
 For each ordered pair of distinct prime factors $p,q$ of $F_9$, the
 checked residue of $q^{p-1}$ modulo $p^2$ differs from 1.
 Lifting the exponent gives $v_p(1+q^e)\le1+v_p(e)$, and $4v_p(e)\le e$.
-The even component supplies at most 18 copies of each of the three
-primes. For a prime with the maximum exponent $E$, write $X$ for the total
-valuation supplied by odd components outside the three. The supply
-identity gives $4E\le72+2(4+E)+4X$. As $E\ge64$, at least 12 copies
-come from outside the three.
+In the thick 223/607 case the mass threshold gives $\lvert S\rvert\le44$.
+In the 223/991/1783 case it gives $\lvert S\rvert\le20$. Both mass
+thresholds force a repeated prime below $2424833$, the smallest
+factor of $F_9$. Every primitive prime created by an additional
+copy of an initial seed prime $p$ in $a$ exceeds $p$, by its
+multiplicative order. The smaller repeated prime thus takes one
+further slot. The even component can supply at most 41 copies of
+each $F_9$ factor in the 223/607 case and at most 17 in the
+223/991/1783 case.
+
+For a prime with maximum exponent $E$ among the three, write $X$
+for its supply from odd components outside the three, and $B$ for
+the even component's supply bound. Since each of the three primes
+exceeds 256, the two other initial factors contribute at most
+$2+2E/256$ copies. The supply identity gives
+$256E\le256(B+2+X)+2E$. With $E\ge64$, integrality forces
+$B+2+X\ge64$. Therefore at least 21 external copies are necessary
+in the 223/607 case and at least 45 in the 223/991/1783 case.
+These counts apply to one $F_9$ factor with exponent at least 64.
 
 ## Verification
 

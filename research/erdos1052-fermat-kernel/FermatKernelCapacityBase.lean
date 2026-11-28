@@ -19,14 +19,18 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1.Erdos1052C7
 
 /-- The admissibility and thickness inequalities give a uniform count of
 repeated odd primes, using the product comparison in the merged reduction. -/
-theorem thick_kernel_card_le_twenty {S : Finset ℕ}
+theorem kernel_card_add_three_lt_of_mass {S : Finset ℕ} {R : ℕ} {lower : ℚ}
+    (hR : 5 ≤ R) (hNumerical : 1 + (5/(R : ℚ))*(4/2097) ≤ lower)
     (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
     (hAdmissible : ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097)
-    (hThick : 2501 / 2500 < ∏ z ∈ S, (1+5/(z : ℚ))) :
-    S.card ≤ 20 := by
+    (hThick : lower < ∏ z ∈ S, (1+5/(z : ℚ))) :
+    S.card + 3 < R := by
   by_contra! hLarge
   let w (z : ℕ) : ℚ := ((S.card : ℚ) + 3) / ((z : ℚ) - 2 - (S.card : ℚ))
-  have hCardQ : (21 : ℚ) ≤ (S.card : ℚ) := by exact_mod_cast (show 21 ≤ S.card by omega)
+  have hCardQ : (R : ℚ) ≤ (S.card : ℚ)+3 := by exact_mod_cast hLarge
+  have hRpos : (0 : ℚ) < (R : ℚ) := by exact_mod_cast (show 0 < R by omega)
+  have hScale0 : (0 : ℚ) ≤ 5/(R : ℚ) := div_nonneg (by norm_num) hRpos.le
+  have hScale1 : (5 : ℚ)/(R : ℚ) ≤ 1 := (div_le_one hRpos).mpr (by exact_mod_cast hR)
   have hDenPos (z : ℕ) (hz : z ∈ S) : (0 : ℚ) < (z : ℚ)-2-(S.card : ℚ) := by
     have H : (S.card : ℚ) + 3 ≤ (z : ℚ) := by exact_mod_cast hDen z hz
     linarith
@@ -36,25 +40,67 @@ theorem thick_kernel_card_le_twenty {S : Finset ℕ}
     apply (eq_div_iff (hDenPos z hz).ne').mpr
     rw [add_mul, one_mul, div_mul_cancel₀ _ (hDenPos z hz).ne']
     ring
-  have hpoint (z : ℕ) (hz : z ∈ S) : 1+5/(z : ℚ) ≤ 1+ (5/24)*w z := by
+  have hpoint (z : ℕ) (hz : z ∈ S) : 1+5/(z : ℚ) ≤ 1+ (5/(R : ℚ))*w z := by
     have hz0 : (0 : ℚ) < (z : ℚ) := by linarith [hDenPos z hz]
-    have h1 : (24 : ℚ) / (z : ℚ) ≤ w z := by
+    have h1 : (R : ℚ) / (z : ℚ) ≤ w z := by
       dsimp [w]
       calc
-        (24 : ℚ)/(z : ℚ) ≤ ((S.card : ℚ)+3)/(z : ℚ) :=
+        (R : ℚ)/(z : ℚ) ≤ ((S.card : ℚ)+3)/(z : ℚ) :=
           div_le_div_of_nonneg_right (by linarith) hz0.le
         _ ≤ ((S.card : ℚ)+3)/((z : ℚ)-2-(S.card : ℚ)) :=
           div_le_div_of_nonneg_left (by positivity) (hDenPos z hz) (by linarith)
     apply add_le_add_right
     calc
-      5/(z : ℚ) = (5/24)*(24/(z : ℚ)) := by ring
-      _ ≤ (5/24)*w z := mul_le_mul_of_nonneg_left h1 (by norm_num)
-  have hcompare : (∏ z ∈ S, (1+5/(z : ℚ))) ≤ ∏ z ∈ S, (1+(5/24)*w z) :=
+      5/(z : ℚ) = (5/(R : ℚ))*((R : ℚ)/(z : ℚ)) := by
+        field_simp
+      _ ≤ (5/(R : ℚ))*w z := mul_le_mul_of_nonneg_left h1 hScale0
+  have hcompare : (∏ z ∈ S, (1+5/(z : ℚ))) ≤ ∏ z ∈ S, (1+(5/(R : ℚ))*w z) :=
     prod_le_prod (fun _ _ => by positivity) hpoint
-  have hscale := prod_one_add_mul_le S w (5/24) (by norm_num) (by norm_num) hW
+  have hscale := prod_one_add_mul_le S w (5/(R : ℚ)) hScale0 hScale1 hW
   have hProduct : ∏ z ∈ S, (1+w z) ≤ 2101/2097 := by
     rwa [prod_congr rfl hId]
-  linarith only [hThick,hcompare,hscale,hProduct]
+  have hGap : (∏ z ∈ S, (1+w z))-1 ≤ 4/2097 := by linarith only [hProduct]
+  have hScaled := add_le_add_right (mul_le_mul_of_nonneg_left hGap hScale0) 1
+  exact (not_lt_of_ge hNumerical) (hThick.trans_le (hcompare.trans (hscale.trans hScaled)))
+
+/-- The admissibility and thickness inequalities give a uniform count of
+repeated odd primes, using the product comparison in the merged reduction. -/
+theorem thick_kernel_card_le_twenty {S : Finset ℕ}
+    (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
+    (hAdmissible : ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097)
+    (hThick : 2501 / 2500 < ∏ z ∈ S, (1+5/(z : ℚ))) :
+    S.card ≤ 20 := by
+  have h := kernel_card_add_three_lt_of_mass (R := 24) (by decide) (by norm_num)
+    hDen hAdmissible hThick
+  omega
+
+theorem thick_607_kernel_card_le_fortyfour {S : Finset ℕ}
+    (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
+    (hAdmissible : ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097)
+    (hThick : 5001 / 5000 < ∏ z ∈ S, (1+5/(z : ℚ))) :
+    S.card ≤ 44 := by
+  have h := kernel_card_add_three_lt_of_mass (R := 48) (by decide) (by norm_num)
+    hDen hAdmissible hThick
+  omega
+
+theorem kernel_has_small_member_of_mass {S : Finset ℕ} {M R : ℕ} {lower : ℚ}
+    (hM : 0 < M) (hCard : S.card ≤ R) (hNumerical : (1+5/(M : ℚ))^R ≤ lower)
+    (hThick : lower < ∏ z ∈ S, (1+5/(z : ℚ))) : ∃ z ∈ S, z < M := by
+  by_contra! hAll
+  have hMq : (0 : ℚ) < (M : ℚ) := by exact_mod_cast hM
+  have hFactor : ∀ z ∈ S, 1+5/(z : ℚ) ≤ 1+5/(M : ℚ) := by
+    intro z hz
+    have H : (M : ℚ) ≤ (z : ℚ) := by exact_mod_cast hAll z hz
+    apply add_le_add_right
+    exact div_le_div_of_nonneg_left (by norm_num) hMq H
+  have hBound : (∏ z ∈ S, (1+5/(z : ℚ))) ≤ (1+5/(M : ℚ))^R := by
+    calc
+      _ ≤ ∏ z ∈ S, (1+5/(M : ℚ)) := prod_le_prod (fun _ _ => by positivity) hFactor
+      _ = (1+5/(M : ℚ))^S.card := prod_const _
+      _ ≤ _ := by
+        have hNonneg : (0 : ℚ) ≤ 5/(M : ℚ) := div_nonneg (by norm_num) hMq.le
+        exact pow_le_pow_right₀ (le_add_of_nonneg_right hNonneg) hCard
+  exact (not_lt_of_ge (hBound.trans hNumerical)) hThick
 
 private theorem odd_quotient_of_stratum {a b m : ℕ} (hb : 0 < b)
     (ha : a % (2*b) = b) (he : a = b*m) : Odd m := by
@@ -136,7 +182,7 @@ private theorem repeated_of_seed_residue_two {n q b p j : ℕ} (h : Branch n)
 private theorem noninitial_seed_primes {x p : ℕ} (hx : Even x) (hx3 : x % 3 = 1)
     (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hpx : p ∣ x+1) (j : ℕ) :
     ∃ P : Finset ℕ, P.card = j ∧
-      ∀ q ∈ P, q.Prime ∧ q % 3 = 2 ∧ q ∣ seed x p j ∧ ¬q ∣ x+1 := by
+      ∀ q ∈ P, q.Prime ∧ q % 3 = 2 ∧ q ∣ seed x p j ∧ ¬q ∣ x+1 ∧ p < q := by
   induction j with
   | zero => exact ⟨∅,rfl,by simp⟩
   | succ j ih =>
@@ -146,23 +192,26 @@ private theorem noninitial_seed_primes {x p : ℕ} (hx : Even x) (hx3 : x % 3 = 
       induction k with
       | zero => simp [seed]
       | succ k ih' => exact ih'.trans (seed_dvd_next (hp.odd_of_ne_two hp2) k)
-    obtain ⟨q,hq,hq3,hqNew,hqOld,_⟩ := primitive_prime hx hx3 hp hp2 hp3 hpx j
+    obtain ⟨q,hq,hq3,hqNew,hqOld,hOrder⟩ := primitive_prime hx hx3 hp hp2 hp3 hpx j
     have hqNot : q ∉ P := fun hqMem => hqOld (hP q hqMem).2.2.1
+    have hOrderSize := Nat.le_of_dvd (Nat.sub_pos_of_lt hq.one_lt) hOrder
+    have hBaseSize : p ≤ p^(j+1) := by
+      simpa only [pow_one] using Nat.pow_le_pow_right hp.pos (show 1 ≤ j+1 by omega)
+    have hPq : p < q := by omega
     refine ⟨insert q P,by rw [card_insert_of_notMem hqNot,hCard],?_⟩
     intro r hr
     rcases mem_insert.mp hr with rfl | hr
-    · exact ⟨hq,hq3,hqNew,fun hd => hqOld (hd.trans (hNested j))⟩
-    · obtain ⟨hrp,hr3,hrD,hrNot⟩ := hP r hr
-      exact ⟨hrp,hr3,hrD.trans (seed_dvd_next (hp.odd_of_ne_two hp2) j),hrNot⟩
+    · exact ⟨hq,hq3,hqNew,fun hd => hqOld (hd.trans (hNested j)),hPq⟩
+    · obtain ⟨hrp,hr3,hrD,hrNot,hrBig⟩ := hP r hr
+      exact ⟨hrp,hr3,hrD.trans (seed_dvd_next (hp.odd_of_ne_two hp2) j),hrNot,hrBig⟩
 
-/-- Every additional p-adic digit of the exponent of two forces a new
-repeated odd prime outside the primes of the initial Fermat factor. -/
-theorem seed_repetition_consumes_kernel_slots {n p b : ℕ} {S U : Finset ℕ}
+private theorem noninitial_kernel_members {n p b : ℕ} {S : Finset ℕ}
     (h : Branch n) (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
     (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
     (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hBase : p ∣ 2^b+1)
-    (hc : b.Coprime p) (hU : U ⊆ S) (hBaseU : ∀ q ∈ U, q ∣ 2^b+1) :
-    padicValNat p (padicValNat 2 n) + U.card ≤ S.card := by
+    (hc : b.Coprime p) :
+    ∃ P : Finset ℕ, P.card = padicValNat p (padicValNat 2 n) ∧ P ⊆ S ∧
+      ∀ q ∈ P, ¬q ∣ (2 : ℕ)^b+1 ∧ p < q := by
   let : Fact p.Prime := ⟨hp⟩
   let j := padicValNat p (padicValNat 2 n)
   have hx := (by decide : Even (2:ℕ)).pow_of_ne_zero hb.ne'
@@ -173,11 +222,40 @@ theorem seed_repetition_consumes_kernel_slots {n p b : ℕ} {S U : Finset ℕ}
     obtain ⟨hqP,hq3,hqSeed,_⟩ := hP q hq
     obtain ⟨hq2,hqSq⟩ := repeated_of_seed_residue_two h hb hb4 ha hc hp.ne_zero pow_padicValNat_dvd hqP hq3 hqSeed
     exact (hS q).mpr ⟨hqP,hq2,hqSq⟩
+  exact ⟨P,hCard,hPS,fun q hq => (hP q hq).2.2.2⟩
+
+/-- Every additional p-adic digit of the exponent of two forces a new
+repeated odd prime outside the primes of the initial Fermat factor. -/
+theorem seed_repetition_consumes_kernel_slots {n p b : ℕ} {S U : Finset ℕ}
+    (h : Branch n) (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hBase : p ∣ 2^b+1)
+    (hc : b.Coprime p) (hU : U ⊆ S) (hBaseU : ∀ q ∈ U, q ∣ 2^b+1) :
+    padicValNat p (padicValNat 2 n) + U.card ≤ S.card := by
+  obtain ⟨P,hCard,hPS,hP⟩ := noninitial_kernel_members h hb hb4 ha hS hp hp2 hp3 hBase hc
   have hDisjoint : Disjoint P U := disjoint_left.mpr fun q hq hu =>
-    (hP q hq).2.2.2 (hBaseU q hu)
+    (hP q hq).1 (hBaseU q hu)
   have hh := card_le_card (union_subset hPS hU)
   rw [card_union_of_disjoint hDisjoint,hCard] at hh
   exact hh
+
+/-- A repeated prime smaller than all tracked primes consumes one more slot. -/
+theorem seed_slots_with_smaller_member {n p b M : ℕ} {S U : Finset ℕ}
+    (h : Branch n) (hb : 0 < b) (hb4 : 4 ∣ b) (ha : padicValNat 2 n % (2*b) = b)
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p % 3 = 2) (hBase : p ∣ 2^b+1)
+    (hc : b.Coprime p) (hU : U ⊆ S) (hBaseU : ∀ q ∈ U, q ∣ 2^b+1)
+    (hM : M ≤ p) (hUM : ∀ q ∈ U, M ≤ q) (hSmall : ∃ z ∈ S, z < M) :
+    padicValNat p (padicValNat 2 n) + U.card + 1 ≤ S.card := by
+  obtain ⟨P,hCard,hPS,hP⟩ := noninitial_kernel_members h hb hb4 ha hS hp hp2 hp3 hBase hc
+  have hDisjoint : Disjoint P U := disjoint_left.mpr fun q hq hu =>
+    (hP q hq).1 (hBaseU q hu)
+  obtain ⟨z,hz,hzSmall⟩ := hSmall
+  have hzP : z ∉ P := fun hpz => (not_lt_of_ge (hM.trans (hP z hpz).2.le)) hzSmall
+  have hzU : z ∉ U := fun huz => (not_lt_of_ge (hUM z huz)) hzSmall
+  have hzUnion : z ∉ P ∪ U := by simp [hzP,hzU]
+  have hCount := card_le_card (insert_subset_iff.mpr ⟨hz,union_subset hPS hU⟩)
+  rwa [card_insert_of_notMem hzUnion,card_union_of_disjoint hDisjoint,hCard] at hCount
 
 private theorem valuation_of_two_seed {a b p : ℕ}
     (hb : 0 < b) (ha : a % (2*b) = b) (hp : p.Prime) (hp2 : p ≠ 2)
@@ -249,6 +327,9 @@ theorem kernel_mem_of_forced_power {n p e : ℕ} {S : Finset ℕ}
   (hS p).mpr ⟨hp,hp2,(Nat.pow_dvd_pow p he).trans hd⟩
 
 #print axioms thick_kernel_card_le_twenty
+#print axioms thick_607_kernel_card_le_fortyfour
+#print axioms kernel_has_small_member_of_mass
+#print axioms seed_slots_with_smaller_member
 #print axioms seed_repetition_consumes_kernel_slots
 #print axioms fermat_seed_supply_balance
 #print axioms odd_supply_from_kernel_capacity

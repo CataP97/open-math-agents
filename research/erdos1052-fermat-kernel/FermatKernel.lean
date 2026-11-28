@@ -75,7 +75,7 @@ theorem admissible_kernel_prime_bound {S : Finset ℕ}
 structure Branch (n : ℕ) : Prop where
   perfect : Erdos1052.IsUnitaryPerfect n
   low_primes : ∀ q : ℕ, q.Prime → q ∣ n → q < 1899 →
-    q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 991 ∨ q = 1783
+    q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 607 ∨ q = 991 ∨ q = 1783
   five : 5 ∣ n
   nineteen : 19 ∣ n
   two_twenty_three : 223 ∣ n
@@ -83,10 +83,10 @@ structure Branch (n : ℕ) : Prop where
 
 /-- The admissibility inequality shows that all the specified small odd primes
 are simple in the thick-kernel branch. -/
-theorem branch_of_admissible {n : ℕ} {S : Finset ℕ}
+theorem branch_of_admissible_with_whitelist {n : ℕ} {S : Finset ℕ}
     (h : Erdos1052.IsUnitaryPerfect n)
     (hLow : ∀ q : ℕ, q.Prime → q ∣ n → q < 1899 →
-      q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 991 ∨ q = 1783)
+      q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 607 ∨ q = 991 ∨ q = 1783)
     (h5 : 5 ∣ n) (h19 : 19 ∣ n) (h223 : 223 ∣ n)
     (hS : ∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n)
     (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
@@ -98,6 +98,34 @@ theorem branch_of_admissible {n : ℕ} {S : Finset ℕ}
   have hCard : 1 ≤ S.card := card_pos.mpr ⟨q,hz⟩
   have hineq := admissible_kernel_prime_bound hDen hProd hz
   omega
+
+theorem branch_of_admissible {n : ℕ} {S : Finset ℕ}
+    (h : Erdos1052.IsUnitaryPerfect n)
+    (hLow : ∀ q : ℕ, q.Prime → q ∣ n → q < 1899 →
+      q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 991 ∨ q = 1783)
+    (h5 : 5 ∣ n) (h19 : 19 ∣ n) (h223 : 223 ∣ n)
+    (hS : ∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n)
+    (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
+    (hProd : ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097) :
+    Branch n :=
+  branch_of_admissible_with_whitelist h (fun q hq hqn hqL => by
+    have := hLow q hq hqn hqL
+    tauto) h5 h19 h223 hS hDen hProd
+
+/-- The thick 223/607 family has the same exclusion list for the small
+primes used in the Fermat exponent certificates. -/
+theorem branch_of_thick_607 {n : ℕ} {S : Finset ℕ}
+    (h : Erdos1052.IsUnitaryPerfect n)
+    (hLow : ∀ q : ℕ, q.Prime → q ∣ n → q < 2100 →
+      q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 607)
+    (h5 : 5 ∣ n) (h19 : 19 ∣ n) (h223 : 223 ∣ n)
+    (hS : ∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n)
+    (hDen : ∀ z ∈ S, S.card + 3 ≤ z)
+    (hProd : ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097) :
+    Branch n :=
+  branch_of_admissible_with_whitelist h (fun q hq hqn hqL => by
+    have := hLow q hq hqn (hqL.trans (by decide : 1899 < 2100))
+    tauto) h5 h19 h223 hS hDen hProd
 
 private theorem simple_component {n s : ℕ} (h : Branch n)
     (hs : s.Prime) (hs2 : s ≠ 2) (hsD : s ∣ n) (hsLow : s < 1899) :
@@ -126,7 +154,7 @@ theorem component_avoids_consumed_prime {n z q s : ℕ} (h : Branch n)
 
 private theorem component_avoids_missing_prime {n z q : ℕ} (h : Branch n)
     (hz : z ∈ n.primeFactors) (hq : q.Prime) (hq2 : q ≠ 2) (hqLow : q < 1899)
-    (hne : q ≠ 3 ∧ q ≠ 5 ∧ q ≠ 7 ∧ q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 991 ∧ q ≠ 1783) :
+    (hne : q ≠ 3 ∧ q ≠ 5 ∧ q ≠ 7 ∧ q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 607 ∧ q ≠ 991 ∧ q ≠ 1783) :
     ¬ q ∣ component n z := by
   intro hh
   have hd := hq.dvd_mul.mp (hh.trans (component_dvd h.perfect hz))
@@ -136,7 +164,7 @@ private theorem component_avoids_missing_prime {n z q : ℕ} (h : Branch n)
 
 private theorem component_avoids_small_prime {n z q : ℕ} (h : Branch n)
     (hz : z ∈ n.primeFactors) (hzLarge : 223 < z) (hq : q.Prime) (hq2 : q ≠ 2)
-    (hqLow : q < 1899) (hqRemaining : q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 991 ∧ q ≠ 1783) :
+    (hqLow : q < 1899) (hqRemaining : q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 607 ∧ q ≠ 991 ∧ q ≠ 1783) :
     ¬ q ∣ component n z := by
   by_cases h3 : q = 3
   · subst q
@@ -157,7 +185,7 @@ private theorem component_avoids_small_prime {n z q : ℕ} (h : Branch n)
 exponent of an odd component. -/
 theorem force_next_power_two {n z q e₀ : ℕ} (h : Branch n)
     (hz : z ∈ n.primeFactors) (hzLarge : 223 < z) (hq : q.Prime) (hq2 : q ≠ 2)
-    (hqLow : q < 1899) (hqRemaining : q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 991 ∧ q ≠ 1783)
+    (hqLow : q < 1899) (hqRemaining : q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 607 ∧ q ≠ 991 ∧ q ≠ 1783)
     (hBad : q ∣ 1+z^e₀) (hPrev : e₀ ∣ n.factorization z) :
     2*e₀ ∣ n.factorization z := by
   by_cases he0 : e₀ = 0
@@ -175,7 +203,7 @@ theorem force_next_power_two {n z q e₀ : ℕ} (h : Branch n)
 
 private def smallObstructionPrime (q : ℕ) : Prop :=
   q.Prime ∧ q ≠ 2 ∧ q < 1899 ∧
-  (q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 991 ∧ q ≠ 1783)
+  (q ≠ 19 ∧ q ≠ 31 ∧ q ≠ 223 ∧ q ≠ 607 ∧ q ≠ 991 ∧ q ≠ 1783)
 
 private instance (q : ℕ) : Decidable (smallObstructionPrime q) := by
   unfold smallObstructionPrime
@@ -327,6 +355,7 @@ theorem forced_F13 {n : ℕ} (h : Branch n)
 #print axioms forced_F13
 #print axioms admissible_kernel_prime_bound
 #print axioms branch_of_admissible
+#print axioms branch_of_thick_607
 #print axioms force_next_power_two
 
 end Erdos1052FermatKernel
