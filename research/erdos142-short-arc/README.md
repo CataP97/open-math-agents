@@ -35,12 +35,43 @@ Lean checks `span_of_wrapping`, `short_arc_cyclic_ap_to_nat` and
 `Classical.choice`, and `Quot.sound`. An independent enumeration
 checked 3,364 sharp examples for odd moduli from 7 through 201.
 
+## Distinct terms give the sharp bound on every interval
+
+For an odd prime modulus `p` and `3 ≤ k ≤ p`, the hypothesis
+`L < B` alone suffices. More generally it suffices for an odd
+modulus if the cyclic progression terms are distinct. Distinctness
+is automatic for a nonzero step modulo a prime and length at most
+the modulus.
+
+When both differences occur, every term except the last lies in
+`[0, L-d]` or `[p-d, L]`. A positive step has to start low enough
+to leave room for `d`, and a negative step has to start high enough
+to subtract `p-d`. Both intervals are nonempty and their cardinalities
+sum to `2L-p+2`. Counting the `k-1` distinct starting positions
+therefore gives `k-1 ≤ 2L-p+2`, exactly the same bound `L ≥ B`.
+This argument works at every span. The original alternating proof
+also covers the local case in which distinctness is unspecified.
+
+For every odd `p` and every `3 ≤ k ≤ p-2`, the alternating example
+at `L = B` has `k` distinct terms. The associated set contains
+`1`, `b+1`, and `b+2`, with `b=(p-1)/2` absent. An integer
+progression of length `k` would have to use the entire set.
+The adjacent pair forces its step to be one, which cannot skip
+the missing integer `b`. This extends sharpness to these lengths
+without a short-arc restriction.
+
+Lean checks `span_of_distinct_wrapping`,
+`prime_arc_cyclic_ap_to_nat` and
+`cyclic_ap_no_nat_ap_at_bound_distinct`. An independent enumeration
+checked 2,593,520 distinct wrapping progressions for odd moduli
+up to 71 and 39,601 sharp examples for odd moduli up to 401.
+
 From the formal-conjectures checkout at
 `9097e2f90e66d2f6244209cb1c07f7120d17ec53` with Lean 4.33.1,
 set `proof_dir` to the absolute path to this directory and run
 
 ```sh
-for module in ShortArc CyclicShortArc Sharpness; do
+for module in ShortArc DistinctSpan CyclicShortArc Sharpness; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
     sh "$proof_dir" "$module" || exit
 done

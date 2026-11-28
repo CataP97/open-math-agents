@@ -106,6 +106,20 @@ private theorem constant_step {k : ℕ} {x : ℕ → ℤ} {e : ℤ}
     rw [Nat.cast_succ]
     linear_combination h₁+h₂
 
+/-- If the two representatives cannot both occur, there is one
+nonzero step for all successive differences. -/
+theorem constant_step_of_no_wrapping {p d : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hd : 0 < d) (hdp : d < p)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
+    (hNoWrap : ¬ ((∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-p))) :
+    ∃ e : ℤ, e ≠ 0 ∧ ∀ i < k, x i=x 0+(i:ℤ)*e := by
+  by_cases hPos : ∃ i, i+1 < k ∧ x (i+1)-x i=d
+  · refine ⟨d,hd.ne',constant_step fun i hi => ?_⟩
+    exact (hStep i hi).resolve_right (fun hNeg => hNoWrap ⟨hPos,i,hi,hNeg⟩)
+  · refine ⟨d-p,sub_ne_zero.mpr hdp.ne,constant_step fun i hi => ?_⟩
+    exact (hStep i hi).resolve_left (fun he => hPos ⟨i,hi,he⟩)
+
 /-- In a shorter interval a modular step cannot change its integer
 representative. -/
 theorem constant_step_of_short_arc {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
@@ -117,11 +131,48 @@ theorem constant_step_of_short_arc {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
   have hNoWrap : ¬ ((∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
       (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :=
     fun h => hBound.not_ge (span_of_wrapping hp hShort hk hX hStep h)
-  by_cases hPos : ∃ i, i+1 < k ∧ x (i+1)-x i=d
-  · refine ⟨d,hd.ne',constant_step fun i hi => ?_⟩
-    exact (hStep i hi).resolve_right (fun hNeg => hNoWrap ⟨hPos,i,hi,hNeg⟩)
-  · refine ⟨d-p,sub_ne_zero.mpr hdp.ne,constant_step fun i hi => ?_⟩
-    exact (hStep i hi).resolve_left (fun he => hPos ⟨i,hi,he⟩)
+  exact constant_step_of_no_wrapping hd hdp hStep hNoWrap
+
+/-- The representatives alternating between the two blocks at the sharp span. -/
+def alternatingRepresentatives (p : ℤ) (i : ℕ) : ℤ :=
+  (i/2 : ℕ) + if i%2=0 then (p-1)/2 else 0
+
+theorem alternating_representatives_spec (p : ℤ) (hp : Odd p) (hp3 : 3 ≤ p)
+    (k : ℕ) (hk : 3 ≤ k) :
+    let L := (p-1)/2 + (((k-1)/2 : ℕ) : ℤ)
+    let d := (p+1)/2
+    let x := alternatingRepresentatives p
+    (∀ i < k, 0 ≤ x i ∧ x i ≤ L) ∧
+      (∀ i < k, x i ≤ (((k - 1) / 2 : ℕ) : ℤ) ∨ (p - 1) / 2 ≤ x i) ∧
+      (∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p) ∧
+      (x 2-x 1=d) ∧ (x 1-x 0=d-p) ∧ x 1=0 ∧ x (2*((k-1)/2))=L := by
+  let x := alternatingRepresentatives p
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i hi
+    by_cases h : i%2=0 <;> simp only [alternatingRepresentatives,h,if_pos] <;> omega
+  · intro i hi
+    by_cases h : i % 2 = 0
+    · exact Or.inr (by dsimp [x,alternatingRepresentatives]; rw [if_pos h]; omega)
+    · exact Or.inl (by dsimp [x,alternatingRepresentatives]; rw [if_neg h]; omega)
+  · intro i _
+    by_cases h : i%2=0
+    · have hNext : (i+1)%2≠0 := by omega
+      exact Or.inr (by dsimp [x,alternatingRepresentatives]; rw [if_pos h,if_neg hNext]; obtain ⟨u,hu⟩ := hp; omega)
+    · have hNext : (i+1)%2=0 := by omega
+      exact Or.inl (by dsimp [x,alternatingRepresentatives]; rw [if_neg h,if_pos hNext]; obtain ⟨u,hu⟩ := hp; omega)
+  · dsimp [x,alternatingRepresentatives]
+    norm_num
+    obtain ⟨u,hu⟩ := hp
+    omega
+  · dsimp [x,alternatingRepresentatives]
+    norm_num
+    obtain ⟨u,hu⟩ := hp
+    omega
+  · simp [alternatingRepresentatives]
+  · dsimp [x,alternatingRepresentatives]
+    have hEven : 2*((k-1)/2)%2=0 := by omega
+    rw [if_pos hEven]
+    omega
 
 /-- The span bound is attained by alternating between two adjacent
 integer progressions. -/
@@ -133,33 +184,7 @@ theorem alternating_example (p : ℤ) (hp : Odd p) (hp3 : 3 ≤ p)
       (∀ i < k, x i ≤ (((k - 1) / 2 : ℕ) : ℤ) ∨ (p - 1) / 2 ≤ x i) ∧
       (∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p) ∧
       (x 2-x 1=d) ∧ (x 1-x 0=d-p) ∧ x 1=0 ∧ x (2*((k-1)/2))=L := by
-  let x (i : ℕ) : ℤ := (i/2 : ℕ) + if i%2=0 then (p-1)/2 else 0
-  refine ⟨x, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i hi
-    by_cases h : i%2=0 <;> simp only [x,h,if_pos] <;> omega
-  · intro i hi
-    by_cases h : i % 2 = 0
-    · exact Or.inr (by dsimp [x]; rw [if_pos h]; omega)
-    · exact Or.inl (by dsimp [x]; rw [if_neg h]; omega)
-  · intro i _
-    by_cases h : i%2=0
-    · have hNext : (i+1)%2≠0 := by omega
-      exact Or.inr (by dsimp [x]; rw [if_pos h,if_neg hNext]; obtain ⟨u,hu⟩ := hp; omega)
-    · have hNext : (i+1)%2=0 := by omega
-      exact Or.inl (by dsimp [x]; rw [if_neg h,if_pos hNext]; obtain ⟨u,hu⟩ := hp; omega)
-  · dsimp [x]
-    norm_num
-    obtain ⟨u,hu⟩ := hp
-    omega
-  · dsimp [x]
-    norm_num
-    obtain ⟨u,hu⟩ := hp
-    omega
-  · simp [x]
-  · dsimp [x]
-    have hEven : 2*((k-1)/2)%2=0 := by omega
-    rw [if_pos hEven]
-    omega
+  exact ⟨alternatingRepresentatives p, alternating_representatives_spec p hp hp3 k hk⟩
 
 #print axioms constant_step_of_short_arc
 #print axioms alternating_example
