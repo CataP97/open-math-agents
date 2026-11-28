@@ -5,6 +5,7 @@ import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Real.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import Mathlib.RingTheory.Polynomial.Wronskian
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -121,10 +122,6 @@ private def affineFrame {K : Type*} [CommRing K] (s x m t y : K) (p : Homogeneou
     Homogeneous K :=
   (s * p.1 + x * p.2.2, m * p.1 + t * p.2.1 + y * p.2.2, p.2.2)
 
-private def frameCoordinates {V K : Type*} [CommRing K]
-    (s x m t y : K) (v : V × Fin 2 → K) (j : V × Fin 2) : K :=
-  if j.2 = 0 then s * v (j.1,0) + x else m * v (j.1,0) + t * v (j.1,1) + y
-
 private def scalePoint {K : Type*} [CommRing K] (r : K) (p : Homogeneous K) :
     Homogeneous K :=
   (r * p.1, r * p.2.1, r * p.2.2)
@@ -151,27 +148,6 @@ private theorem determinant_scale {K : Type*} [CommRing K] (r s t : K)
       (r*s*t) * determinant a b c := by
   simp only [determinant, cross, scalePoint]
   ring
-
-private theorem determinant_frame_iff {V K : Type*} [CommRing K] [NoZeroDivisors K] [Nontrivial K]
-    {s t : K} (hs : s ≠ 0) (ht : t ≠ 0) (x m y : K) (v : V × Fin 2 → K)
-    (a b c : Witness V) :
-    determinant (a.eval (frameCoordinates s x m t y v)) (b.eval (frameCoordinates s x m t y v))
-      (c.eval (frameCoordinates s x m t y v)) = 0 ↔
-    determinant (a.eval v) (b.eval v) (c.eval v) = 0 := by
-  have hAnchor (z : V) : anchorPoint (frameCoordinates s x m t y v) z =
-      affineFrame s x m t y (anchorPoint v z) := by
-    simp [anchorPoint, liftPoint, frameCoordinates, affineFrame]
-  have hEval (w : Witness V) : ∃ r : K, r ≠ 0 ∧ w.eval (frameCoordinates s x m t y v) =
-      scalePoint r (affineFrame s x m t y (w.eval v)) := by
-    cases w with
-    | anchor z => exact ⟨1, one_ne_zero, by simp [Witness.eval, hAnchor, scalePoint]⟩
-    | intersection a b c d =>
-        exact ⟨s*t, mul_ne_zero hs ht, by simp only [Witness.eval, hAnchor, meet_frame]⟩
-  obtain ⟨ra, hra, ha⟩ := hEval a
-  obtain ⟨rb, hrb, hb⟩ := hEval b
-  obtain ⟨rc, hrc, hc⟩ := hEval c
-  rw [ha, hb, hc, determinant_scale, determinant_frame]
-  simp [mul_eq_zero, hra, hrb, hrc, hs, ht]
 
 private theorem quadratic_decomposition {K : Type*} [CommRing K] [Algebra ℚ K]
     (f : Polynomial ℚ) (z : K) :
@@ -344,8 +320,442 @@ private theorem aeval_taylor {K : Type*} [CommRing K] [Algebra ℚ K]
     Polynomial.aeval z (Polynomial.taylor r f) = Polynomial.aeval (z+algebraMap ℚ K r) f := by
   simp [Polynomial.taylor_apply,Polynomial.aeval_def,Polynomial.eval₂_comp]
 
-/-- Vanishing on a polynomially parametrized curve with a nondegenerate
-quadratic jet implies vanishing on the unit parabola. -/
+/-- Evaluate a witness directly from homogeneous representatives of its anchors. -/
+def Witness.evalHomogeneous {V K : Type*} [CommRing K] (p : V → Homogeneous K) :
+    Witness V → Homogeneous K
+  | .anchor a => p a
+  | .intersection a b c d => meet (p a) (p b) (p c) (p d)
+
+@[simp] theorem Witness.evalHomogeneous_affine {V K : Type*} [CommRing K]
+    (w : Witness V) (v : V × Fin 2 → K) :
+    w.evalHomogeneous (anchorPoint v) = w.eval v := by
+  cases w <;> rfl
+
+@[simp] theorem Witness.map_evalHomogeneous {V K L : Type*} [CommRing K] [CommRing L]
+    (w : Witness V) (g : K →+* L) (p : V → Homogeneous K) :
+    mapPoint g (w.evalHomogeneous p) = w.evalHomogeneous (fun a => mapPoint g (p a)) := by
+  cases w <;> simp [Witness.evalHomogeneous]
+
+private theorem Witness.evalHomogeneous_congr {V K : Type*} [DecidableEq V] [CommRing K]
+    (w : Witness V) {p q : V → Homogeneous K} (h : ∀ a ∈ w.support, p a = q a) :
+    w.evalHomogeneous p = w.evalHomogeneous q := by
+  cases w with
+  | anchor a => exact h a (by simp [Witness.support])
+  | intersection a b c d =>
+      simp only [Witness.evalHomogeneous, h a (by simp [Witness.support]),
+        h b (by simp [Witness.support]), h c (by simp [Witness.support]),
+        h d (by simp [Witness.support])]
+
+def witnessDeterminant {V K : Type*} [CommRing K] (u v w : Witness V)
+    (p : V → Homogeneous K) : K :=
+  determinant (u.evalHomogeneous p) (v.evalHomogeneous p) (w.evalHomogeneous p)
+
+@[simp] theorem witnessDeterminant_affine {V K : Type*} [CommRing K] (u v w : Witness V)
+    (v₀ : V × Fin 2 → K) :
+    witnessDeterminant u v w (anchorPoint v₀) =
+      determinant (u.eval v₀) (v.eval v₀) (w.eval v₀) := by
+  simp [witnessDeterminant]
+
+@[simp] theorem map_witnessDeterminant {V K L : Type*} [CommRing K] [CommRing L]
+    (g : K →+* L) (u v w : Witness V) (p : V → Homogeneous K) :
+    g (witnessDeterminant u v w p) = witnessDeterminant u v w (fun a => mapPoint g (p a)) := by
+  simp [witnessDeterminant]
+
+private theorem meet_scale {K : Type*} [CommRing K] (s t u v : K) (a b c d : Homogeneous K) :
+    meet (scalePoint s a) (scalePoint t b) (scalePoint u c) (scalePoint v d) =
+      scalePoint (s*t*u*v) (meet a b c d) := by
+  apply Prod.ext
+  · simp only [meet,cross,scalePoint]
+    ring
+  · apply Prod.ext <;> simp only [meet,cross,scalePoint] <;> ring
+
+private theorem witnessDeterminant_frame_iff {V K : Type*} [CommRing K]
+    [NoZeroDivisors K] [Nontrivial K] {s t : K} (hs : s ≠ 0) (ht : t ≠ 0)
+    (x m y : K) (p : V → Homogeneous K) (u v w : Witness V) :
+    witnessDeterminant u v w (fun a => affineFrame s x m t y (p a)) = 0 ↔
+      witnessDeterminant u v w p = 0 := by
+  have hF (q : Witness V) : ∃ r : K, r ≠ 0 ∧
+      q.evalHomogeneous (fun a => affineFrame s x m t y (p a)) =
+        scalePoint r (affineFrame s x m t y (q.evalHomogeneous p)) := by
+    cases q with
+    | anchor a => exact ⟨1,one_ne_zero,by simp [Witness.evalHomogeneous,scalePoint]⟩
+    | intersection a b c d =>
+        exact ⟨s*t,mul_ne_zero hs ht,by simp only [Witness.evalHomogeneous,meet_frame]⟩
+  obtain ⟨a,ha,hU⟩ := hF u
+  obtain ⟨b,hb,hV⟩ := hF v
+  obtain ⟨c,hc,hW⟩ := hF w
+  simp only [witnessDeterminant,hU,hV,hW,determinant_scale,determinant_frame]
+  simp [mul_eq_zero,hs,ht,ha,hb,hc]
+
+private theorem witnessDeterminant_scale_iff {V K : Type*} [DecidableEq V] [CommRing K]
+    [NoZeroDivisors K] [Nontrivial K] {u v w : Witness V} {s : V → K}
+    (hNZ : ∀ a ∈ (u.support ∪ v.support) ∪ w.support, s a ≠ 0)
+    (p : V → Homogeneous K) :
+    witnessDeterminant u v w (fun a => scalePoint (s a) (p a)) = 0 ↔
+      witnessDeterminant u v w p = 0 := by
+  have hF (q : Witness V) (hq : ∀ a ∈ q.support, s a ≠ 0) :
+      ∃ r : K, r ≠ 0 ∧ q.evalHomogeneous (fun a => scalePoint (s a) (p a)) =
+      scalePoint r (q.evalHomogeneous p) := by
+    cases q with
+    | anchor a => exact ⟨s a,hq a (by simp [Witness.support]),rfl⟩
+    | intersection a b c d =>
+        have ha : s a ≠ 0 := hq a (by simp [Witness.support])
+        have hb : s b ≠ 0 := hq b (by simp [Witness.support])
+        have hc : s c ≠ 0 := hq c (by simp [Witness.support])
+        have hd : s d ≠ 0 := hq d (by simp [Witness.support])
+        refine ⟨s a*s b*s c*s d,mul_ne_zero (mul_ne_zero (mul_ne_zero ha hb) hc) hd,?_⟩
+        exact meet_scale (s a) (s b) (s c) (s d) (p a) (p b) (p c) (p d)
+  obtain ⟨a,ha,hU⟩ := hF u (fun i hi => hNZ i
+    (Finset.mem_union_left _ (Finset.mem_union_left _ hi)))
+  obtain ⟨b,hb,hV⟩ := hF v (fun i hi => hNZ i
+    (Finset.mem_union_left _ (Finset.mem_union_right _ hi)))
+  obtain ⟨c,hc,hW⟩ := hF w (fun i hi => hNZ i (Finset.mem_union_right _ hi))
+  simp only [witnessDeterminant,hU,hV,hW,determinant_scale]
+  simp [mul_eq_zero,ha,hb,hc]
+
+noncomputable def rationalCurvePoint {V K : Type*} [CommRing K] [Algebra ℚ K]
+    (U V₀ W : Polynomial ℚ) (s : V → K) (a : V) : Homogeneous K :=
+  (Polynomial.aeval (s a) U, Polynomial.aeval (s a) V₀, Polynomial.aeval (s a) W)
+
+noncomputable def rationalCurveCoordinates {V : Type*} (U V₀ W : Polynomial ℚ) (s : V → ℝ)
+    (z : V × Fin 2) : ℝ :=
+  let p := rationalCurvePoint U V₀ W s z.1
+  if z.2 = 0 then p.1/p.2.2 else p.2.1/p.2.2
+
+theorem rationalCurve_vanishing_iff {V : Type*} [DecidableEq V]
+    (U V₀ W : Polynomial ℚ) (s : V → ℝ) (u v w : Witness V)
+    (hDen : ∀ a ∈ (u.support ∪ v.support) ∪ w.support, Polynomial.aeval (s a) W ≠ 0) :
+    witnessDeterminant u v w (rationalCurvePoint U V₀ W s) = 0 ↔
+      determinant (u.eval (rationalCurveCoordinates U V₀ W s))
+        (v.eval (rationalCurveCoordinates U V₀ W s)) (w.eval (rationalCurveCoordinates U V₀ W s)) = 0 := by
+  let p := anchorPoint (rationalCurveCoordinates U V₀ W s)
+  let scale (a : V) := Polynomial.aeval (s a) W
+  have hP (a : V) (ha : a ∈ (u.support ∪ v.support) ∪ w.support) :
+      rationalCurvePoint U V₀ W s a = scalePoint (scale a) (p a) := by
+    simp [p,scale,scalePoint,anchorPoint,rationalCurveCoordinates,rationalCurvePoint,liftPoint,
+      ← mul_div_assoc,mul_div_cancel_left₀ _ (hDen a ha)]
+  have hU := u.evalHomogeneous_congr (fun a ha => hP a
+    (Finset.mem_union_left _ (Finset.mem_union_left _ ha)))
+  have hV := v.evalHomogeneous_congr (fun a ha => hP a
+    (Finset.mem_union_left _ (Finset.mem_union_right _ ha)))
+  have hW := w.evalHomogeneous_congr (fun a ha => hP a (Finset.mem_union_right _ ha))
+  have hEq : witnessDeterminant u v w (rationalCurvePoint U V₀ W s) =
+      witnessDeterminant u v w (fun a => scalePoint (scale a) (p a)) := by
+    simp only [witnessDeterminant,hU,hV,hW]
+  rw [hEq,witnessDeterminant_scale_iff hDen]
+  simp [p]
+
+private theorem eval_rationalCurveDeterminant {V K : Type*} [CommRing K] [Algebra ℚ K]
+    (U V₀ W : Polynomial ℚ) (u v w : Witness V) (t : V → K) :
+    MvPolynomial.aeval t (witnessDeterminant u v w (    rationalCurvePoint U V₀ W (MvPolynomial.X : V → MvPolynomial V ℚ))) =
+      witnessDeterminant u v w (rationalCurvePoint U V₀ W t) := by
+  change (MvPolynomial.aeval t).toRingHom (witnessDeterminant u v w _) = _
+  rw [map_witnessDeterminant]
+  congr 1
+  funext i
+  simp [mapPoint,rationalCurvePoint,← Polynomial.aeval_algHom_apply (MvPolynomial.aeval t)]
+
+theorem rationalCurve_specialization {V K : Type*} [CommRing K] [Algebra ℚ K]
+    {U V₀ W : Polynomial ℚ} {s : V → ℝ} (hInd : AlgebraicIndependent ℚ s)
+    {u v w : Witness V}
+    (h : witnessDeterminant u v w (rationalCurvePoint U V₀ W s) = 0) (t : V → K) :
+    witnessDeterminant u v w (rationalCurvePoint U V₀ W t) = 0 := by
+  have hZero : witnessDeterminant u v w (    rationalCurvePoint U V₀ W (MvPolynomial.X : V → MvPolynomial V ℚ)) = 0 :=
+    hInd (by rw [eval_rationalCurveDeterminant,h,map_zero])
+  rw [← eval_rationalCurveDeterminant U V₀ W u v w t,hZero,map_zero]
+
+#print axioms rationalCurve_vanishing_iff
+#print axioms rationalCurve_specialization
+
+noncomputable def taylorVector (U V W : Polynomial ℚ) (r : ℚ) (k : ℕ) : Homogeneous ℚ :=
+  ((Polynomial.taylor r U).coeff k,(Polynomial.taylor r V).coeff k,(Polynomial.taylor r W).coeff k)
+
+/-- A rational parametrization is regular and curved at the indicated
+rational parameter in the affine coordinates with denominator W. -/
+def HasRationalJet (U V W : Polynomial ℚ) : Prop :=
+  ∃ r : ℚ, let p := taylorVector U V W r 0
+    let q := taylorVector U V W r 1
+    let t := taylorVector U V W r 2
+    p.2.2 ≠ 0 ∧ p.2.2*q.1-p.1*q.2.2 ≠ 0 ∧ determinant p q t ≠ 0
+
+theorem rational_jet_of_polynomial_jet {U V : Polynomial ℚ} (h : HasNondegenerateJet U V) :
+    HasRationalJet U V 1 := by
+  obtain ⟨r,hx,hd⟩ := h
+  refine ⟨r,?_⟩
+  simpa [taylorVector,determinant,cross,Polynomial.coeff_one,sub_eq_add_neg,add_comm] using
+    And.intro hx hd
+
+theorem rational_unit_circle_has_jet :
+    HasRationalJet (Polynomial.C 2*Polynomial.X) (1-Polynomial.X^2) (1+Polynomial.X^2) := by
+  refine ⟨0,?_⟩
+  norm_num [taylorVector,determinant,cross,Polynomial.coeff_C_mul_X,Polynomial.coeff_X_pow,
+    Polynomial.coeff_one]
+
+set_option maxHeartbeats 900000 in
+/-- A homogeneous witness identity for a rational parametrization with
+a curved jet implies the identity on the unit parabola. -/
+theorem parabola_of_rational_identity {V : Type*} {U V₀ W : Polynomial ℚ}
+    (hJet : HasRationalJet U V₀ W) {u v w : Witness V}
+    (h : ∀ s : V → Polynomial ℝ,
+      witnessDeterminant u v w (rationalCurvePoint U V₀ W s) = 0) (s : V → ℝ) :
+    determinant (u.eval (parabolaCoordinates s)) (v.eval (parabolaCoordinates s))
+      (w.eval (parabolaCoordinates s)) = 0 := by
+  classical
+  obtain ⟨r,hDen,hX,hDet⟩ := hJet
+  let g := Polynomial.taylor r U
+  let f := Polynomial.taylor r V₀
+  let k := Polynomial.taylor r W
+  let z₀ := k.coeff 0
+  let x₀ := g.coeff 0
+  let y₀ := f.coeff 0
+  let A := Polynomial.C z₀*g-Polynomial.C x₀*k
+  let B := Polynomial.C z₀*f-Polynomial.C y₀*k
+  let a₁ := A.coeff 1
+  let b₁ := B.coeff 1
+  let C := Polynomial.C a₁*B-Polynomial.C b₁*A
+  have hz₀ : z₀ ≠ 0 := hDen
+  have hA₁ : a₁ ≠ 0 := by
+    change z₀*g.coeff 1-x₀*k.coeff 1 ≠ 0 at hX
+    simpa only [a₁,A,Polynomial.coeff_sub,Polynomial.coeff_C_mul] using hX
+  have hA₀ : A.coeff 0 = 0 := by
+    simp only [A,Polynomial.coeff_sub,Polynomial.coeff_C_mul,z₀,x₀]
+    ring
+  have hB₀ : B.coeff 0 = 0 := by
+    simp only [B,Polynomial.coeff_sub,Polynomial.coeff_C_mul,z₀,y₀]
+    ring
+  have hC₀ : C.coeff 0 = 0 := by
+    simp only [C,Polynomial.coeff_sub,Polynomial.coeff_C_mul,hA₀,hB₀,mul_zero,sub_self]
+  have hC₁ : C.coeff 1 = 0 := by
+    simp only [C,Polynomial.coeff_sub,Polynomial.coeff_C_mul,a₁,b₁]
+    ring
+  have hC₂ : C.coeff 2 = z₀*determinant (taylorVector U V₀ W r 0)
+      (taylorVector U V₀ W r 1) (taylorVector U V₀ W r 2) := by
+    simp only [C,A,B,a₁,b₁,z₀,x₀,y₀,g,f,k,taylorVector,determinant,cross,
+      Polynomial.coeff_sub,Polynomial.coeff_C_mul]
+    ring
+  have hc₂ : C.coeff 2 ≠ 0 := by rw [hC₂]; exact mul_ne_zero hz₀ hDet
+  let cast : ℚ →+* Polynomial ℝ := algebraMap ℚ (Polynomial ℝ)
+  let e : Polynomial ℝ := Polynomial.X
+  let z (p : V) := e*Polynomial.C (s p)
+  let target (p : V) := z p+cast r
+  let normalized (p : V) : Homogeneous (Polynomial ℝ) :=
+    (Polynomial.C (s p) * Polynomial.aeval (z p) A.divX,
+      (Polynomial.C (s p))^2 * Polynomial.aeval (z p) C.divX.divX,
+      Polynomial.aeval (z p) k)
+  have hOriginal (p : V) : rationalCurvePoint U V₀ W target p =
+      (Polynomial.aeval (z p) g,Polynomial.aeval (z p) f,Polynomial.aeval (z p) k) := by
+    simp only [rationalCurvePoint,target,cast,g,f,k,aeval_taylor]
+  have hTransform (p : V) :
+      affineFrame (cast z₀) (-cast x₀) (-cast b₁*cast z₀) (cast a₁*cast z₀)
+        (cast b₁*cast x₀-cast a₁*cast y₀) (rationalCurvePoint U V₀ W target p) =
+      (Polynomial.aeval (z p) A,Polynomial.aeval (z p) C,Polynomial.aeval (z p) k) := by
+    simp only [hOriginal,affineFrame,A,B,C,map_mul,map_sub,Polynomial.aeval_C,cast]
+    apply Prod.ext
+    · ring
+    · apply Prod.ext
+      · ring
+      · rfl
+  have hFrame :
+      (fun p => affineFrame (cast z₀) (-cast x₀) (-cast b₁*cast z₀) (cast a₁*cast z₀)
+        (cast b₁*cast x₀-cast a₁*cast y₀) (rationalCurvePoint U V₀ W target p)) =
+      fun p => affineFrame e 0 0 (e^2) 0 (normalized p) := by
+    funext p
+    rw [hTransform,linear_decomposition A (z p),quadratic_decomposition C (z p),hA₀,hC₀,hC₁]
+    simp only [map_zero,zero_mul,add_zero,affineFrame,normalized,z,mul_assoc,mul_pow,zero_add]
+  have castNZ {q : ℚ} (hq : q ≠ 0) : cast q ≠ 0 :=
+    fun hq₀ => hq (cast.injective (hq₀.trans (map_zero _).symm))
+  have hChanged := (witnessDeterminant_frame_iff (castNZ hz₀)
+    (mul_ne_zero (castNZ hA₁) (castNZ hz₀)) (-cast x₀) (-cast b₁*cast z₀)
+      (cast b₁*cast x₀-cast a₁*cast y₀) (rationalCurvePoint U V₀ W target) u v w).mpr (h target)
+  rw [hFrame] at hChanged
+  have he : e ≠ 0 := Polynomial.X_ne_zero
+  have hNormal := (witnessDeterminant_frame_iff he (pow_ne_zero 2 he) 0 0 0 normalized u v w).mp hChanged
+  let ev : Polynomial ℝ →ₐ[ℚ] ℝ := (Polynomial.aeval (0 : ℝ)).restrictScalars ℚ
+  let d : ℝ := algebraMap ℚ ℝ z₀
+  let x : ℝ := algebraMap ℚ ℝ a₁
+  let y : ℝ := algebraMap ℚ ℝ (C.coeff 2)
+  have hd : d ≠ 0 := fun h0 => hz₀ ((algebraMap ℚ ℝ).injective (h0.trans (map_zero _).symm))
+  have hx : x ≠ 0 := fun h0 => hA₁ ((algebraMap ℚ ℝ).injective (h0.trans (map_zero _).symm))
+  have hy : y ≠ 0 := fun h0 => hc₂ ((algebraMap ℚ ℝ).injective (h0.trans (map_zero _).symm))
+  have he0 : ev e = 0 := Polynomial.aeval_X _
+  have hConst (a : ℝ) : ev (Polynomial.C a) = a := by
+    change Polynomial.aeval (0 : ℝ) (Polynomial.C a) = _
+    simp
+  have hz (p : V) : ev (z p) = 0 := by simp [z,he0]
+  have hValue :
+      (fun p => mapPoint ev.toRingHom (normalized p)) =
+        fun p => (x*s p,y*(s p)^2,d) := by
+    funext p
+    change (ev (normalized p).1,ev (normalized p).2.1,ev (normalized p).2.2) = _
+    simp only [normalized,map_mul,map_pow,hConst,← Polynomial.aeval_algHom_apply ev,hz,
+      ← Polynomial.coeff_zero_eq_aeval_zero',Polynomial.coeff_divX,x,a₁,y,d,z₀]
+    apply Prod.ext
+    · ring
+    · apply Prod.ext
+      · ring
+      · rfl
+  have hAfter := congrArg ev.toRingHom hNormal
+  rw [map_zero,map_witnessDeterminant,hValue] at hAfter
+  let p := anchorPoint (parabolaCoordinates s)
+  have hScale : (fun a => (x*s a,y*(s a)^2,d)) =
+      fun a => scalePoint d (affineFrame (x/d) 0 0 (y/d) 0 (p a)) := by
+    funext a
+    simp only [scalePoint,affineFrame,p,anchorPoint,parabolaCoordinates_zero,
+      parabolaCoordinates_one,liftPoint,zero_mul,add_zero,zero_add,mul_one]
+    apply Prod.ext
+    · field_simp [hd]
+    · apply Prod.ext
+      · field_simp [hd]
+      · rfl
+  rw [hScale] at hAfter
+  have hNoScale := (witnessDeterminant_scale_iff (s := fun _ => d)
+    (fun _ _ => hd) _).mp hAfter
+  have hNoFrame := (witnessDeterminant_frame_iff (div_ne_zero hx hd) (div_ne_zero hy hd)
+    0 0 0 p u v w).mp hNoScale
+  simpa [p] using hNoFrame
+
+#print axioms parabola_of_rational_identity
+
+private theorem coeff_X_derivative (p : Polynomial ℚ) (k : ℕ) :
+    (Polynomial.X*p.derivative).coeff k = (k:ℚ)*p.coeff k := by
+  cases k with
+  | zero => simp
+  | succ k =>
+      rw [Polynomial.coeff_X_mul,Polynomial.coeff_derivative]
+      push_cast
+      ring
+
+private theorem natDegree_X_derivative_le (p : Polynomial ℚ) :
+    (Polynomial.X*p.derivative).natDegree ≤ p.natDegree :=
+  Polynomial.natDegree_le_iff_coeff_eq_zero.mpr (fun _ h =>
+    by rw [coeff_X_derivative,Polynomial.coeff_eq_zero_of_natDegree_lt h,mul_zero])
+
+private theorem wronskian_ne_zero_of_different_degrees {p q : Polynomial ℚ}
+    (hp : p ≠ 0) (hq : q ≠ 0) (hDeg : p.natDegree ≠ q.natDegree) :
+    Polynomial.wronskian p q ≠ 0 := by
+  intro hZero
+  have hPoly : p*(Polynomial.X*q.derivative)-(Polynomial.X*p.derivative)*q = 0 := by
+    calc
+      _ = Polynomial.X*Polynomial.wronskian p q := by
+        unfold Polynomial.wronskian
+        ring
+      _ = 0 := by rw [hZero,mul_zero]
+  have h := congrArg (fun a : Polynomial ℚ => a.coeff (p.natDegree+q.natDegree)) hPoly
+  rw [Polynomial.coeff_sub,
+    Polynomial.coeff_mul_add_eq_of_natDegree_le le_rfl (natDegree_X_derivative_le q),
+    Polynomial.coeff_mul_add_eq_of_natDegree_le (natDegree_X_derivative_le p) le_rfl,
+    coeff_X_derivative,coeff_X_derivative,Polynomial.coeff_natDegree,Polynomial.coeff_natDegree,
+    Polynomial.coeff_zero] at h
+  have hCoeff : p.leadingCoeff*q.leadingCoeff*((q.natDegree : ℚ)-(p.natDegree : ℚ))=0 := by
+    linear_combination h
+  have hNe : (q.natDegree : ℚ) ≠ (p.natDegree : ℚ) := by exact_mod_cast hDeg.symm
+  exact mul_ne_zero
+    (mul_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hp) (Polynomial.leadingCoeff_ne_zero.mpr hq))
+    (sub_ne_zero.mpr hNe) hCoeff
+
+private theorem proportional_of_wronskian_zero {p q : Polynomial ℚ} (hp : p ≠ 0)
+    (h : Polynomial.wronskian p q = 0) : ∃ a : ℚ, q = Polynomial.C a*p := by
+  by_cases hq : q=0
+  · exact ⟨0,by simp [hq]⟩
+  have hDeg : p.natDegree=q.natDegree := by
+    by_contra hN
+    exact wronskian_ne_zero_of_different_degrees hp hq hN h
+  let a := q.leadingCoeff/p.leadingCoeff
+  let r := q-Polynomial.C a*p
+  have hMul : a*p.leadingCoeff=q.leadingCoeff :=
+    div_mul_cancel₀ _ (Polynomial.leadingCoeff_ne_zero.mpr hp)
+  have hCoeffQ : q.coeff p.natDegree=q.leadingCoeff := by
+    rw [hDeg,Polynomial.coeff_natDegree]
+  have hZero : r.coeff p.natDegree=0 := by
+    simp only [r,Polynomial.coeff_sub,Polynomial.coeff_C_mul,hCoeffQ,Polynomial.coeff_natDegree,
+      hMul,sub_self]
+  have hLe : r.natDegree ≤ p.natDegree :=
+    (Polynomial.natDegree_sub_le _ _).trans (max_le hDeg.ge (Polynomial.natDegree_C_mul_le a p))
+  have hr : r=0 := by
+    by_contra hr
+    have hLt : r.natDegree < p.natDegree := by
+      by_contra! hGe
+      rw [← le_antisymm hLe hGe,Polynomial.coeff_natDegree] at hZero
+      exact (Polynomial.leadingCoeff_ne_zero.mpr hr) hZero
+    have hWr : Polynomial.wronskian p r = Polynomial.wronskian p q := by
+      simp only [Polynomial.wronskian,r,Polynomial.derivative_sub,Polynomial.derivative_C_mul]
+      ring
+    exact wronskian_ne_zero_of_different_degrees hp hr hLt.ne' (hWr.trans h)
+  exact ⟨a,sub_eq_zero.mp hr⟩
+
+private theorem triple_wronskian_ne_zero {U V W : Polynomial ℚ} (hW : W ≠ 0)
+    (hU : ∀ a : ℚ, U ≠ Polynomial.C a*W)
+    (hV : ∀ a b : ℚ, V ≠ Polynomial.C a*U+Polynomial.C b*W) :
+    determinant (U,V,W) (U.derivative,V.derivative,W.derivative)
+      (U.derivative.derivative,V.derivative.derivative,W.derivative.derivative) ≠ 0 := by
+  let X := Polynomial.wronskian W U
+  let Y := Polynomial.wronskian W V
+  have hX : X ≠ 0 := by
+    intro hx
+    obtain ⟨a,ha⟩ := proportional_of_wronskian_zero hW hx
+    exact hU a ha
+  intro hZero
+  have hWr : Polynomial.wronskian X Y =
+      W*determinant (U,V,W) (U.derivative,V.derivative,W.derivative)
+        (U.derivative.derivative,V.derivative.derivative,W.derivative.derivative) := by
+    simp only [X,Y,Polynomial.wronskian,Polynomial.derivative_sub,Polynomial.derivative_mul,
+      determinant,cross]
+    ring
+  rw [hZero,mul_zero] at hWr
+  obtain ⟨a,ha⟩ := proportional_of_wronskian_zero hX hWr
+  have hz : Polynomial.wronskian W (V-Polynomial.C a*U)=0 := by
+    have hEq : Polynomial.wronskian W (V-Polynomial.C a*U)=Y-Polynomial.C a*X := by
+      simp only [X,Y,Polynomial.wronskian,Polynomial.derivative_sub,Polynomial.derivative_C_mul]
+      ring
+    rw [hEq,ha,sub_self]
+  obtain ⟨b,hb⟩ := proportional_of_wronskian_zero hW hz
+  exact hV a b (by simpa only [add_comm] using sub_eq_iff_eq_add.mp hb)
+
+/-- A rational parametrization with nonconstant U/W and V/W outside
+the affine span of U/W has a nondegenerate jet. -/
+theorem rational_jet_of_not_affine {U V W : Polynomial ℚ} (hW : W ≠ 0)
+    (hU : ∀ a : ℚ, U ≠ Polynomial.C a*W)
+    (hV : ∀ a b : ℚ, V ≠ Polynomial.C a*U+Polynomial.C b*W) :
+    HasRationalJet U V W := by
+  let X := Polynomial.wronskian W U
+  let D := determinant (U,V,W) (U.derivative,V.derivative,W.derivative)
+    (U.derivative.derivative,V.derivative.derivative,W.derivative.derivative)
+  have hX : X ≠ 0 := by
+    intro hx
+    obtain ⟨a,ha⟩ := proportional_of_wronskian_zero hW hx
+    exact hU a ha
+  have hD : D ≠ 0 := triple_wronskian_ne_zero hW hU hV
+  have hExists : ∃ r : ℚ, (W*X*D).eval r ≠ 0 := by
+    by_contra! h
+    exact mul_ne_zero (mul_ne_zero hW hX) hD (Polynomial.zero_of_eval_zero _ h)
+  obtain ⟨r,hr⟩ := hExists
+  rw [Polynomial.eval_mul,Polynomial.eval_mul] at hr
+  have hrW : W.eval r ≠ 0 := fun h0 => hr (by rw [h0,zero_mul,zero_mul])
+  have hrX : X.eval r ≠ 0 := fun h0 => hr (by rw [h0,mul_zero,zero_mul])
+  have hrD : D.eval r ≠ 0 := fun h0 => hr (by rw [h0,mul_zero])
+  refine ⟨r, ?_, ?_, ?_⟩
+  · simpa [taylorVector,Polynomial.taylor_coeff_zero] using hrW
+  · simpa [taylorVector,Polynomial.taylor_coeff_zero,Polynomial.taylor_coeff_one,X,
+      Polynomial.wronskian,mul_comm] using hrX
+  · intro hz
+    have hSecond (p : Polynomial ℚ) :
+        p.derivative.derivative.eval r = 2*((Polynomial.taylor r p).coeff 2) := by
+      rw [derivative_twice_eq_hasse,Polynomial.taylor_coeff]
+      simp [two_mul]
+    have hEval : D.eval r =
+        2*determinant (taylorVector U V W r 0)
+          (taylorVector U V W r 1) (taylorVector U V W r 2) := by
+      change (Polynomial.evalRingHom r) (determinant _ _ _) = _
+      rw [map_determinant]
+      simp only [mapPoint,Polynomial.coe_evalRingHom,taylorVector,Polynomial.taylor_coeff_zero,
+        Polynomial.taylor_coeff_one,hSecond,determinant,cross]
+      ring
+    exact hrD (by rw [hEval,hz,mul_zero])
+
+#print axioms rational_jet_of_not_affine
+
+/-- The polynomial parametrization is the special case W=1 of
+the homogeneous specialization. -/
 theorem parabola_of_curve_identity {V : Type*} {x y : Polynomial ℚ}
     (hJet : HasNondegenerateJet x y) {u v w : Witness V}
     (h : ∀ target : V → Polynomial ℝ,
@@ -353,85 +763,13 @@ theorem parabola_of_curve_identity {V : Type*} {x y : Polynomial ℚ}
         (w.eval (curveCoordinates x y target)) = 0) (a : V → ℝ) :
     determinant (u.eval (parabolaCoordinates a)) (v.eval (parabolaCoordinates a))
       (w.eval (parabolaCoordinates a)) = 0 := by
-  obtain ⟨r,hx,hxy⟩ := hJet
-  let g := Polynomial.taylor r x
-  let f := Polynomial.taylor r y
-  change g.coeff 1 ≠ 0 at hx
-  change g.coeff 1*f.coeff 2-f.coeff 1*g.coeff 2 ≠ 0 at hxy
-  let slope := f.coeff 1/g.coeff 1
-  let q := f-Polynomial.C slope*g
-  have hSlope : slope*g.coeff 1 = f.coeff 1 := div_mul_cancel₀ _ hx
-  have hLin : q.coeff 1 = 0 := by
-    simp [q,Polynomial.coeff_C_mul,hSlope]
-  have hQuad : q.coeff 2 ≠ 0 := by
-    intro h0
-    have hCoef : f.coeff 2-slope*g.coeff 2 = 0 := by
-      simpa [q,Polynomial.coeff_C_mul] using h0
-    apply hxy
-    calc
-      _ = g.coeff 1*(f.coeff 2-slope*g.coeff 2) := by rw [← hSlope]; ring
-      _ = 0 := by rw [hCoef,mul_zero]
-  have hConst : q.coeff 0 = f.coeff 0-slope*g.coeff 0 := by simp [q]
-  let e : Polynomial ℝ := Polynomial.X
-  let cast : ℚ →+* Polynomial ℝ := algebraMap ℚ (Polynomial ℝ)
-  let z (p : V) := e*Polynomial.C (a p)
-  let target (p : V) := z p+cast r
-  let normalized (j : V × Fin 2) : Polynomial ℝ :=
-    if j.2 = 0 then Polynomial.C (a j.1) * Polynomial.aeval (z j.1) g.divX
-    else (Polynomial.C (a j.1))^2 * Polynomial.aeval (z j.1) q.divX.divX
-  have hY (T : Polynomial ℝ) : Polynomial.aeval T f =
-      cast slope * (T*Polynomial.aeval T g.divX) +
-        T^2 * Polynomial.aeval T q.divX.divX + cast (f.coeff 0) := by
-    have hQ : Polynomial.aeval T q =
-        Polynomial.aeval T f - cast slope * Polynomial.aeval T g := by
-      simp [q,cast]
-    have hD := quadratic_decomposition q T
-    rw [hQ,hLin,hConst,map_zero,zero_mul,add_zero,map_sub,map_mul,linear_decomposition g T] at hD
-    change Polynomial.aeval T f-cast slope*(T*Polynomial.aeval T g.divX+cast (g.coeff 0)) =
-      T^2*Polynomial.aeval T q.divX.divX + (cast (f.coeff 0)-cast slope*cast (g.coeff 0)) at hD
-    linear_combination hD
-  have hFrame : curveCoordinates x y target =
-      frameCoordinates e (cast (g.coeff 0)) (cast slope*e) (e^2) (cast (f.coeff 0)) normalized := by
-    funext j
-    obtain ⟨p,i⟩ := j
-    fin_cases i
-    · change Polynomial.aeval (target p) x =
-        e*(Polynomial.C (a p)*Polynomial.aeval (z p) g.divX)+cast (g.coeff 0)
-      rw [show Polynomial.aeval (target p) x = Polynomial.aeval (z p) g from
-          (aeval_taylor x r (z p)).symm,linear_decomposition]
-      simp only [z,mul_assoc,cast]
-    · change Polynomial.aeval (target p) y =
-        (cast slope*e)*(Polynomial.C (a p)*Polynomial.aeval (z p) g.divX) +
-          e^2*((Polynomial.C (a p))^2*Polynomial.aeval (z p) q.divX.divX) + cast (f.coeff 0)
-      rw [← aeval_taylor y r (z p),hY]
-      dsimp [z]
-      ring
-  have he : e ≠ 0 := Polynomial.X_ne_zero
-  have hIdentity := h target
-  rw [hFrame] at hIdentity
-  have hNormal := (determinant_frame_iff he (pow_ne_zero 2 he)
-    (cast (g.coeff 0)) (cast slope*e) (cast (f.coeff 0)) normalized u v w).mp hIdentity
-  let ev : Polynomial ℝ →ₐ[ℚ] ℝ := (Polynomial.aeval (0 : ℝ)).restrictScalars ℚ
-  let b₁ : ℝ := algebraMap ℚ ℝ (g.coeff 1)
-  let b₂ : ℝ := algebraMap ℚ ℝ (q.coeff 2)
-  have he0 : ev e = 0 := Polynomial.aeval_X _
-  have hC (d : ℝ) : ev (Polynomial.C d) = d := by
-    change Polynomial.aeval (0 : ℝ) (Polynomial.C d) = _
-    simp
-  have hz0 (p : V) : ev (z p) = 0 := by simp [z,he0]
-  have hEv : (fun j => ev.toRingHom (normalized j)) =
-      frameCoordinates b₁ 0 0 b₂ 0 (parabolaCoordinates a) := by
-    funext j
-    obtain ⟨p,i⟩ := j
-    fin_cases i <;> simp [normalized,frameCoordinates,hC,← Polynomial.aeval_algHom_apply ev,hz0,
-      ← Polynomial.coeff_zero_eq_aeval_zero',b₁,b₂,Polynomial.coeff_divX,mul_comm]
-  have hAfter := congrArg ev.toRingHom hNormal
-  rw [map_zero,map_determinant,Witness.map_eval,Witness.map_eval,Witness.map_eval,hEv] at hAfter
-  have hb₁ : b₁ ≠ 0 :=
-    fun h0 => hx ((algebraMap ℚ ℝ).injective (h0.trans (map_zero _).symm))
-  have hb₂ : b₂ ≠ 0 :=
-    fun h0 => hQuad ((algebraMap ℚ ℝ).injective (h0.trans (map_zero _).symm))
-  exact (determinant_frame_iff hb₁ hb₂ 0 0 0 (parabolaCoordinates a) u v w).mp hAfter
+  apply parabola_of_rational_identity (rational_jet_of_polynomial_jet hJet) _ a
+  intro target
+  have hCoords : rationalCurvePoint x y 1 target = anchorPoint (curveCoordinates x y target) := by
+    funext p
+    simp [rationalCurvePoint,anchorPoint,liftPoint]
+  rw [hCoords,witnessDeterminant_affine]
+  exact h target
 
 theorem parabola_of_graph_identity {V : Type*} {f : Polynomial ℚ} (hf : 2 ≤ f.natDegree)
     {u v w : Witness V}
@@ -442,9 +780,7 @@ theorem parabola_of_graph_identity {V : Type*} {f : Polynomial ℚ} (hf : 2 ≤ 
       (w.eval (parabolaCoordinates a)) = 0 :=
   parabola_of_curve_identity (polynomial_graph_has_jet hf) h a
 
-#print axioms graph_specialization
-#print axioms parabola_of_graph_identity
-#print axioms curve_specialization
 #print axioms parabola_of_curve_identity
+#print axioms parabola_of_graph_identity
 
 end Erdos101GenericAnchors

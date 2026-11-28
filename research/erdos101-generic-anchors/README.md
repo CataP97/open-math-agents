@@ -180,3 +180,38 @@ anchor budget. The declaration polynomial_curve_anchor_coordinate_dependence
 checks dependence on a singleton, using the transcendence degree of the
 one-variable polynomial ring. The previous graph and parabola statements
 specialize the common incidence proof.
+
+## Rational parametrized curves
+
+Let $U,V,W\in\mathbb Q[t]$, with $W\ne0$, $U/W$ nonconstant, and
+$V/W$ outside the affine span of $U/W$. Suppose the anchors have
+coordinates $(U(t)/W(t),V(t)/W(t))$ with no pole at an anchor.
+Require algebraic independence over $\mathbb Q$ of the parameters of
+every subset of at most twelve anchors. Then the same secant count
+and strict sparsity hold.
+
+The unit-circle parametrization $U(t)=2t$, $V(t)=1-t^2$, $W(t)=1+t^2$
+is a checked instance. The coordinates of a singleton satisfy the
+nonzero relation $X^2+Y^2-1=0$. Lean also checks ambient dependence
+for all the rational parametrizations above, by transcendence degree
+one of the rational function field.
+
+For the incidence transfer, replacing an affine anchor by its
+homogeneous point $(U,V,W)$ only rescales each witness determinant.
+The pair Wronskians of $(W,U)$ and $(W,V)$ give the first and second
+affine directions after removing the denominator. Their Wronskian
+equals $W$ times the determinant of the three homogeneous derivative
+vectors of orders zero, one, and two. A vanishing pair Wronskian
+would make the two polynomials proportional. This proves that the
+required jet exists at a rational parameter.
+
+After shifting to that parameter, the first and second normalized
+coordinates have factors $\varepsilon$ and $\varepsilon^2$. Removing
+them and setting $\varepsilon=0$ specializes to the unit parabola.
+The polynomial case uses the same specialization with $W=1$. All
+cases use the same incidence argument and five-anchor certificate.
+
+The declarations rational_curve_anchor_bound, rational_curve_anchor_sparsity,
+rational_curve_anchor_coordinate_dependence and unit_circle_rational_anchors
+are in [ParabolaAnchorBound.lean](ParabolaAnchorBound.lean). The build
+directions above apply to the rational case.

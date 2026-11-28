@@ -1,6 +1,7 @@
 import Erdos101PolynomialCoordinates
 import FormalConjecturesForMathlib.Geometry.«2d»
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.EquivFin
@@ -13,6 +14,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
 
@@ -583,14 +585,44 @@ private theorem curve_sample_at_anchor {g f : Polynomial ℚ} {param : ℝ² →
   · exact (hInd.on_curve a ha).1.symm
   · exact (hInd.on_curve a ha).2.symm
 
-private theorem locally_noncollinear {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²}
-    (hInd : PolynomialCurveIndependent g f param B)
+/-- The local specialization properties used by the incidence argument. -/
+private structure AnchorSpecialization (B : Finset ℝ²) : Prop where
+  to_parabola : ∀ {u v w : Witness ℝ²}, u.support ⊆ B → v.support ⊆ B → w.support ⊆ B →
+    determinant (u.eval planeVariables) (v.eval planeVariables) (w.eval planeVariables) = 0 →
+    ∀ target : ℝ² → ℝ,
+      determinant (u.eval (parabolaCoordinates target)) (v.eval (parabolaCoordinates target))
+        (w.eval (parabolaCoordinates target)) = 0
+  move_to_anchor : ∀ {u v w : Witness ℝ²}, u.support ⊆ B → v.support ⊆ B → w.support ⊆ B →
+    determinant (u.eval planeVariables) (v.eval planeVariables) (w.eval planeVariables) = 0 →
+    ∀ a x : ℝ², x ∈ B →
+      determinant (u.eval (vary planeVariables a (fun i => planeVariables (x,i))))
+        (v.eval (vary planeVariables a (fun i => planeVariables (x,i))))
+        (w.eval (vary planeVariables a (fun i => planeVariables (x,i)))) = 0
+  free_anchor : ∀ {a : ℝ²} {u v : Witness ℝ²}, u.support ⊆ B → v.support ⊆ B → a ∈ B →
+    a ∉ u.support → a ∉ v.support →
+    determinant (u.eval planeVariables) (v.eval planeVariables) ((Witness.anchor a).eval planeVariables) = 0 →
+    cross (u.eval planeVariables) (v.eval planeVariables) = (0,0,0)
+
+private theorem PolynomialCurveIndependent.specialization {g f : Polynomial ℚ}
+    {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : PolynomialCurveIndependent g f param B) :
+    AnchorSpecialization B := by
+  refine ⟨local_parabolic_specialization hInd,?_,?_⟩
+  · intro u v w hu hv hw h a x hx
+    have hMove := determinant_under_curve_move hInd hu hv hw h a (param x)
+    rwa [curve_sample_at_anchor hInd hx] at hMove
+  · intro a u v hu hv ha hNotU hNotV h
+    have hSpec (x : ℝ) := determinant_under_curve_move hInd hu hv
+      (by simpa [Witness.support] using ha : (Witness.anchor a).support ⊆ B) h a x
+    exact unique_free_anchor_on_curve_forces_cross_zero hInd.jet hNotU hNotV hSpec
+
+private theorem locally_noncollinear {B : Finset ℝ²}
+    (hInd : AnchorSpecialization B)
     {a b c : ℝ²} (ha : a ∈ B) (hb : b ∈ B) (hc : c ∈ B)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     determinant (liftPlane a) (liftPlane b) (liftPlane c) ≠ 0 := by
   intro h
   let target (p : ℝ²) : ℝ := if p = a then 0 else if p = b then 1 else -1
-  have hSpecial := local_parabolic_specialization hInd
+  have hSpecial := hInd.to_parabola
     (u := .anchor a) (v := .anchor b) (w := .anchor c)
     (by simpa [Witness.support] using ha) (by simpa [Witness.support] using hb)
     (by simpa [Witness.support] using hc) (by exact h) target
@@ -726,7 +758,7 @@ private theorem Witness.orient_at {w : Witness ℝ²} {a p : ℝ²}
 
 
 
-private theorem exclusive_anchor_impossible {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : PolynomialCurveIndependent g f param B)
+private theorem exclusive_anchor_impossible {B : Finset ℝ²} (hInd : AnchorSpecialization B)
     {p q r a : ℝ²} {w u v : Witness ℝ²} (hp : w.Rep p) (hq : u.Rep q) (hr : v.Rep r)
     (hwB : w.support ⊆ B) (huB : u.support ⊆ B) (hvB : v.support ⊆ B)
     (ha : a ∈ w.support) (hu : a ∉ u.support) (hv : a ∉ v.support)
@@ -739,10 +771,7 @@ private theorem exclusive_anchor_impossible {g f : Polynomial ℚ} {param : ℝ�
   by_cases hpa : p = a
   · have hRep : (Witness.anchor a).Rep p := hpa
     have hz := (witness_determinant_iff hq hr hRep).mpr hDet
-    have hSpec (x : ℝ) := determinant_under_curve_move hInd huB hvB
-      (by simpa [Witness.support] using haB : (Witness.anchor a).support ⊆ B) hz a x
-    have hCross := unique_free_anchor_on_curve_forces_cross_zero hInd.jet
-      (v := planeVariables) hu hv hSpec
+    have hCross := hInd.free_anchor huB hvB haB hu hv hz
     have hSame := normalized_cross_zero huP.1 hvP.1 hCross
     rw [huP.2, hvP.2] at hSame
     exact hqr (coordinates_injective hSame)
@@ -769,8 +798,7 @@ private theorem exclusive_anchor_impossible {g f : Polynomial ℚ} {param : ℝ�
           ((Witness.intersection a b c d).eval
             (vary planeVariables a (fun i => planeVariables (x,i)))) = 0 := by
       have hxB : x ∈ B := hx.elim (fun h => h.symm ▸ hc) (fun h => h.symm ▸ hd)
-      have hMove := determinant_under_curve_move hInd huB hvB hSupport hOriginal a (param x)
-      rwa [curve_sample_at_anchor hInd hxB] at hMove
+      exact hInd.move_to_anchor huB hvB hSupport hOriginal a x hxB
     obtain ⟨h1, h2⟩ := unique_anchor_forces_complementary_endpoints
       (v := planeVariables) hab.symm hAc.symm hAd.symm hu hv hTriangle hSpec
     have hcRep : (Witness.anchor c).Rep c := rfl
@@ -779,7 +807,7 @@ private theorem exclusive_anchor_impossible {g f : Polynomial ℚ} {param : ℝ�
     have hD := (line_iff_determinant hqr).mpr ((witness_determinant_iff hq hr hdRep).mp h2)
     exact hNoSecant c hc d hd hcd (line_through_distinct hqr hcd hC hD).symm
 
-private theorem anchor_multiplicity {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : PolynomialCurveIndependent g f param B)
+private theorem anchor_multiplicity {B : Finset ℝ²} (hInd : AnchorSpecialization B)
     {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 4 ↪ ℝ²) (W : Fin 4 → Witness ℝ²)
     (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
     (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
@@ -848,7 +876,7 @@ private theorem matching_code_exists {U : Finset ℝ²} (F : Fin 5 ↪ ℝ²)
   rw [Witness.secants_map, hs]
   simp [Witness.secants, map_insert]
 
-private theorem matching_mapped_rep {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : PolynomialCurveIndependent g f param B)
+private theorem matching_mapped_rep {B : Finset ℝ²} (hInd : AnchorSpecialization B)
     (F : Fin 5 ↪ ℝ²) (hF : ∀ i, F i ∈ B) (r : Fin 15)
     {w : Witness ℝ²} {p : ℝ²} (hRep : w.Rep p)
     (hSame : ((matchingWitness r).map F).secants = w.secants) :
@@ -897,7 +925,7 @@ private theorem Witness.eval_at_real_sample (w : Witness (Fin 5)) (F : Fin 5 ↪
       mapPoint (Int.castRingHom ℝ) (w.eval parabolaSampleCoordinates) := by
   cases w <;> simp [Witness.map, Witness.eval, anchorPoint, realSample, meet, parabolaSampleCoordinates]
 
-private theorem five_anchor_matches_impossible {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B U : Finset ℝ²} (hInd : PolynomialCurveIndependent g f param B)
+private theorem five_anchor_matches_impossible {B U : Finset ℝ²} (hInd : AnchorSpecialization B)
     (hU : U.card = 5) (hUB : U ⊆ B)
     (P : Fin 4 ↪ ℝ²) (W : Fin 4 → Witness ℝ²) (hRep : ∀ i, (W i).Rep (P i))
     (hWU : ∀ i, (W i).support ⊆ U)
@@ -957,7 +985,7 @@ private theorem five_anchor_matches_impossible {g f : Polynomial ℚ} {param : �
   have hMP (l : Fin 4) : (M l).Rep (P l) :=
     matching_mapped_rep hInd F (fun m => hUB (hFU m)) (code l) (hRep l) (hCode l)
   have hBase := (witness_determinant_iff (hMP i') (hMP j') (hMP k')).mpr (hCol i' j' k')
-  have hSpecial := local_parabolic_specialization hInd (hMB i') (hMB j') (hMB k') hBase (realSample F)
+  have hSpecial := hInd.to_parabola (hMB i') (hMB j') (hMB k') hBase (realSample F)
   dsimp [M] at hSpecial
   rw [Witness.eval_at_real_sample, Witness.eval_at_real_sample, Witness.eval_at_real_sample,
     ← map_determinant] at hSpecial
@@ -966,7 +994,7 @@ private theorem five_anchor_matches_impossible {g f : Polynomial ℚ} {param : �
 
 
 
-private theorem nonsecant_four_line_impossible {g f : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : PolynomialCurveIndependent g f param B)
+private theorem nonsecant_four_line_impossible {B : Finset ℝ²} (hInd : AnchorSpecialization B)
     {ℓ : AffineSubspace ℝ ℝ²} (P : Fin 4 ↪ ℝ²) (W : Fin 4 → Witness ℝ²)
     (hRep : ∀ i, (W i).Rep (P i)) (hWB : ∀ i, (W i).support ⊆ B)
     (hOn : ∀ i, P i ∈ ℓ) (hLine : ∀ i j, i ≠ j → line[ℝ,P i,P j] = ℓ)
@@ -1044,8 +1072,8 @@ private theorem nonsecant_four_line_impossible {g f : Polynomial ℚ} {param : �
     exact hOn k
 
 /-- Each line through exactly four generated points is an anchor secant. -/
-theorem polynomial_curve_rich_line_is_anchor_secant {g f : Polynomial ℚ} {param : ℝ² → ℝ} (T B : Finset ℝ²)
-    (hInd : PolynomialCurveIndependent g f param B)
+private theorem specialized_rich_line_is_anchor_secant (T B : Finset ℝ²)
+    (hInd : AnchorSpecialization B)
     (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
       a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
       p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
@@ -1076,17 +1104,45 @@ theorem polynomial_curve_rich_line_is_anchor_secant {g f : Polynomial ℚ} {para
   exact nonsecant_four_line_impossible hInd P W hRep hWB hOn hLine hNoSecant
 
 /-- Every four-point line from polynomial-curve anchors with locally independent parameters is an anchor secant. -/
-theorem polynomial_curve_anchor_bound {g f : Polynomial ℚ} {param : ℝ² → ℝ} :
-    ∀ T B : Finset ℝ², B ⊆ T → PolynomialCurveIndependent g f param B →
+private theorem specialized_anchor_bound :
+    ∀ T B : Finset ℝ², B ⊆ T → AnchorSpecialization B →
       (∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
         a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
         p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) →
       (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2 := by
   intro T B _ hInd hGenerated
-  exact count_of_anchor_secants T B (polynomial_curve_rich_line_is_anchor_secant T B hInd hGenerated)
+  exact count_of_anchor_secants T B (specialized_rich_line_is_anchor_secant T B hInd hGenerated)
+
+theorem polynomial_curve_rich_line_is_anchor_secant {g f : Polynomial ℚ} {param : ℝ² → ℝ}
+    (T B : Finset ℝ²) (hInd : PolynomialCurveIndependent g f param B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (ℓ : AffineSubspace ℝ ℝ²) (hℓ : ℓ ∈ linesWithPointsFor 4 (T : Set ℝ²)) :
+    ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ ℓ = line[ℝ,a,b] :=
+  specialized_rich_line_is_anchor_secant T B hInd.specialization hGenerated ℓ hℓ
+
+theorem polynomial_curve_anchor_bound {g f : Polynomial ℚ} {param : ℝ² → ℝ}
+    (T B : Finset ℝ²) (hBT : B ⊆ T) (hInd : PolynomialCurveIndependent g f param B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2 :=
+  specialized_anchor_bound T B hBT hInd.specialization hGenerated
 
 #print axioms polynomial_curve_anchor_bound
 
+private theorem sparsity_from_anchor_secant_count {T B : Finset ℝ²} (s C : ℕ)
+    (hSize : s*C < T.card) (hBudget : B.card^2 ≤ C*T.card)
+    (hBound : (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2) :
+    s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 := by
+  calc
+    _ ≤ s*(C*T.card) := Nat.mul_le_mul_left _ (hBound.trans
+      ((Nat.choose_le_pow _ _).trans hBudget))
+    _ = (s*C)*T.card := (Nat.mul_assoc _ _ _).symm
+    _ < _ := by
+      rw [pow_two]
+      exact Nat.mul_lt_mul_of_pos_right hSize ((Nat.zero_le _).trans_lt hSize)
 
 /-- The anchor budget in R6.H2 gives sparsity for locally independent
 parameters on a polynomial curve with a nondegenerate jet. -/
@@ -1096,15 +1152,9 @@ theorem polynomial_curve_anchor_sparsity {g f : Polynomial ℚ} {param : ℝ² �
     (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
       a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
       p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) :
-    s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 := by
-  have hBound := polynomial_curve_anchor_bound T B hBT hInd hGenerated
-  calc
-    _ ≤ s*(C*T.card) := Nat.mul_le_mul_left _ (hBound.trans
-      ((Nat.choose_le_pow _ _).trans hBudget))
-    _ = (s*C)*T.card := (Nat.mul_assoc _ _ _).symm
-    _ < _ := by
-      rw [pow_two]
-      exact Nat.mul_lt_mul_of_pos_right hSize ((Nat.zero_le _).trans_lt hSize)
+    s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 :=
+  sparsity_from_anchor_secant_count s C hSize hBudget
+    (polynomial_curve_anchor_bound T B hBT hInd hGenerated)
 
 /-- Two coordinates of one polynomially parametrized anchor are
 algebraically dependent, since the parameter ring has transcendence degree one. -/
@@ -1252,5 +1302,336 @@ theorem parabola_anchor_sparsity {T B : Finset ℝ²} (s C : ℕ) (hSize : s*C <
 #print axioms parabola_anchor_bound
 #print axioms parabola_anchor_coordinate_dependence
 #print axioms parabola_anchor_sparsity
+
+/-- Anchor parameters on one rational curve, with no poles at the anchors. -/
+structure RationalCurveIndependent (U V W : Polynomial ℚ) (param : ℝ² → ℝ)
+    (B : Finset ℝ²) : Prop where
+  jet : HasRationalJet U V W
+  on_curve : ∀ p ∈ B, Polynomial.aeval (param p) W ≠ 0 ∧
+    p.ofLp 0 = Polynomial.aeval (param p) U / Polynomial.aeval (param p) W ∧
+    p.ofLp 1 = Polynomial.aeval (param p) V / Polynomial.aeval (param p) W
+  local_independence : ∀ A : Finset ℝ², A ⊆ B → A.card ≤ 12 →
+    AlgebraicIndependent ℚ (fun p : {a : ℝ² // a ∈ A} => param p.val)
+
+@[simp] private theorem Witness.evalHomogeneous_restrict (A : Finset ℝ²) {K : Type*} [CommRing K]
+    (w : Witness ℝ²) (h : w.support ⊆ A) (p : ℝ² → Homogeneous K) :
+    (w.restrict A h).evalHomogeneous (fun z => p z.val) = w.evalHomogeneous p := by
+  cases w <;> rfl
+
+private theorem local_rational_identity {U V W : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²}
+    (hInd : RationalCurveIndependent U V W param B) {u v w : Witness ℝ²}
+    (hu : u.support ⊆ B) (hv : v.support ⊆ B) (hw : w.support ⊆ B)
+    (h : determinant (u.eval planeVariables) (v.eval planeVariables) (w.eval planeVariables) = 0)
+    {K : Type*} [CommRing K] [Algebra ℚ K] (target : ℝ² → K) :
+    witnessDeterminant u v w (rationalCurvePoint U V W target) = 0 := by
+  let A := (u.support ∪ v.support) ∪ w.support
+  have huA : u.support ⊆ A := subset_union_left.trans subset_union_left
+  have hvA : v.support ⊆ A := subset_union_right.trans subset_union_left
+  have hwA : w.support ⊆ A := subset_union_right
+  have hAB : A ⊆ B := union_subset (union_subset hu hv) hw
+  have hSize : A.card ≤ 12 := by
+    have h₁ := card_union_le u.support v.support
+    have h₂ := card_union_le (u.support ∪ v.support) w.support
+    have h₃ := u.support_card_le
+    have h₄ := v.support_card_le
+    have h₅ := w.support_card_le
+    dsimp [A]
+    omega
+  let t (p : A) := param p.val
+  have hBase : AlgebraicIndependent ℚ t := hInd.local_independence A hAB hSize
+  have hCoords : rationalCurveCoordinates U V W t =
+      (fun z : A × Fin 2 => planeVariables (z.1.val,z.2)) := by
+    funext z
+    obtain ⟨p,i⟩ := z
+    have hp := hInd.on_curve p.val (hAB p.prop)
+    fin_cases i
+    · simpa [rationalCurveCoordinates,rationalCurvePoint,planeVariables,t] using hp.2.1.symm
+    · simpa [rationalCurveCoordinates,rationalCurvePoint,planeVariables,t] using hp.2.2.symm
+  let ru := u.restrict A huA
+  let rv := v.restrict A hvA
+  let rwit := w.restrict A hwA
+  have hd (p : A) : Polynomial.aeval (t p) W ≠ 0 :=
+    (hInd.on_curve p.val (hAB p.prop)).1
+  have hActual :
+      determinant (ru.eval (rationalCurveCoordinates U V W t))
+        (rv.eval (rationalCurveCoordinates U V W t)) (rwit.eval (rationalCurveCoordinates U V W t)) = 0 := by
+    rw [hCoords]
+    simpa only [ru,rv,rwit,Witness.eval_restrict] using h
+  have hHom := (rationalCurve_vanishing_iff U V W t ru rv rwit (fun a _ => hd a)).mpr hActual
+  have hSpec := rationalCurve_specialization hBase hHom (fun z : A => target z.val)
+  change witnessDeterminant ru rv rwit (fun z : A => rationalCurvePoint U V W target z.val) = 0 at hSpec
+  simpa only [witnessDeterminant,ru,rv,rwit,Witness.evalHomogeneous_restrict] using hSpec
+
+private noncomputable def rationalSample (U V W : Polynomial ℚ) (t : ℝ) : Fin 2 → ℝ :=
+  ![Polynomial.aeval t U / Polynomial.aeval t W, Polynomial.aeval t V / Polynomial.aeval t W]
+
+private theorem rational_sample_at_anchor {U V W : Polynomial ℚ} {param : ℝ² → ℝ} {B : Finset ℝ²}
+    (hInd : RationalCurveIndependent U V W param B) {a : ℝ²} (ha : a ∈ B) :
+    rationalSample U V W (param a) = (fun i => planeVariables (a,i)) := by
+  funext i
+  fin_cases i
+  · exact (hInd.on_curve a ha).2.1.symm
+  · exact (hInd.on_curve a ha).2.2.symm
+
+private theorem determinant_under_rational_move {U V W : Polynomial ℚ}
+    {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : RationalCurveIndependent U V W param B)
+    {u v w : Witness ℝ²} (hu : u.support ⊆ B) (hv : v.support ⊆ B) (hw : w.support ⊆ B)
+    (h : determinant (u.eval planeVariables) (v.eval planeVariables) (w.eval planeVariables) = 0)
+    (a : ℝ²) (x : ℝ) (hx : Polynomial.aeval x W ≠ 0) :
+    determinant (u.eval (vary planeVariables a (rationalSample U V W x)))
+      (v.eval (vary planeVariables a (rationalSample U V W x)))
+      (w.eval (vary planeVariables a (rationalSample U V W x))) = 0 := by
+  let target := Function.update param a x
+  have hAB : (u.support ∪ v.support) ∪ w.support ⊆ B := union_subset (union_subset hu hv) hw
+  have hDen (p : ℝ²) (hp : p ∈ (u.support ∪ v.support) ∪ w.support) :
+      Polynomial.aeval (target p) W ≠ 0 := by
+    by_cases hpa : p = a
+    · subst p
+      simpa [target] using hx
+    · simpa [target,hpa] using (hInd.on_curve p (hAB hp)).1
+  have hSpec := (rationalCurve_vanishing_iff U V W target u v w hDen).mp
+    (local_rational_identity hInd hu hv hw h target)
+  have hEval (q : Witness ℝ²) (hq : q.support ⊆ B) :
+      q.eval (rationalCurveCoordinates U V W target) =
+        q.eval (vary planeVariables a (rationalSample U V W x)) := by
+    apply witness_eval_congr q
+    intro p hp i
+    by_cases hpa : p = a
+    · subst p
+      fin_cases i <;> simp [target,vary,rationalCurveCoordinates,rationalCurvePoint,rationalSample]
+    · have hpcurve := hInd.on_curve p (hq hp)
+      fin_cases i <;> simp [target,vary,hpa,planeVariables,rationalCurveCoordinates,
+        rationalCurvePoint,hpcurve.2.1,hpcurve.2.2]
+  rwa [hEval u hu,hEval v hv,hEval w hw] at hSpec
+
+private theorem line_zero_from_determinant {u v w : Homogeneous ℝ} (hDet : determinant u v w ≠ 0)
+    {a b c : ℝ} (hu : a*u.1+b*u.2.1+c*u.2.2=0)
+    (hv : a*v.1+b*v.2.1+c*v.2.2=0) (hw : a*w.1+b*w.2.1+c*w.2.2=0) :
+    a=0 ∧ b=0 ∧ c=0 := by
+  have ha : a*determinant u v w=0 := by
+    simp only [determinant,cross]
+    linear_combination (v.2.1*w.2.2-v.2.2*w.2.1)*hu +
+      (u.2.2*w.2.1-u.2.1*w.2.2)*hv + (u.2.1*v.2.2-u.2.2*v.2.1)*hw
+  have hb : b*determinant u v w=0 := by
+    simp only [determinant,cross]
+    linear_combination (v.2.2*w.1-v.1*w.2.2)*hu +
+      (u.1*w.2.2-u.2.2*w.1)*hv + (u.2.2*v.1-u.1*v.2.2)*hw
+  have hc : c*determinant u v w=0 := by
+    simp only [determinant,cross]
+    linear_combination (v.1*w.2.1-v.2.1*w.1)*hu +
+      (u.2.1*w.1-u.1*w.2.1)*hv + (u.1*v.2.1-u.2.1*v.1)*hw
+  exact ⟨(mul_eq_zero.mp ha).resolve_right hDet,(mul_eq_zero.mp hb).resolve_right hDet,
+    (mul_eq_zero.mp hc).resolve_right hDet⟩
+
+private theorem rational_curve_forces_zero_coefficients {U V W : Polynomial ℚ} (hJet : HasRationalJet U V W)
+    {a b c : ℝ} (h : ∀ t : ℝ, Polynomial.aeval t W ≠ 0 →
+      a*(Polynomial.aeval t U / Polynomial.aeval t W) +
+        b*(Polynomial.aeval t V / Polynomial.aeval t W)+c=0) :
+    a=0 ∧ b=0 ∧ c=0 := by
+  let cast := algebraMap ℚ ℝ
+  let p := Polynomial.C a*U.map cast+Polynomial.C b*V.map cast+Polynomial.C c*W.map cast
+  obtain ⟨r,hDen,_,hDet⟩ := hJet
+  have hW0 : W ≠ 0 := fun h0 => hDen (by simp [taylorVector,h0])
+  have hW : W.map cast ≠ 0 := by
+    intro hz
+    exact hW0 (Polynomial.map_injective cast cast.injective (hz.trans (Polynomial.map_zero _).symm))
+  have hProd : p*(W.map cast)=0 := by
+    apply Polynomial.zero_of_eval_zero
+    intro t
+    rw [Polynomial.eval_mul]
+    by_cases hNZ : Polynomial.aeval t W ≠ 0
+    · have hp : p.eval t = 0 := by
+        simp only [p,cast,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C,
+          Polynomial.eval_map_algebraMap]
+        have hVal := congrArg (fun x : ℝ => x*Polynomial.aeval t W) (h t hNZ)
+        simpa [add_mul,mul_assoc,div_mul_cancel₀,hNZ] using hVal
+      rw [hp,zero_mul]
+    · simp [cast,Polynomial.eval_map_algebraMap,not_not.mp hNZ]
+  have hp : p=0 := (mul_eq_zero.mp hProd).resolve_right hW
+  have hTaylor : Polynomial.taylor (cast r) p = 0 := by rw [hp,map_zero]
+  have hShift : Polynomial.C a*(Polynomial.taylor r U).map cast +
+      Polynomial.C b*(Polynomial.taylor r V).map cast +
+      Polynomial.C c*(Polynomial.taylor r W).map cast = 0 := by
+    dsimp only [p] at hTaylor
+    rw [map_add,map_add,Polynomial.taylor_mul,Polynomial.taylor_mul,Polynomial.taylor_mul,
+      Polynomial.taylor_C,Polynomial.taylor_C,Polynomial.taylor_C] at hTaylor
+    simpa only [cast,← Polynomial.map_taylor] using hTaylor
+  have hCoef (j : ℕ) :
+      let q := mapPoint cast (taylorVector U V W r j)
+      a*q.1+b*q.2.1+c*q.2.2=0 := by
+    have hEq := congrArg (fun q : Polynomial ℝ => q.coeff j) hShift
+    simpa only [Polynomial.coeff_add,Polynomial.coeff_C_mul,Polynomial.coeff_map,
+      Polynomial.coeff_zero,mapPoint,taylorVector] using hEq
+  have hNo : determinant (mapPoint cast (taylorVector U V W r 0))
+      (mapPoint cast (taylorVector U V W r 1)) (mapPoint cast (taylorVector U V W r 2)) ≠ 0 := by
+    rw [← map_determinant]
+    exact fun h0 => hDet (cast.injective (h0.trans (map_zero _).symm))
+  exact line_zero_from_determinant hNo (hCoef 0) (hCoef 1) (hCoef 2)
+
+private theorem RationalCurveIndependent.specialization {U V W : Polynomial ℚ}
+    {param : ℝ² → ℝ} {B : Finset ℝ²} (hInd : RationalCurveIndependent U V W param B) :
+    AnchorSpecialization B := by
+  constructor
+  · intro u v w hu hv hw h target
+    exact parabola_of_rational_identity hInd.jet (fun s => local_rational_identity hInd hu hv hw h s) target
+  · intro u v w hu hv hw h a x hx
+    have hMove := determinant_under_rational_move hInd hu hv hw h a (param x)
+      (hInd.on_curve x hx).1
+    rwa [rational_sample_at_anchor hInd hx] at hMove
+  · intro a u v hu hv ha hNotU hNotV h
+    let l := cross (u.eval planeVariables) (v.eval planeVariables)
+    have hSpec (t : ℝ) (ht : Polynomial.aeval t W ≠ 0) :
+        l.1*(Polynomial.aeval t U / Polynomial.aeval t W)+
+          l.2.1*(Polynomial.aeval t V / Polynomial.aeval t W)+l.2.2=0 := by
+      have hMove := determinant_under_rational_move hInd hu hv
+        (by simpa [Witness.support] using ha : (Witness.anchor a).support ⊆ B) h a t ht
+      rw [unchanged_outside_support planeVariables hNotU,
+        unchanged_outside_support planeVariables hNotV] at hMove
+      simpa [Witness.eval,anchorPoint,vary,determinant,liftPoint,l,rationalSample] using hMove
+    obtain ⟨h₁,h₂,h₃⟩ := rational_curve_forces_zero_coefficients hInd.jet hSpec
+    exact Prod.ext h₁ (Prod.ext h₂ h₃)
+
+/-- With locally independent parameters on a regular rational curve,
+all four-point lines of an anchor-generated configuration are anchor secants. -/
+theorem rational_curve_rich_line_is_anchor_secant {U V W : Polynomial ℚ} {param : ℝ² → ℝ}
+    (T B : Finset ℝ²) (hInd : RationalCurveIndependent U V W param B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d])
+    (ℓ : AffineSubspace ℝ ℝ²) (hℓ : ℓ ∈ linesWithPointsFor 4 (T : Set ℝ²)) :
+    ∃ a ∈ B, ∃ b ∈ B, a ≠ b ∧ ℓ = line[ℝ,a,b] :=
+  specialized_rich_line_is_anchor_secant T B hInd.specialization hGenerated ℓ hℓ
+
+theorem rational_curve_anchor_bound {U V W : Polynomial ℚ} {param : ℝ² → ℝ}
+    (T B : Finset ℝ²) (hBT : B ⊆ T) (hInd : RationalCurveIndependent U V W param B)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) :
+    (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤ B.card.choose 2 :=
+  specialized_anchor_bound T B hBT hInd.specialization hGenerated
+
+theorem rational_curve_anchor_sparsity {U V W : Polynomial ℚ} {param : ℝ² → ℝ}
+    {T B : Finset ℝ²} (s C : ℕ) (hSize : s*C < T.card)
+    (hBT : B ⊆ T) (hInd : RationalCurveIndependent U V W param B) (hBudget : B.card^2 ≤ C*T.card)
+    (hGenerated : ∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,
+      a ≠ b ∧ c ≠ d ∧ line[ℝ,a,b] ≠ line[ℝ,c,d] ∧
+      p ∈ line[ℝ,a,b] ∧ p ∈ line[ℝ,c,d]) :
+    s*(linesWithPointsFor 4 (T : Set ℝ²)).ncard < T.card^2 :=
+  sparsity_from_anchor_secant_count s C hSize hBudget
+    (rational_curve_anchor_bound T B hBT hInd hGenerated)
+
+theorem unit_circle_rational_anchors (param : ℝ² → ℝ) (B : Finset ℝ²)
+    (hOn : ∀ p ∈ B, p.ofLp 0 = 2*param p/(1+(param p)^2) ∧
+      p.ofLp 1 = (1-(param p)^2)/(1+(param p)^2))
+    (hInd : ∀ A : Finset ℝ², A ⊆ B → A.card ≤ 12 →
+      AlgebraicIndependent ℚ (fun p : {a : ℝ² // a ∈ A} => param p.val)) :
+    RationalCurveIndependent (Polynomial.C 2*Polynomial.X)
+      (1-Polynomial.X^2) (1+Polynomial.X^2) param B := by
+  refine ⟨rational_unit_circle_has_jet, ?_, hInd⟩
+  intro p hp
+  have hDen : Polynomial.aeval (param p) ((1 : Polynomial ℚ)+Polynomial.X^2)
+      = 1+(param p)^2 := by simp
+  rw [hDen]
+  refine ⟨by positivity, ?_, ?_⟩
+  · simpa using (hOn p hp).1
+  · simpa using (hOn p hp).2
+
+private theorem unit_circle_parameter_equation (t : ℝ) :
+    (2*t/(1+t^2))^2+((1-t^2)/(1+t^2))^2=1 := by
+  field_simp [show (1+t^2 : ℝ) ≠ 0 by positivity]
+  ring
+
+theorem unit_circle_anchor_coordinate_dependence {B : Finset ℝ²} {param : ℝ² → ℝ}
+    (hB : B.Nonempty)
+    (hOn : ∀ p ∈ B, p.ofLp 0 = 2*param p/(1+(param p)^2) ∧
+      p.ofLp 1 = (1-(param p)^2)/(1+(param p)^2)) :
+    ∃ A : Finset ℝ², A ⊆ B ∧ A.card ≤ 12 ∧
+      ¬ AlgebraicIndependent ℚ (fun z : {a : ℝ² // a ∈ A} × Fin 2 => z.1.val.ofLp z.2) := by
+  classical
+  obtain ⟨a,ha⟩ := hB
+  let A : Finset ℝ² := {a}
+  refine ⟨A,singleton_subset_iff.mpr ha,by simp [A],?_⟩
+  intro hAlg
+  let point : {p : ℝ² // p ∈ A} := ⟨a,by simp [A]⟩
+  let V := {p : ℝ² // p ∈ A} × Fin 2
+  let x : V := (point,0)
+  let y : V := (point,1)
+  let P : MvPolynomial V ℚ := (MvPolynomial.X x)^2+(MvPolynomial.X y)^2-1
+  let s (z : V) : ℝ := planeVariables (z.1.val,z.2)
+  have hAI : AlgebraicIndependent ℚ s := hAlg
+  have hz : MvPolynomial.aeval s P = 0 := by
+    simp only [P,map_sub,map_add,map_pow,map_one,MvPolynomial.aeval_X,s,x,y,point,planeVariables]
+    rw [(hOn a ha).1,(hOn a ha).2,unit_circle_parameter_equation,sub_self]
+  have hP : P=0 := hAI (by rw [hz,map_zero])
+  have hTest : (MvPolynomial.aeval (fun _ : V => (0 : ℚ))) P = -1 := by simp [P]
+  rw [hP,map_zero] at hTest
+  norm_num at hTest
+
+#print axioms rational_curve_anchor_bound
+#print axioms rational_curve_anchor_sparsity
+#print axioms unit_circle_rational_anchors
+#print axioms unit_circle_anchor_coordinate_dependence
+
+/-- A rational polynomial parametrization off a line supplies the jet
+assumption automatically. -/
+theorem rational_curve_independent_of_not_affine {U V W : Polynomial ℚ}
+    {param : ℝ² → ℝ} {B : Finset ℝ²} (hW : W ≠ 0)
+    (hU : ∀ a : ℚ, U ≠ Polynomial.C a*W)
+    (hV : ∀ a b : ℚ, V ≠ Polynomial.C a*U+Polynomial.C b*W)
+    (hOn : ∀ p ∈ B, Polynomial.aeval (param p) W ≠ 0 ∧
+      p.ofLp 0 = Polynomial.aeval (param p) U / Polynomial.aeval (param p) W ∧
+      p.ofLp 1 = Polynomial.aeval (param p) V / Polynomial.aeval (param p) W)
+    (hInd : ∀ A : Finset ℝ², A ⊆ B → A.card ≤ 12 →
+      AlgebraicIndependent ℚ (fun p : {a : ℝ² // a ∈ A} => param p.val)) :
+    RationalCurveIndependent U V W param B :=
+  ⟨rational_jet_of_not_affine hW hU hV,hOn,hInd⟩
+
+/-- Two coordinates of a rationally parametrized anchor are dependent
+over Q because the one-variable rational function field has transcendence degree one. -/
+theorem rational_curve_anchor_coordinate_dependence {U V W : Polynomial ℚ}
+    {param : ℝ² → ℝ} {B : Finset ℝ²} (hB : B.Nonempty)
+    (hInd : RationalCurveIndependent U V W param B) :
+    ∃ A : Finset ℝ², A ⊆ B ∧ A.card ≤ 12 ∧
+      ¬ AlgebraicIndependent ℚ (fun z : {a : ℝ² // a ∈ A} × Fin 2 => z.1.val.ofLp z.2) := by
+  classical
+  obtain ⟨a,ha⟩ := hB
+  let A : Finset ℝ² := {a}
+  have hAB : A ⊆ B := singleton_subset_iff.mpr ha
+  have hAC : A.card ≤ 12 := by simp [A]
+  refine ⟨A,hAB,hAC,?_⟩
+  intro hAlg
+  let point : {p : ℝ² // p ∈ A} := ⟨a,by simp [A]⟩
+  have hTwo : AlgebraicIndependent ℚ (fun i : Fin 2 => a.ofLp i) :=
+    hAlg.comp (fun i => (point,i)) (fun _ _ he => congrArg Prod.snd he)
+  have hRaw := hInd.local_independence A hAB hAC
+  have hOne : AlgebraicIndependent ℚ (fun _ : Unit => param a) :=
+    hRaw.comp (fun _ : Unit => point) (fun _ _ _ => Subsingleton.elim _ _)
+  have ht : Transcendental ℚ (param a) := algebraicIndependent_unique_type_iff.mp hOne
+  have hInject : Function.Injective (Polynomial.aeval (param a) : Polynomial ℚ →ₐ[ℚ] ℝ) :=
+    transcendental_iff_injective.mp ht
+  let K := FractionRing (Polynomial ℚ)
+  let ev : K →ₐ[ℚ] ℝ := IsFractionRing.liftAlgHom hInject
+  let F (i : Fin 2) : K :=
+    algebraMap (Polynomial ℚ) K (if i=0 then U else V) / algebraMap (Polynomial ℚ) K W
+  have hMap (p : Polynomial ℚ) : ev (algebraMap (Polynomial ℚ) K p) = Polynomial.aeval (param a) p := by
+    simp only [ev,IsFractionRing.liftAlgHom_apply,IsFractionRing.lift_algebraMap]
+    rfl
+  have hF : ev ∘ F = (fun i : Fin 2 => a.ofLp i) := by
+    funext i
+    fin_cases i
+    · simpa [F,map_div₀,hMap] using (hInd.on_curve a ha).2.1.symm
+    · simpa [F,map_div₀,hMap] using (hInd.on_curve a ha).2.2.symm
+  have hFatal : AlgebraicIndependent ℚ F :=
+    AlgebraicIndependent.of_comp ev (by rwa [hF])
+  have hAlgFrac : Algebra.IsAlgebraic (Polynomial ℚ) K :=
+    IsLocalization.isAlgebraic K (nonZeroDivisors (Polynomial ℚ))
+  have hTrdeg : Algebra.trdeg ℚ K = 1 := by
+    rw [← trdeg_add_eq ℚ (Polynomial ℚ),Polynomial.trdeg_of_isDomain,
+      trdeg_eq_zero_iff.mpr hAlgFrac,add_zero]
+  have hCard := hFatal.cardinalMk_le_trdeg
+  simp [hTrdeg] at hCard
+
+#print axioms rational_curve_independent_of_not_affine
+#print axioms rational_curve_anchor_coordinate_dependence
 
 end Erdos101GenericAnchors
