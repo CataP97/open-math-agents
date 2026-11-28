@@ -404,3 +404,49 @@ Lean checks `four_point_line_bound_with_exceptions`, the instances
 for determinant specialization and polynomial curves, and
 `determinant_generic_sparse_with_bounded_exceptions` in
 [ParabolaAnchorBound.lean](ParabolaAnchorBound.lean).
+
+## Eleven locally independent abscissae can give a nonsecant four-point line
+
+Use a common line $y=mx+b$ and four blocks of four parabola
+abscissae. In each block start with $a,c,e$. The first secant
+meets the line at the abscissa $x=(b+ac)/(a+c-m)$. Choose the
+fourth abscissa to be $d=((m-e)x+b)/(x-e)$. The second secant
+through the vertices at $e,d$ then passes through the same point.
+A rational specialization certifies that the necessary denominators
+are nonzero, all sixteen anchors and four intersection points are
+distinct, and the common line avoids all anchors.
+
+Take the fourteen free real parameters to be algebraically
+independent over the rationals. Any selection of at most eleven
+anchors includes at most two complete blocks. Complete each
+partial block to three chosen abscissae. With zero complete
+blocks, keep both line coefficients. With one, keep the slope
+and recover the intercept from its intersection. With two,
+recover both line coefficients from their two intersections.
+In every partial block, the line and the three retained abscissae
+recover the fourth by rational operations. The retained family
+has at most fourteen entries and generates a field containing the
+fourteen independent parameters. The rank of its algebraic
+matroid forces the family itself to be independent. An exact
+rational calculation checked the reconstruction for all 4,368
+choices of eleven labels at the specialization.
+
+Lean verifies that the resulting union consists of twenty points,
+has no five collinear points, satisfies the two-secant generation
+condition, and has a four-point line through no anchor. Every
+subset of at most eleven anchor abscissae is independent. This is
+a finite obstruction to replacing twelve with eleven in the
+parabola secant classification. The asymptotic count for arbitrary
+dependent anchors remains open.
+
+With `proof_dir` set to this directory, run from the same pinned
+formal-conjectures checkout used above
+
+```sh
+lake build 'FormalConjecturesForMathlib.Geometry.«2d»'
+for module in FiniteGeneratingSet ParabolaRecovery ElevenConstruction \
+  IndependentReals PlaneLines ElevenIndependent ElevenCounterexample; do
+  lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
+    sh "$proof_dir" "$module" || exit
+done
+```
