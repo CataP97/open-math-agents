@@ -450,3 +450,61 @@ for module in FiniteGeneratingSet ParabolaRecovery ElevenConstruction \
     sh "$proof_dir" "$module" || exit
 done
 ```
+
+## Chord intersections in multiplicative and additive coordinates
+
+For parabola parameters $a,b$, put $f_{a,b}(x)=(a+b)x-ab$.
+For a test line $y=(α+β)x-αβ$ with $α\neβ$, define
+$g(z)=(z-α)/(z-β)$. If neither endpoint is the pole $β$, the chord
+meets the test line in a finite point exactly when $g(a)g(b)\ne1$.
+At that intersection $g(x)=g(a)g(b)$. In particular two chords
+have a common finite intersection on the test line exactly when
+their products agree and differ from one. The coordinate is
+injective away from its pole.
+
+For a tangent with repeated root $r$, the coordinate is
+$h(z)=1/(z-r)$ and the collision test compares $h(a)+h(b)$.
+The parallel value is zero. For a vertical line $x=u$, the test
+compares $(a-u)(b-u)$, since the ordinate is
+$u^2-(a-u)(b-u)$. A real nonvertical line of negative discriminant
+has two complex conjugate roots. For every real abscissa the
+multiplicative coordinate then has norm one, and the same product
+test characterizes finite intersection in the real plane.
+Any two distinct chords through a point off the parabola have
+disjoint anchor pairs.
+
+Lean checks the field identities in `SecantCoordinates.lean`,
+the real affine-line bridge in `ParabolaLineCollisions.lean`,
+and the exterior case in `ExteriorLine.lean`. Exact rational
+arithmetic checked 28,920 chord pairs in four sample families,
+including the complex products as pairs of rationals. The finite
+collision counts were 16 on the secant, 12 on the tangent, 21
+on the exterior line, and 77 on the vertical line.
+
+## Counting four-point lines by discriminant
+
+Write a nonvertical line as $y=2rx-r^2+d$, so its discriminant
+relative to the parabola is $4d$. For fixed $d$ and a point $(x,y)$,
+the incidence relation is quadratic in $r$, and at most two
+distinct parameters satisfy it. Double counting incidences of a
+finite point set $T$ with a family $L$ of four-rich lines gives
+$2|L|\le |T|$ for one discriminant and
+$2|L|\le |T|\,|D|$ for the set $D$ of distinct discriminants.
+For vertical lines the bound is $4|L|\le |T|$.
+
+In particular, a nonvertical family with $|T|^2\le s|L|$ and
+$|T|>0$ has $2|T|\le s|D|$. This applies to arbitrary real point
+sets and isolates the case of many distinct discriminants in
+Erdős #101. The theorem in `DiscriminantCounts.lean` concerns the
+discriminant count and the unrestricted asymptotic bound remains open.
+
+To check these modules in the pinned formal-conjectures environment,
+set `proof_dir` to this directory and compile the unchanged
+`PlaneLines.lean` dependency followed by the four new modules.
+
+```sh
+for module in PlaneLines SecantCoordinates ParabolaLineCollisions ExteriorLine DiscriminantCounts; do
+  lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
+    sh "$proof_dir" "$module" || exit
+done
+```
