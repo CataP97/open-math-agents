@@ -421,12 +421,12 @@ private theorem card_blockSubsets {k : ℕ} (hk : 2 ≤ k) :
   rw [card_biUnion hPairwise]
   simp [card_powersetCard, card_block, Fintype.card_prod, pow_two]
 
-private def changed (u : F × F) : Fin 3 → F := ![u.1, u.2, 2 * u.1 + 3 * u.2]
+def changed (u : F × F) : Fin 3 → F := ![u.1, u.2, 2 * u.1 + 3 * u.2]
 
-private def shiftedInput (q : F × F) : F × F := (q.1 - 2 * q.2, q.2)
+def shiftedInput (q : F × F) : F × F := (q.1 - 2 * q.2, q.2)
 
 omit [DecidableEq F] [Fintype F] in
-private theorem injective_shifted_input : Function.Injective (shiftedInput (F := F)) := by
+theorem injective_shifted_input : Function.Injective (shiftedInput (F := F)) := by
   rintro ⟨d, y⟩ ⟨d', y'⟩ h
   obtain ⟨h₁, h₂⟩ := Prod.mk.inj h
   change y = y' at h₂
@@ -535,6 +535,7 @@ private theorem table_covers_two {i j : Fin 3} (hij : i ≠ j) (x y : F) :
   · exact ⟨(x - y, y), by change x - y + y = x; ring, rfl⟩
   · exact (hij rfl).elim
 
+omit [Fintype F] in
 private theorem terminal_pair_in_block {a : Fin 3 → F} {P : Finset (Vertex F)}
     (hp : P ⊆ lifted a) (hpc : P.card = 2) : ∃ u : F × F, P ⊆ block u := by
   obtain ⟨v, w, hvw, rfl⟩ := card_eq_two.mp hpc
@@ -558,11 +559,11 @@ private theorem terminal_pair_in_block {a : Fin 3 → F} {P : Finset (Vertex F)}
   · exact (not_mem_lifted_private hv).elim
 
 /-- The two-element subsets covered by at least one edge. -/
-noncomputable def pairShadow (H : Finset (Finset (Vertex F))) : Finset (Finset (Vertex F)) :=
+def pairShadow {U : Type*} [DecidableEq U] (H : Finset (Finset U)) : Finset (Finset U) :=
   H.biUnion fun e => e.powersetCard 2
 
-omit [Field F] in
-theorem pairShadow_eq_filter (H : Finset (Finset (Vertex F))) :
+omit [Field F] [Fintype F] [DecidableEq F] in
+theorem pairShadow_eq_filter {U : Type*} [Fintype U] [DecidableEq U] (H : Finset (Finset U)) :
     pairShadow H = (by classical exact (univ.powersetCard 2).filter (fun P => ∃ e ∈ H, P ⊆ e)) := by
   classical
   ext P
@@ -619,10 +620,10 @@ section PrimeFields
 
 open Finset
 
-private def half (p : ℕ) : Finset (ZMod p) :=
+def half (p : ℕ) : Finset (ZMod p) :=
   (Icc 1 ((p - 1) / 2)).image fun d : ℕ => (d : ZMod p)
 
-private theorem half_skew (p : ℕ) : ∀ z ∈ half p, -z ∉ half p := by
+theorem half_skew (p : ℕ) : ∀ z ∈ half p, -z ∉ half p := by
   intro z hz hNeg
   obtain ⟨a, ha, hA⟩ := mem_image.mp hz
   obtain ⟨b, hb, hB⟩ := mem_image.mp hNeg
@@ -634,7 +635,7 @@ private theorem half_skew (p : ℕ) : ∀ z ∈ half p, -z ∉ half p := by
   have hlt : a + b < p := by omega
   exact hlt.not_ge (Nat.le_of_dvd (by omega) hd)
 
-private theorem half_card {p : ℕ} (hp : 5 ≤ p) : (half p).card = (p - 1) / 2 := by
+theorem half_card {p : ℕ} (hp : 5 ≤ p) : (half p).card = (p - 1) / 2 := by
   unfold half
   rw [card_image_of_injOn, Nat.card_Icc]
   · omega

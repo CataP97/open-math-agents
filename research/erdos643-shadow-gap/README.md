@@ -65,3 +65,64 @@ The Lean declaration \`prime_field_shadow_gap\` checks the construction,
 uniformity, absence of repeated disjoint unions, and the three cardinalities
 for every prime \(p\ge5\). The independent integer enumerator checks every
 disjoint edge pair at \(p=5,7,11\).
+
+## A quadratic excess with shared auxiliary vertices
+
+For every prime $p\ge 7$ there is a 3-uniform family on $17p$ vertices with
+$10p^2+p(p-1)/2$ edges, $10p^2$ covered pairs, and no repeated disjoint
+union. The gap is a positive fraction of the square of the vertex count.
+In particular, allowing any fixed linear additive term does not repair
+the proposed pair-shadow inequality.
+
+Use the same terminal triples and second table. Give the complete block
+indexed by $(x,y)$ one auxiliary vertex in each of two parts. Its label
+in the first part consists of $x+3y$ and a color in $\{0,\dots,6\}$.
+The second part uses $x+4y$ and a separate color. The five uncolored
+coordinate forms are pairwise independent. Two vertices in distinct
+parts therefore determine at most one block.
+
+Fix one of the auxiliary coordinate forms $L$ and one of the three
+terminal positions $i$. Let $g_i(u)$ be the ordinary terminal value of
+the block $u$. Let $h_i(u)$ be the value in the second table when the
+other two terminal values are fixed to those of $u$. The three choices
+of $h_i$ are $(x-2y)/2$, $(y-x)/3$, and $2x+3y$. Both maps
+$u\mapsto(L(u),g_i(u))$ and $u\mapsto(L(u),h_i(u))$ are invertible.
+They define a permutation $u\mapsto v$ by
+$L(u)=L(v)$ and $h_i(u)=g_i(v)$. Each block has at most six distinct
+neighbors, taking the three permutations and their inverses. Greedy
+coloring separates every unequal pair linked this way.
+
+Any repeated disjoint union of triples would exchange two distinct
+vertices between two fixed pairs. When all four triples come from
+blocks, the pair uniqueness forces all six vertices into one
+five-vertex block. When they use only terminal vertices, the original
+tripartite argument applies. With two terminal exchanged vertices, a
+pair containing an auxiliary vertex makes the two exchanged vertices
+belong to distinct terminal parts. Neither alternative triple over the
+other pair can belong to the second table, since it uses all three
+terminal parts. The resulting four block triples are impossible.
+
+The remaining case exchanges an auxiliary vertex and a terminal
+vertex. If exactly one triple is from the second table, the two blocks
+sharing the auxiliary vertex are linked by one of the permutations.
+They must be distinct because the added triple has nonzero defect.
+Sharing the auxiliary vertex would give them the same color, a
+contradiction. If two triples are from the second table, the common
+auxiliary label and the common replaced terminal value determine the
+same block. Its two other terminal vertices would belong to both
+fixed pairs, contrary to disjointness.
+
+Every block contributes ten distinct pairs and ten distinct triples.
+An added transversal covers only pairs already present in the blocks.
+The number of added transversals is $p(p-1)/2$.
+
+Lean verifies the exact cardinalities, absence of repeated disjoint
+unions, and counterexamples to every fixed linear additive correction.
+The main declarations are `prime_field_quadratic_shadow_gap` and
+`violates_linear_pair_shadow_slack`. Compile `ShadowGap.lean`,
+`Erdos643CompactLabels.lean`, and `Erdos643Switch.lean` to files of
+the same basename with extension `.olean` in the proof directory.
+Then check `Erdos643CompactShadow.lean` with that directory prepended
+to `LEAN_PATH` in the pinned formal-conjectures environment.
+The independent enumerator `verify-compact.py` checks all disjoint
+pairs at $p=7,11,13$.
