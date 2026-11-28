@@ -121,3 +121,51 @@ Compile `SmallPrimeDensity.lean`, `QuadraticPrimeDensity.lean`,
 `QuadraticModerateBridge.lean` in the pinned project environment.
 The included `verify-counts.py` independently enumerates root classes,
 copies demanded and supplied, and high-digit residues on four samples.
+
+## Automatic large-prime supply at three quartic offsets
+
+Set $n=((t^2-69)^2-16)/128$ for an odd parameter $t\ge11$. Select the
+offsets $0,3,10$ if $t^2\equiv1\pmod{16}$, and $1,6,15$ if
+$t^2\equiv9\pmod{16}$. At each selected offset $i$, put $d^2=1+8i$,
+with $d>0$, and write
+\[
+a=\frac{t^2-69+4d}{16},\qquad b=\frac{t^2-69-4d}{8}.
+\]
+The residue conditions give positive integers $a,b$ with $b$ odd and
+$2a=b+d$. Factoring the difference of squares gives $n-i=ab$.
+
+Let $p$ be a prime dividing $ab$, with $2i<p$ and $p^2>d(2a)$.
+If $a=pk$, the cofactor $(n-i)/p=kb$ has residue $p-dk$ modulo $p$.
+Here $2dk<p$, so this residue is above the carry threshold. If $b=pk$,
+then $k$ is odd and the cofactor $ak$ has residue $(p+dk)/2$.
+Here $dk<p$, so this residue gives a carry as well. The prime-power block
+identity transfers that carry to the central binomial coefficient at $n$.
+The same size bound ensures $p^2\nmid ab$.
+
+Since $d\le11$ and $8(2a)\le t^2$, the condition $p^2>2t^2$ is enough
+for the size bound. For $p>34$, every such divisor at a selected offset
+therefore satisfies the complete eighteen-term valuation comparison.
+A prime above 34 cannot divide another offset in the same window.
+The remaining offsets and intermediate prime sizes still need an argument.
+At $t=19$ the unselected offset zero has $n=666$, and $37\mid666$ with
+$37^2>2\cdot666$, so there is no carry for 37.
+
+Lean checks `adjacent_factors_supply`,
+`quartic_factors_at_good_offset`, and
+`quartic_good_offset_window_valuation`. The unchanged block module
+comes from the earlier checked cofactor development. The independent
+script checks 263 large-prime divisors at 324 selected offsets over
+108 odd parameters. [Prime-power block proof](https://github.com/CataP97/open-math-agents/tree/bdfffe97295e0902f3b50a3a16ca3a1441cecd6f/research/erdos396-prime-power-blocks)
+
+From the pinned checkout, with `proof_dir` set to this directory, run
+
+```sh
+for module in SmallPrimeDensity QuadraticPrimeDensity PrimePowerPolynomialRoots \
+  PolynomialPrimeResidues PolynomialPrimeDensity Erdos396PrimePowerBlocks \
+  Erdos396AdjacentFactors; do
+  lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
+    sh "$proof_dir" "$module" || exit
+done
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" "$1/Erdos396QuarticLargeFactors.lean"' sh "$proof_dir"
+python3 "$proof_dir/verify-quartic-pairs.py"
+```
