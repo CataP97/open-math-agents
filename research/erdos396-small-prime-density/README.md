@@ -35,3 +35,41 @@ The argument reuses the finite carry and valuation estimates in
 the pinned formal-conjectures environment. Lean 4.33.1 checks the
 principal declarations with only `propext`, `Classical.choice` and
 `Quot.sound`.
+
+## Polynomials of arbitrary positive degree
+
+The relative fixed-prime estimate holds for every nonconstant
+$F\in\mathbb N[X]$. The same statement covers every fixed finite set of
+primes and any window width. There is also a monotone cutoff tending
+to infinity for which the union of failures still has relative
+density zero. The proof of this cutoff uses diagonal selection from
+the fixed-prime estimates.
+
+For a fixed prime, if $p^k$ does not divide $F'(a)$, Taylor expansion
+on $a+p^kt$ gives a fixed prime-power scale times a unit linear
+term and $p$ times a congruence-preserving function. A congruence
+of two outputs lifts one input digit at a time. The nonlinear part
+then cancels modulo the next power, and the unit linear coefficient
+recovers that input digit. This bounds the modular fibers by the scale.
+
+For the exceptional derivative classes, take an integer polynomial
+of degree $d$ with leading coefficient not divisible by $p^j$.
+Its roots modulo $p^{dr+j}$ occupy at most $d$ classes modulo $p^r$.
+Divide by a monic linear factor through one representative.
+At every other representative the difference of the inputs has
+valuation less than $r$. The quotient therefore vanishes to the
+reduced precision and has the same leading coefficient. Induction
+gives the class bound. Applied to the nonzero derivative and a
+sufficiently large $r$, this makes the exceptional density arbitrarily
+small.
+
+The quartic family $((t^2-69)^2-16)/128$ is checked on all odd parameters
+$t\ge9$. Each of the 64 residue classes of the odd-parameter index
+has a natural polynomial expression of degree four. The large-prime
+comparisons still need a separate argument to obtain an 18-term witness.
+
+Compile `SmallPrimeDensity.lean`, `QuadraticPrimeDensity.lean`,
+`PrimePowerPolynomialRoots.lean`, and `PolynomialPrimeResidues.lean`
+to files of the same basename with extension `.olean`. Then check
+`PolynomialPrimeDensity.lean` with the source directory on `LEAN_PATH`.
+The proof audits use only the usual three axioms.
