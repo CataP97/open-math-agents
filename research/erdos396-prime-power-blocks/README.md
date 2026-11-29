@@ -94,3 +94,83 @@ window remains open. [Kedlaya, Theorem 5](https://kskedlaya.org/18.785/dirichlet
 Compile the block module, then `Erdos396CofactorRatios.lean` and
 `Erdos396CofactorCRT.lean` on the same pinned Mathlib. The principal
 declarations include Lean axiom audits.
+
+## Reflected cofactor residues
+
+Let $p$ be an odd prime, $0<q<p^s$, and $p\nmid q$. For every
+$1\le j\le s$, the remainders of $q$ and $p^s-q$ modulo $p^j$
+are positive and add to $p^j$. Since $p^j$ is odd, exactly one
+remainder reaches half the modulus. Thus exactly one of the
+two additions has a carry at position $j$. No carry occurs
+above position $s$, since twice either cofactor is less than
+$p^{s+1}$. Kummer's formula gives
+
+$$
+v_p(C(q))+v_p(C(p^s-q))=s.
+$$
+
+The same identity holds at the endpoints $p^e q+i$ and
+$p^e(p^s-q)+i$ when $e>0$ and $2i<p$. The low block contains
+the offset and contributes zero to the valuation.
+With $s=2e-1$, reflection pairs each cofactor having at least
+$e$ carries with one having fewer. Exactly
+$(p-1)p^{s-1}/2$ of the unit cofactors pass. In an interval of
+width $w<p$ with $i<w$, the entire window has valuation $e$
+at $p$ throughout every class
+
+$$
+n\equiv p^e q+i\pmod{p^{e+s}}
+$$
+
+arising from these unit cofactors. Passing the cofactor
+test supplies those $e$ copies at every endpoint in the
+class. Carry contributions from higher positions can
+increase the supply. [Kummer's carry formulation in Ford and Konyagin](https://www.ford126.web.illinois.edu/wwwpapers/binomial.pdf)
+
+### Several prescribed primes
+
+For a finite family of distinct odd primes, choose an
+exponent and a compatible offset for each prime. The
+moduli $p^{e+s}$ are pairwise coprime. The Chinese remainder
+theorem multiplies the counts of permitted local residue
+classes. Among the joint classes prescribing those exact
+prime powers at the chosen offsets, a fraction $2^{-r}$
+passes all the lower-block tests, where $r$ is the size of
+the family. Every integer in those classes passes the
+window valuation test at each chosen prime. Controlling
+the remaining prime factors of the window at a common
+endpoint is the outstanding problem.
+
+### Cofactors at the top of the size range
+
+There is also a finite count in the range $2q<p^{e+1}$.
+Here $v_p(C(q))\ge e$ requires a carry at each of the first
+$e$ positions. Write $a=(p+1)/2$ and $b=(p-1)/2$. The first
+digit has $b$ choices, and each of the next $e-1$ digits has
+$a$ choices because it receives a carry from the preceding
+digit. The digit above this block must be less than $b$.
+If that digit equals $b$, the inequality $2q<p^{e+1}$
+forces the remainder modulo $p^e$ below $p^e/2$, contrary
+to the carry at position $e$. Hence the number of passing
+cofactors is $b^2a^{e-1}$. The Python check verifies this
+finite calculation independently.
+
+### Reproduction
+
+Use formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`
+and set `proof_dir` to the absolute path of this directory.
+The proofs load the prior block theorem under its Lean
+module name.
+
+```sh
+repro_dir="$(mktemp -d)"
+cp "$proof_dir/PrimePowerBlocks.lean" "$repro_dir/Erdos396PrimePowerBlocks.lean"
+for module in ReflectedCarries HalfOfCofactors ShiftValuations CRTCardinality PeriodicWindow; do
+  cp "$proof_dir/$module.lean" "$repro_dir/$module.lean"
+done
+for module in Erdos396PrimePowerBlocks ReflectedCarries HalfOfCofactors ShiftValuations CRTCardinality PeriodicWindow; do
+  lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
+    sh "$repro_dir" "$module" || exit
+done
+python3 "$proof_dir/check_reflection.py"
+```
