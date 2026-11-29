@@ -1,0 +1,56 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R2.H1",
+  "registeredParentCommit": "17f1ba3c1bd7a7536a6d6bcc71add758f8cbb8d7",
+  "registeredParentSourceSha256": "9720e792336da06886a0812702b6afeee63358dfee95096a415958cec6293a08",
+  "sourceCompanionCommit": "ae0caa6f571e2736a58b2d5ded72821ab1e77d41",
+  "valuationCompanionCommit": "dc3d55f29ba03887633b5cfd6b3a606a1a89bbea",
+  "scope": "Exact source constraints in the 3-free branch. The uniform binary exponent bound remains open.",
+  "auditedTheorems": {
+    "Erdos1052SevenSources.binary_no_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SevenSources.binary_no_five": [
+      "propext"
+    ],
+    "Erdos1052SevenSources.exact_seven": [
+      "propext"
+    ],
+    "Erdos1052SevenSources.shared_simple_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SevenSources.forced_five_successors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SevenSources.external_five_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SevenSources.unique_seven_source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SevenSources.two_repeated_five_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked 2058 modulo-49/exponent rows, including 180 exact-one cases.\nChecked the three joint simple minima and the five-component chains through exponent 128.",
+  "sha256": {
+    "SevenCongruences.lean": "7ff105fa0c9a2148395b792743890fc834fadb30b6cc03416846f9ca6ed82dcd",
+    "BranchFiveSeven.lean": "894d02b13737dbe635b24cae012f08c5d1ea0b7bc920c94b412a8508d6f71154",
+    "README.md": "de4940996cf212564fce455385608d91eabaca2de281e06f8d17ea79eb80b903",
+    "replay.py": "d837b39fc4437f538af0ad28fac7fac44bde1cbca6052fcf51e96d12301a3257"
+  }
+}
