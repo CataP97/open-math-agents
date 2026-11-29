@@ -1,0 +1,25 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "original_head": "91769447fbd96fd600e8913154a90690aebf7129",
+  "original_pr": 69280,
+  "reduce_head": "b10f195f263eb163fa5caf7a17e28cade1d07bba",
+  "reduce_pr": 81546,
+  "sources": {
+    "ExactH3.lean": "615474b518885ddfebb8e42a6d678c8083065d332c1343daaa714a8a1c7cc004",
+    "README.md": "07156ac2c34193fbf48560bec053f2436b5c04073ea84464a4af27a019626a34",
+    "arithmetic.json": "b02397632a6732c1c5c85b753c8bbd1fcb19a00a26bdd9e9b817a571a3c023ef",
+    "replay.py": "52541e0d5d6e43be487f7e0641df09f37fbdf843e4e52cf367b158d384da794d",
+    "replay_frontier.py": "2a7ad3e10354d7ab8ef8551f05930e39459747bee2bfd1e4f8741c1e3f7c92e7"
+  },
+  "verifier_base": "fb1b353862b254554939717a1fc990f156a5c83c",
+  "verify": {
+    "errors": [],
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H3_R1_H3_R3_H1_R1_H2_R1.H3",
+    "theorem": "OMA.solution",
+    "type": "step",
+    "verdict": "accepted"
+  }
+}
