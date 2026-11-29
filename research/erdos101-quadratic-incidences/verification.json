@@ -1,0 +1,271 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "latticeCommit": "b60e5755ee144d0ba0af6f56b00e8cfdcf8a8249",
+  "curvedCommit": "20fb4ac60d726c807f2ffed15e54def68e57df0f",
+  "ellipseCommit": "02b7c80e253831c20f7773330bb1a3a2a1d05b12",
+  "splitCommit": "774adbd5e1034b85896e7c7abe3f95aaad607235",
+  "pellCommit": "122f71103b2ca1421a102a059b66ed8c84fe8596",
+  "pellManifestSHA256": "6997f110059b97c8cb0b7727ac508080cedb4aee4497c5c88406ee7c953dd3be",
+  "replaySHA256": "36455e72f2db38a34e9542e1a0f2eb29ac5608a1165a264a511d0d66824a7b0e",
+  "basisModules": {
+    "ParabolicGeometry.lean": "1d5cbb949c6361e2cbce011024dde4dcb8b6cb7de816cf59d8283ad4cf9f7942",
+    "LineSpan.lean": "4af2bd173d828f524994ab1813acdf8d4d951d29c1f8c80fb1ab27495a13144c",
+    "LatticeCount.lean": "9d1a7316c909405d3d8f872e31536371a459e13d08aca180a20c77c26e777b76",
+    "EuclideanLines.lean": "43106c7e86504190cee3fd88f4a0bdf0cabd687613ac97f200ab69639c1a8727",
+    "ConvexGap.lean": "0d5a33c41aa6c807aa6e7263129e77f165d79188c9f1ac2430b05f6660b26c19",
+    "RealLineCharts.lean": "9933c15c6e59686d5750e8cefc9ed9c74b35bc19ffd3c8f8be42eb89d5890615",
+    "RichGraph.lean": "74222cf36ede121af79a6995ec5e6d69cd31956a4570fd3dbb2ebbbbd42c4d4e",
+    "PairBudget.lean": "29f7f088efd71b0be7ab77efd929d77a2229032b1dfc7d4a4fbf406a7e4fd3ec",
+    "EllipsePolynomial.lean": "6aa1afaa0f087e5bec6b00ccbfc1f716f1e26f4d3ce9a7c749a402df453239b5",
+    "LatticeLine.lean": "a8490a7b353f1e72c03eb430475999d42623cbc1556dda62e6183063657ab963",
+    "RichEllipseLine.lean": "d23cd030774ddee18a017631797c2c32b58dde22ad072ddd21fd8f4219b9478d",
+    "TwoLevelLines.lean": "317ad7ae275374c7a5cdc7ed068afbc3ff6d9b0aa9aa8abe140338f505eb5477",
+    "PrimeGap.lean": "877a819382d690bdf573c2ebaa5dc1f72af33bc8930cbcb88c4f17a58d135df7"
+  },
+  "modules": {
+    "IncidenceKeys.lean": "ad64b03bb7c7780b83ce822698198665c2a4ca6d03a68dcac71a69796ffac393",
+    "PrimeGapCounting.lean": "9a53b62e4a9cd5bf00cba0b838d21b5c9fab1b5e5517fb0d8d14044142bbbcad",
+    "PrimeGapSharp.lean": "d5d30e37391f959b614d65838c8f18ddb15c01a9da810c12f4571892c7ac05a7"
+  },
+  "audits": {
+    "Erdos101Parabolic.balanced_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.strip_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.sharp_four_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.distinct_abscissae_determine_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.line_span_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.four_line_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_count_of_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.vertical_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.column_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_graphLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.lattice_line_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_verticalLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.curvature_secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_point_close_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_abscissa_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.line_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.mem_verticalAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.onAffine_ncard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_by_forward_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.finite_four_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_columns_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_vertical_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.offset_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.completed_square": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.restrict_form": [
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.ordered_levels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.gram_identity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.positive_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.boundary_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.span_eq_of_direction_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.collinear_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.latticeRun_of_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.primitive_segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.line_rich_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101TwoLevelLines.line_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101TwoLevelLines.LineData.oppositeDirection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101PrimeGap.prime_gap_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101PrimeGap.no_prime_gap_four_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.orient_polar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.mark_polar_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.direction_from_polar_and_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.line_from_mark_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.prime_gap_four_lines_through_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.prime_gap_rich_line_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticIncidences.sharp_prime_gap_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "dependencyEvidence": "Reused the verified pinned basis and compiled all new sources against it."
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "form": [
+      1,
+      0,
+      -2
+    ],
+    "configurations": 961,
+    "richLines": 495,
+    "highestDegree": 2,
+    "highestDegreeExample": {
+      "levels": [
+        -50,
+        -31
+      ],
+      "point": [
+        0,
+        5
+      ],
+      "lines": 4
+    }
+  },
+  {
+    "form": [
+      1,
+      1,
+      -1
+    ],
+    "configurations": 777,
+    "richLines": 622,
+    "highestDegree": 4,
+    "highestDegreeExample": {
+      "levels": [
+        -11,
+        -4
+      ],
+      "point": [
+        0,
+        -2
+      ],
+      "lines": 18
+    }
+  },
+  {
+    "form": [
+      1,
+      3,
+      1
+    ],
+    "configurations": 777,
+    "richLines": 541,
+    "highestDegree": 4,
+    "highestDegreeExample": {
+      "levels": [
+        -11,
+        -4
+      ],
+      "point": [
+        -2,
+        2
+      ],
+      "lines": 18
+    }
+  },
+  {
+    "form": [
+      2,
+      1,
+      -1
+    ],
+    "configurations": 1007,
+    "richLines": 45,
+    "highestDegree": 1,
+    "highestDegreeExample": {
+      "levels": [
+        -100,
+        -81
+      ],
+      "point": [
+        0,
+        -10
+      ],
+      "lines": 1
+    }
+  },
+  {
+    "form": [
+      1,
+      1,
+      1
+    ],
+    "configurations": 483,
+    "richLines": 207,
+    "highestDegree": 2,
+    "highestDegreeExample": {
+      "levels": [
+        1,
+        3
+      ],
+      "point": [
+        -1,
+        0
+      ],
+      "lines": 6
+    }
+  },
+  {
+    "form": [
+      1,
+      0,
+      2
+    ],
+    "configurations": 492,
+    "richLines": 69,
+    "highestDegree": 1,
+    "highestDegreeExample": {
+      "levels": [
+        1,
+        4
+      ],
+      "point": [
+        -2,
+        0
+      ],
+      "lines": 1
+    }
+  },
+  {
+    "form": [
+      2,
+      3,
+      1
+    ],
+    "configurations": 1393,
+    "richLines": 264,
+    "highestDegree": 1,
+    "highestDegreeExample": {
+      "levels": [
+        -100,
+        -81
+      ],
+      "point": [
+        18,
+        -27
+      ],
+      "lines": 1
+    }
+  },
+  {
+    "form": [
+      0,
+      1,
+      0
+    ],
+    "configurations": 1475,
+    "richLines": 298,
+    "highestDegree": 1,
+    "highestDegreeExample": {
+      "levels": [
+        -100,
+        -81
+      ],
+      "point": [
+        -9,
+        9
+      ],
+      "lines": 1
+    }
+  },
+  {
+    "form": [
+      3,
+      0,
+      -5
+    ],
+    "configurations": 466,
+    "richLines": 0,
+    "highestDegree": 0,
+    "highestDegreeExample": null
+  },
+  {
+    "form": [
+      1,
+      -2,
+      -1
+    ],
+    "configurations": 961,
+    "richLines": 474,
+    "highestDegree": 2,
+    "highestDegreeExample": {
+      "levels": [
+        -62,
+        -49
+      ],
+      "point": [
+        0,
+        -7
+      ],
+      "lines": 4
+    }
+  },
+  {
+    "form": [
+      3,
+      1,
+      3
+    ],
+    "configurations": 278,
+    "richLines": 0,
+    "highestDegree": 0,
+    "highestDegreeExample": null
+  },
+  {
+    "form": [
+      1,
+      4,
+      2
+    ],
+    "configurations": 961,
+    "richLines": 427,
+    "highestDegree": 2,
+    "highestDegreeExample": {
+      "levels": [
+        -62,
+        -49
+      ],
+      "point": [
+        -7,
+        7
+      ],
+      "lines": 4
+    }
+  }
+]
