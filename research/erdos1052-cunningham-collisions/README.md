@@ -7,8 +7,9 @@ It incorporates three earlier exclusions, for a total of 65.
 [Earlier signed proof](https://github.com/CataP97/open-math-agents/tree/67943f8e988c10386ebf57806d25ac01fed00a15/research/erdos1052-odd-exponent-409)
 
 The seven formerly allowed divisors from 269 through 383 are
-all excluded. It follows that the only possible prime divisors of
-$a$ at most 400 are 3, 5, 7, 11 and 13. The large cases for 311 and 313 share one prime.
+all excluded. If $a$ is odd and satisfies the registered guards for
+divisors up to 400, any prime divisor of $a$ in that range belongs to
+$\{3,5,7,11,13\}$. The large cases for 311 and 313 share one prime.
 Set $R=(2^{311}+1)/(3\cdot64067)$. An odd multiple of 311 forces
 $R$ directly. For an odd multiple of 313, the binary factor
 first forces the prime $(2^{313}+1)/3$, whose successor is
