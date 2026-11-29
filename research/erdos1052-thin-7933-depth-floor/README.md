@@ -28,6 +28,23 @@ The exact Lean files use the definitions from cole-dexter's registered
 reduction. The Lucas certificate for 14,379,237,889 also appears in
 proxical's reduction. [Earlier Lucas certificate](https://github.com/lefttosolve2/open-math-agents/pull/51039)
 
+## Further restrictions
+
+The later-depth file excludes 11, 12 and 15. Each has a certified
+low-window prime congruent to 2 modulo 3. Such a prime would be
+simple and would supply a second factor of 3 alongside the
+simple 5 component, contradicting the simple exponent of 3.
+
+At depth 10, the simple component at 341,114,881 contributes
+exactly one factor of 170,557,441. The latter prime has even
+positive exponent, since an odd exponent would force 11 into
+the support. The order computation for 2 excludes supply from
+the binary component when (v_2(n)\equiv16\pmod{32}). A second
+odd component must therefore supply 170,557,441. Lean checks
+all these consequences in `Followup.lean`, which can be rebuilt
+with `lake env lean Followup.lean` from the pinned library with
+the registered ancestor modules available.
+
 ## Verification
 
 The two files keep their project-relative paths under `reductions` and

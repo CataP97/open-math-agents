@@ -28,5 +28,55 @@
       "axiom_report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   },
-  "arithmetic_sha256": "c8f0511da21ebcc4bbcfd067ec604ad4f4e924af5ac588b41998bcbe1d681703"
+  "arithmetic_sha256": "c8f0511da21ebcc4bbcfd067ec604ad4f4e924af5ac588b41998bcbe1d681703",
+  "followup": {
+    "sha256": "02eb52217213e7546bcd67a7229ff77e1e29b564d085207258c58c04235a612f",
+    "audits": {
+      "Erdos1052ThinDepth.root_at_10": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.root_at_11": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.root_at_12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.root_at_15": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.prime_170557441": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.excludes_eleven_twelve_fifteen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.depth_ten_requires_even_170557441": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.binary_does_not_supply_170557441": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos1052ThinDepth.depth_ten_needs_another_odd_supplier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
 }
