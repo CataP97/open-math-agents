@@ -1,0 +1,60 @@
+{
+  "arithmetic": {
+    "monotonicity": {
+      "certified deficit intervals": 1434,
+      "certified intervals with positive terminal carry": 154,
+      "endpoints and factorial valuations": 31488,
+      "short intervals tested": 1440
+    },
+    "narrow": {
+      "certificate_nodes": 850,
+      "endpoints": 2049,
+      "intervals": 118,
+      "lucas_checks": 804,
+      "prime_roots": 118,
+      "scan_sha256": "c283cae240d5d251d9a5cb15845bccf886162bb8e88fbb01820b748a4cbd6f78"
+    },
+    "wide": {
+      "certificate_nodes": 32271,
+      "endpoints": 131073,
+      "intervals": 7602,
+      "lucas_checks": 32225,
+      "prime_roots": 7501,
+      "scan_sha256": "9e06e3c31d9f2c8c90add47d85c62a939f0f0ea99f999d6e9a1deb70eaf88e64"
+    }
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "CertifiedPrimes.lean": "f906cd27daefaa63ac8caa32bb8b4eb2332726d9d03251bb576a31cd983702db",
+    "CertifiedWindows.lean": "ca355b97caaac7170742896d1eb41e129b19659ffc6649838c55e97789bf2a05",
+    "IntervalObstruction.lean": "e36375f7101199e9fce268a65fdd9248c993996cc618938c667bd169b07305bb",
+    "LucasCheck.lean": "6be3f00bba6929aea4ef7b86604972065bdafea6daa7f8c4026b74fca0533766",
+    "README.md": "effd8f785b2ae9d1708fd71cf1622f3ba19d085852eb6ca78011e0f342005d67",
+    "WitnessCertificate.lean": "3f1f93d8e92f61ccd3c95cec167754c3d645cd3cefacfc858c601debceaaf981",
+    "build_primes.py": "863fe3fba91599d3e4b03a4855847346b42a3d46a78efffbae65e1c460f1c3e2",
+    "build_windows.py": "64c6bc0b1fc6739b8eff2533f8d3e778078eddda98fe346012303801ac212030",
+    "check_monotonicity.py": "07a7204b6fcbdc8a29ef08cc80daf62269c84d63ae52ee26c7cf59f86b9f553a",
+    "check_scan.py": "d6b6a10c6c57a5935e6705b1a9fcb699adb0cd7b8d269ed2230e19f90be25c68",
+    "factor_tools.py": "9482fa664392c78186e4b50c2e7eaa013c6c290627411b3e7267962b00d7401c",
+    "scan-radius1024.json": "c283cae240d5d251d9a5cb15845bccf886162bb8e88fbb01820b748a4cbd6f78",
+    "scan-radius65536.json.gz": "b129202976b2fcd014448cf737e5e76036a662a198a4f9b2b13c31020124bf01",
+    "scan.py": "6560b9a68c7f14f632bfe35cfa21762207be653431da45080c3df7ff807f10fa",
+    "verify.py": "f1ccb7d22d7b68b3a553fb2692ee425c5f673588d28ccf02ee78bee70d7e34f3"
+  },
+  "theorems": [
+    "Erdos396Eighteen.check_prime",
+    "Erdos396Eighteen.powerMod_correct",
+    "Erdos396Eighteen.prime_from_list",
+    "Erdos396Interval.carry_mono",
+    "Erdos396Interval.excludes",
+    "Erdos396Interval.right_endpoint_excludes",
+    "Erdos396Interval.zero_carries",
+    "Erdos396WindowSearch.neighborhood_fails",
+    "Erdos396WindowSearch.window_checked",
+    "Erdos396Witness.index_lt_endpoint",
+    "Erdos396Witness.power_dvd_central_iff",
+    "Erdos396Witness.verify"
+  ]
+}
