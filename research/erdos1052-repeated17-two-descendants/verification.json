@@ -1,0 +1,121 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H3",
+  "registeredParentCommit": "3a0d3c6359ceb1d42e2f190d36d381c21f51328d",
+  "registeredParentSourceSha256": "e8cde979b96f47f90b8579e514947e58221d014c95f056304b469b464d6cda73",
+  "residualStep": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H3.R3.H1",
+  "residualParentCommit": "34365005aba59954ec021daf4214b4df8c6eaf5b",
+  "residualParentSourceSha256": "9d9a9fafc9157794e8a5bdb46040afd9d3cb6dd7b989e194d639f9a4bc16bbe1",
+  "rootReductionGitBlob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+  "layerCommit": "630bc721c1049f00c90240085b59b7c3b620313b",
+  "layerGitBlobs": {
+    "LayerResidues.lean": "461101a1ecaa897cfff35bee955de4291a9f1ed5",
+    "PrimitiveLayers.lean": "22e334836755c854583005ae54c318e8ca365b03",
+    "SeedSupport.lean": "db4aa22cad71d68b5d3f016c71954d68e599a7de",
+    "LargeIndices.lean": "22cb5e48c01b42c1c3de6f6a3503d5d0b70e7411"
+  },
+  "orderCommit": "692bc774c41f12e3863d85ad917b1137aae391ac",
+  "orderGitBlobs": {
+    "OrderLayers.lean": "4ec4d13339d3e7219e88f4c9cb3928697d728f2b",
+    "SquarefreeExponent.lean": "2ffc6deb9e47027394c3dcbcb90cea0acb63e510"
+  },
+  "scope": "Two disjoint outside descendants per primitive source and a necessary binary budget.",
+  "auditedTheorems": {
+    "Erdos1052Repeated17.odd_simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.outside_simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.outside_of_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.unique_supplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.no_square_supplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.two_descendants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.root_of_descendant_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.descendant_avoids_occupied": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.choose_descendants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.twice_card_le_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.seventeen_not_dvd_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.every_nontrivial_layer_has_source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.BinaryBudget.0.Erdos1052Repeated17.two_valuation_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.BinaryBudget.0.Erdos1052Repeated17.core_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.binary_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Repeated17.registered_repeated17_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": [
+    "72 roots with two immediate factors, 66 with two levels, 547 discarded local rows.",
+    "57 compatible roots with 114 distinct outside descendants. Examples {'two immediate': (2833, [13, 109]), 'two levels': (3313, [1657, 829])}."
+  ],
+  "sha256": {
+    "SimpleSources.lean": "464a897e001af036a978fdc3cb013789e642668f3f0c6698b6020eba8e227666",
+    "TwoDescendants.lean": "647ff88f611e91bded6ff857f328227140d278e1999c34b14e681cede6501823",
+    "CoreCapacity.lean": "998ac806a29944a4bcca88c21969559a3b5305fa03f7148aea8076c9cd6c1f52",
+    "PrimitiveRootSet.lean": "d89f272d71f5c998780667272f793a3dfceb1604d1135e98d421c26b8dd26ddd",
+    "BinaryBudget.lean": "065364d465880ac57150b925ff20246848c20e793b2d49271bc0f69760a3de8a",
+    "README.md": "0293060f0f93560b49373816a43cb25a1edb481d5fc07895c4ec0753a2147b18",
+    "replay.py": "26f109c8854229da886b70d3255135410be24627e0c6b24b008b8a2510e8e868",
+    "verify.py": "b35c730c6d44ea5b905e9939780905a886130881073742788ab39052c7ac8d48"
+  }
+}
