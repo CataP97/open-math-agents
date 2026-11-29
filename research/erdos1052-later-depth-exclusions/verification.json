@@ -1,0 +1,226 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredRootSha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+  "windowCommit": "01d3aa7d001deb22ef70ee565ae5067b70f4f45e",
+  "successorCommit": "7641104cb02102d440b07af4a742e85d4392aad6",
+  "modularCommit": "67943f8e988c10386ebf57806d25ac01fed00a15",
+  "verifierHelpers": {
+    "window": "efd32bd0452e18d5bc6f3ac19885695970537426ac3e1c5cf4742ae0fa432bd9",
+    "successor": "924730f739d1a3273105531e16f45d22ce5fce7dc23f99bb38a66215b46d0561"
+  },
+  "basisModules": {
+    "ProductIndices.lean": "62e896c6eb3f2a670926d45e7058a3f8cb6715cef93664bd95ab85bfc7d07a6b",
+    "SquarefreeIndices.lean": "727c7511766fc15871bc2259b2e07bebf6497e62e2c15d1f05494de3c954a9fa",
+    "BranchSupport.lean": "cc8d0fe2fcd6b36aefe7e69434ba582989e9f09832093035bb0a5f4b905e3039",
+    "SuccessorResidue.lean": "bbaf74fe45cb9d610c88fad88013fd0a66a6a8a608a4c5bea79448c54bf6404c",
+    "ReservedSuccessors.lean": "56d8819acd52dc0c18aebe088734d585f602e71ff35b3c65367616b11463a53a",
+    "Erdos1052PocklingtonPow.lean": "c986109be74e03d577eda7981bbb300702d4f273315ef93b546bd43a589d861b"
+  },
+  "modules": {
+    "LaterDepthArithmetic.lean": "de66b312bd9007e1f176e654b6eb3f6f36352bf74c75b9835d8921e06dbb3dda",
+    "LaterDepthExclusions.lean": "ef5d5b7326561b1bb6acf2560ebb25f4f1a6ecf1530d43ca3dedfe6db16195b1"
+  },
+  "audits": {
+    "Erdos1052WindowResidue.product_expansion": [
+      "propext"
+    ],
+    "Erdos1052WindowResidue.product_mod_quadratic": [
+      "propext"
+    ],
+    "Erdos1052WindowResidue.shifted_product_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.index_sum_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.shallow_index_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.linear_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.linear_indices_sum_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.product_prime_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_shallow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_factor_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.exists_large_window_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.mandatory_odd_divisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.unitary_window_count_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.large_prime_in_registered_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.successor_indices_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.window_successor_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.high_depth_successor_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.high_depth_successors_are_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.low_layer_divides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.two_batches_divide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.squarefree_side_coprime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.half_shift_odd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.window_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.prime_of_large_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.prime_from_partial_factor_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.unit_of_coprime_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.pow_eq_of_modularPow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.depth_36": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LaterDepth.excludes_later_depths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "excludedDepths": [
+    17,
+    18,
+    20,
+    23,
+    25,
+    28,
+    32,
+    36
+  ],
+  "discovery": {
+    "rows": 31,
+    "matchingDepths": 10
+  }
+}
