@@ -1,0 +1,190 @@
+{
+  "arithmetic": {
+    "length_three_example": {
+      "omitted": [
+        3,
+        4
+      ],
+      "present": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    "packing_equality": [
+      {
+        "all_row_offsets": true,
+        "candidates": 2,
+        "k": 2,
+        "n": 2,
+        "progressions": 1,
+        "solutions": 2
+      },
+      {
+        "all_row_offsets": true,
+        "candidates": 9,
+        "k": 3,
+        "n": 6,
+        "progressions": 6,
+        "solutions": 4
+      },
+      {
+        "all_row_offsets": true,
+        "candidates": 64,
+        "k": 4,
+        "n": 12,
+        "progressions": 18,
+        "solutions": 0
+      },
+      {
+        "all_row_offsets": true,
+        "candidates": 625,
+        "k": 5,
+        "n": 20,
+        "progressions": 40,
+        "solutions": 5
+      },
+      {
+        "all_row_offsets": true,
+        "candidates": 7776,
+        "k": 6,
+        "n": 30,
+        "progressions": 75,
+        "solutions": 0
+      },
+      {
+        "all_row_offsets": true,
+        "candidates": 117649,
+        "k": 7,
+        "n": 42,
+        "progressions": 126,
+        "solutions": 7
+      },
+      {
+        "all_row_offsets": false,
+        "candidates": 3432,
+        "k": 8,
+        "n": 56,
+        "progressions": 196,
+        "solutions": 0
+      },
+      {
+        "all_row_offsets": false,
+        "candidates": 12870,
+        "k": 9,
+        "n": 72,
+        "progressions": 288,
+        "solutions": 0
+      },
+      {
+        "all_row_offsets": false,
+        "candidates": 48620,
+        "k": 10,
+        "n": 90,
+        "progressions": 405,
+        "solutions": 0
+      }
+    ],
+    "switch_witnesses": 10403
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "AdjacentOmissions.lean": "86f8b38da567b53f4aa0fcefcaa82a70439627042d3179c47d6e737d0d5bf2d9",
+    "Classification.lean": "620d3045bbe1c6d97a28763a01394feab503e14b336210097d316dd2e06aeffa",
+    "FullGapRigidity.lean": "cf1e7711f4bf5d525285a6de600654a3204dd0449cce58f1a4a18b6e75e4408b",
+    "README.md": "4dcd6a8fd2ade08e3d58b3823610500501dad374c67862a000c1503bbb75a864",
+    "ResiduePacking.lean": "57d67b7c5e264e5283b3be81919f037e82073846feaa2dd702b15690befdeafa",
+    "replay.py": "625445c11406ae81425f247ef9ab5850ed16c4d32412e5d6bf484f1d0c953bdf",
+    "verify.py": "9464d4b44e50a961e4d8efe61de92ae78847bb0d9c0d11de718a498a9b8d2f26"
+  },
+  "theorems": {
+    "Erdos142FinitePacking.adjacent_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.aligned_holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.block_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.composite_length_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.exact_of_coprime_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.extra_omission": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.full_rows_equality_iff_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.length_three_nonuniform_omissions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.odd_length_rigidity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.ordered_column_omissions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.prime_first_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.prime_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.strict_of_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142ResiduePacking.all_residues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142ResiduePacking.exact_omissions_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142ResiduePacking.indexed_progression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142ResiduePacking.switch_progression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
