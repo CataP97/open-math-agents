@@ -1,0 +1,102 @@
+[
+  {
+    "depth": 4,
+    "root": 4365089,
+    "forbidden_successor": 17,
+    "root_minus_one_factors": [
+      [
+        2,
+        5
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        1499,
+        1
+      ]
+    ],
+    "lucas_witness": 12,
+    "root_dyadic_order": 5
+  },
+  {
+    "depth": 7,
+    "root": 14379237889,
+    "forbidden_successor": 83,
+    "root_minus_one_factors": [
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        23,
+        1
+      ],
+      [
+        191,
+        1
+      ],
+      [
+        2131,
+        1
+      ]
+    ],
+    "lucas_witness": 29,
+    "root_dyadic_order": 9
+  },
+  {
+    "depth": 8,
+    "root": 2478250459649,
+    "forbidden_successor": 163,
+    "root_minus_one_factors": [
+      [
+        2,
+        9
+      ],
+      [
+        47,
+        1
+      ],
+      [
+        241,
+        1
+      ],
+      [
+        427327,
+        1
+      ]
+    ],
+    "lucas_witness": 3,
+    "root_dyadic_order": 9
+  },
+  {
+    "depth": 9,
+    "root": 70657,
+    "forbidden_successor": 103,
+    "root_minus_one_factors": [
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        23,
+        1
+      ]
+    ],
+    "lucas_witness": 7,
+    "root_dyadic_order": 10
+  }
+]

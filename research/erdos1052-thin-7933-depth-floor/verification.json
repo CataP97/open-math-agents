@@ -1,0 +1,32 @@
+{
+  "upstream": "e06866ebbf0fec9b8a6b2936b7c8bfd35893f53c",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "checker_host_source": "1adb10d57cbb97994e54961231869bf0f0864575",
+  "ancestor_sources": {
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.lean": "3f1d487e7448497d1871c61e6cf1524b35b27ab7a32b0cdda145c0867467e2a4",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.lean": "bdd92427db86509dd0037c68f3c0e590b96d0d5310783d4e2a8e4ba49b3840e4",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean": "e70e38378e8de911a97d0e01c93228ecfaef7a12c8c96c306b0a3eec7f8b61dd",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean": "39fa14c262ea48d2ab7e52b28eed252c77dbfb40037d4b140a1631b91eddd847",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean": "bf25d5c712ed8dee7115eb570e46a89879e9d7288b8ba4aeea1e76425bb392e6",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean": "6976abc847d992b868eb04c6ec08f8b6918b1959843fa3ba1c9fd1a548ed23ef",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "reductions/Erdos1052.erdos_1052.R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+  },
+  "checked_files": {
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean": {
+      "sha256": "e6df6693a65784a1b1fb8e3105109f01cf68346bf1b2b2f7666877662ec39650",
+      "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R2_H1_R1_H2_R1.main",
+      "verdict": "accepted",
+      "axiom_report": "'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R2_H1_R1_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.lean": {
+      "sha256": "dbfc7a9a41e553bb8552e0c6546f263481bc3b17785227a6f193862e963fe3a0",
+      "theorem": "OMA.solution",
+      "verdict": "accepted",
+      "axiom_report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "arithmetic_sha256": "c8f0511da21ebcc4bbcfd067ec604ad4f4e924af5ac588b41998bcbe1d681703"
+}
