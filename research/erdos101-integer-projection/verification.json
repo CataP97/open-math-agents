@@ -1,0 +1,97 @@
+{
+  "arithmetic": {
+    "signed_grid_triples": 86480,
+    "whole_cubes": [
+      {
+        "dimension": 1,
+        "four_point_lines": 1,
+        "line_candidates": 1,
+        "points": 4
+      },
+      {
+        "dimension": 2,
+        "four_point_lines": 10,
+        "line_candidates": 62,
+        "points": 16
+      },
+      {
+        "dimension": 3,
+        "four_point_lines": 76,
+        "line_candidates": 1492,
+        "points": 64
+      },
+      {
+        "dimension": 4,
+        "four_point_lines": 520,
+        "line_candidates": 28280,
+        "points": 256
+      }
+    ]
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "BoundedProjection.lean": "9f2eae652dc16ead82ba85202c64d5370e1c7703e21a3a4c6fe6ce66ce0e7da1",
+    "CubeCount.lean": "2bc749261ba3b7f5736c676e0a67017bb810384c0e7c214bd7305f5f9e59b0e0",
+    "FiniteProjection.lean": "1cb521a492dbb94d82bc809c7afd73977ff1ef6adc6b1d2a18c7cfa244bb2781",
+    "IntegerBox.lean": "89fe0af910635f13edb8f78c92eba6d79510afe692b97f078c9b00f6d2c420f7",
+    "IntegerEvaluation.lean": "98b613e67e8b468331723bd816b347a4002f83f096679c89c7c78b0c82da9255",
+    "ProjectionPolynomial.lean": "cb04e40fa5eaf8f137f75eaefb339c88ad02e0a57f79628abd231209fc9fbce6",
+    "README.md": "e329b7497c671b651cf446483784cf94ebd42ba5b9fd00eb897270c4830bb96f",
+    "replay.py": "aac9fe6f738543f90f31655b2a41a582fcca3c13b574c2691ce837d27c367539",
+    "verify.py": "b14acab9f12881b751d7d266eae4dd694f7709dafb777b817c365426177f525b"
+  },
+  "theorems": {
+    "Erdos101ProjectionPolynomial.bounded_determinant_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.coefficient_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.determinant_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.determinant_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.distinct_endpoint_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.eval_determinant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.finite_projection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.integer_box_projection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.integer_eval_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectionPolynomial.oriented_endpoint_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
