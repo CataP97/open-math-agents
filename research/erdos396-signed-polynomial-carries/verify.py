@@ -29,7 +29,7 @@ def main():
     assert command(["git","rev-parse","HEAD"],fc/".lake/packages/mathlib").strip()==pins["mathlib"]
     assert f"version {pins['lean']}," in command(["lake","env","lean","--version"],fc)
     audit={}
-    with tempfile.TemporaryDirectory(prefix="marked-fermat-") as d:
+    with tempfile.TemporaryDirectory(prefix="signed-polynomial-") as d:
         build=Path(d)
         for name,theorems in pins["modules"].items():
             src=build/name
@@ -43,7 +43,7 @@ def main():
                 axioms=tuple(sorted(x.strip() for x in match[1].split(",") if x.strip()))
                 assert axioms==tuple(sorted(pins["axioms"])),(theorem,axioms)
                 audit[theorem]=axioms
-    replay=json.loads(command(["python3",str(ROOT/"replay-predecessors.py")]))
+    replay=json.loads(command(["python3",str(ROOT/"replay.py")]))
     assert replay==pins["arithmetic"]
     print(json.dumps({"audited_theorems":len(audit),"arithmetic":replay},indent=2))
 

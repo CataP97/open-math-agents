@@ -25,7 +25,7 @@ linear coefficient is negative exactly when that prime is paid.
 
 For $X<(B+1)^2$, the parameter classes supplied by different primes
 $p>B$ are disjoint. Lean verifies their exact total size
-$\sum_{B<p\le X}\lfloor X/pfloor$ and the corresponding finite
+$\sum_{B<p\le X}\lfloor X/p\rfloor$ and the corresponding finite
 lower bound for any obstruction covering those classes.
 
 The proof is pointwise in the prime and the parameter. The asymptotic
