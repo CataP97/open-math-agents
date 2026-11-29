@@ -1,0 +1,10 @@
+{
+  "forms": 8,
+  "configurations": 7937,
+  "candidateLines": 954586,
+  "richLines": 6853,
+  "negativeDirection": 3436,
+  "positiveDirection": 3417,
+  "nonzeroOffset": 6508,
+  "mixedLevels": 3304
+}
