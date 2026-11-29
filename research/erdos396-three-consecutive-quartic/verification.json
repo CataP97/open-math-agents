@@ -1,0 +1,81 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredProblem": "Erdos396.erdos_396",
+  "scope": "Three consecutive quartic rows, a uniform moving-prime tail, and any fixed cutoff.",
+  "auditedTheorems": {
+    "Erdos396ConsecutiveQuartic.carry_cuts_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.carry_cuts_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.second_digit_supplies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.window_factorization_at_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.large_primes_pay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.concrete_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.endpoint_congruent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.seed_digits_pay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.low_parameter_residues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.residue_three_avoids": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.moving_interval_exception": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396ConsecutiveQuartic.cofinal_fixed_cutoff_carry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked 1200 parameters and 2500 high-prime cases across the three rows [787, 829, 884].\nVerified 70 prime comparisons across six CRT parameters and exact divisibility at 8177.",
+  "sha256": {
+    "KummerTools.lean": "2f25cee459ad7fb37669b52a48fe77fd07ac6ce5386403882b70822b41091d9b",
+    "ConsecutiveRows.lean": "940043ff2a5c4d0aeb3f703d85f302241ec0d64e10f96ab4d7457a7f752a5cc3",
+    "SeedWindow.lean": "dd657a0169b7a79fcdc616a601686f8a0231feddcad856152d0dd48d949295cb",
+    "FixedCutoff.lean": "3af320b55de938d3fb827b0b3d8de3388609c6015e5b9142b9d93e6565433bf4",
+    "README.md": "5f9e783a252f71fbbb37b8fbbcfcc51c8afcfa7c345646c5756e338bfb8bb629",
+    "replay.py": "42da6ff0ce81fbae5b267bf6eff0ba0404691e92249bcfb60d468c0fe101d9bc"
+  }
+}
