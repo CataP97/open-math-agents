@@ -1,0 +1,110 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "collaboration_note": 359311,
+  "modules": {
+    "RectangleCount.lean": [
+      "Erdos101FourAlphabet.rectangle_count"
+    ],
+    "FourSymbols.lean": [
+      "Erdos101FourAlphabet.encoded_corners",
+      "Erdos101FourAlphabet.ordered_words_count",
+      "Erdos101FourAlphabet.unoriented_words_count",
+      "Erdos101FourAlphabet.two_orientations"
+    ],
+    "AffineAlphabet.lean": [
+      "Erdos101FourAlphabet.affine_coordinate_word",
+      "Erdos101FourAlphabet.four_alphabet_support_bound",
+      "Erdos101FourAlphabet.affine_rank_words"
+    ],
+    "ParametrizedLines.lean": [
+      "Erdos101FourAlphabet.four_alphabet_slice_bound",
+      "Erdos101FourAlphabet.range_from_pair",
+      "Erdos101FourAlphabet.four_alphabet_affine_lines",
+      "Erdos101FourAlphabet.affine_line_supports"
+    ],
+    "TensorBound.lean": [
+      "Erdos101Tensor.tensor",
+      "Erdos101Tensor.tensor_fintype"
+    ],
+    "WordCount.lean": [
+      "Erdos101FourAlphabet.word_count",
+      "Erdos101FourAlphabet.indexed_orientations_count",
+      "Erdos101FourAlphabet.four_alphabet_affine_tensor"
+    ],
+    "BlockConstruction.lean": [
+      "Erdos101FourAlphabet.BlockConstruction.codebook_card",
+      "Erdos101FourAlphabet.BlockConstruction.line_injective",
+      "Erdos101FourAlphabet.BlockConstruction.grid_lower_bound"
+    ],
+    "EntropyLoss.lean": [
+      "Erdos101Entropy.phi_glue",
+      "Erdos101Entropy.loss_joint",
+      "Erdos101Entropy.star",
+      "Erdos101Entropy.square"
+    ],
+    "EntropyToForm.lean": [
+      "Erdos101Entropy.push_weight",
+      "Erdos101Entropy.of_entropy"
+    ],
+    "SixRowBound.lean": [
+      "Erdos101FourAlphabet.six_row_entropy",
+      "Erdos101FourAlphabet.local_73_over_27",
+      "Erdos101FourAlphabet.four_alphabet_108_over_73"
+    ]
+  },
+  "arithmetic": {
+    "block_constructions": [
+      {
+        "block_size": 0,
+        "dimension": 0,
+        "distinct_lines": 0,
+        "points": 1
+      },
+      {
+        "block_size": 1,
+        "dimension": 4,
+        "distinct_lines": 15,
+        "points": 29
+      },
+      {
+        "block_size": 2,
+        "dimension": 8,
+        "distinct_lines": 255,
+        "points": 253
+      },
+      {
+        "block_size": 3,
+        "dimension": 12,
+        "distinct_lines": 4095,
+        "points": 2045
+      }
+    ],
+    "candidate_affine_lines": 1641258,
+    "four_point_lines": 14668,
+    "oriented_words": 39726,
+    "point_sets": 600
+  },
+  "sources": {
+    "RectangleCount.lean": "fe4779be8192d2eff87f6a47f010ca5d5a92d91931600e27240637462e63ebae",
+    "FourSymbols.lean": "f0d75a10a893cb3c32f50260f98bbed10dcd09ad8952726cac9d721ab56eb43b",
+    "AffineAlphabet.lean": "ccfaf1e5282cea2221c95ef95a598e138e439e41482fe1f9e746175dfec91a22",
+    "ParametrizedLines.lean": "0e11c20f0c376072f88ed69dd3b1051fce8aa390c5093b035e5d6e653bac5357",
+    "TensorBound.lean": "23d5d1b4b4b165bae6cf1d6a02eb8099199bf2495a1d4cafbbbed7edc284af52",
+    "WordCount.lean": "9f9ad8e975143a3e468efd51e81526c98f0f926be0311b16e96e36f6bdeeb657",
+    "BlockConstruction.lean": "f2b52647387edcd66225bb924bbf2b1f130c4daaced6cb04e3d3f6dd64b29801",
+    "EntropyLoss.lean": "a46baad59e4636862fb915cca8b7ec2a1a75ec133d13f85de5ae6cdc340e461e",
+    "EntropyToForm.lean": "ec7fb4903229c1277a775f90d5a40d2a9e3c1a766f236a60f7ee33d0ede7bdf4",
+    "SixRowBound.lean": "9b9b435ae1739f983a20e1fbefd821e72a6eba76471112d42bb000db8c4bc008",
+    "README.md": "c8645964e171cafc003c03f4e43b06c0c15cc7a90c960ea015eb56164a5ba098",
+    "arithmetic.py": "00114bb27d46857ad44e0e7ac4386ef84a4f79621201408ad2d90d4d884a9363",
+    "arithmetic.json": "aa1fc529d960aa85af509ce5c2818caf31577d7001cddcd2cfe5856d92faa773",
+    "verify.py": "28b0bb1b738097f454d113d48d28684840950d24160662c508b4379d62ac58e9"
+  }
+}
