@@ -1,0 +1,81 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "prior_research_head": "7f721d6290c7cd45c0a679e6a58936e54bddd8e0",
+  "signed_taylor_board_note": 357227,
+  "arithmetic": {
+    "quadratic_windows": 77680,
+    "linear_signs": {
+      "negative": 35395,
+      "zero": 6890,
+      "positive": 35395
+    },
+    "polynomial_blocks": 5000,
+    "polynomial_cuts": 86802,
+    "sparse_blocks": 2510,
+    "prime_count_cases": 180
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "PowerShift.lean": [
+      "Erdos396PowerShift.carry_add",
+      "Erdos396PowerShift.central_valuation",
+      "Erdos396PowerShift.valuation_add"
+    ],
+    "WindowDemand.lean": [
+      "Erdos396PowerShift.valuation_at_distance",
+      "Erdos396PowerShift.window_demand",
+      "Erdos396PowerShift.pay_window_prime"
+    ],
+    "SignedCarry.lean": [
+      "Erdos396SignedCarry.one_cut",
+      "Erdos396SignedCarry.valuation_eq_negative_cuts"
+    ],
+    "PolynomialCut.lean": [
+      "Erdos396SignedCarry.leading_coefficient_sign",
+      "Erdos396SignedCarry.polynomial_cut"
+    ],
+    "PolynomialSupply.lean": [
+      "Erdos396SignedCarry.polynomial_supply"
+    ],
+    "PolynomialDemand.lean": [
+      "Erdos396SignedCarry.polynomial_anchor",
+      "Erdos396SignedCarry.polynomial_prime_paid"
+    ],
+    "PolynomialObstruction.lean": [
+      "Erdos396SignedCarry.highest_nonzero_sign",
+      "Erdos396SignedCarry.polynomial_obstructed"
+    ],
+    "QuadraticBlock.lean": [
+      "Erdos396SignedCarry.quadratic_valuation"
+    ],
+    "QuadraticDemand.lean": [
+      "Erdos396SignedCarry.quadratic_anchor",
+      "Erdos396SignedCarry.quadratic_prime_paid"
+    ],
+    "PrimeParameterCount.lean": [
+      "Erdos396SignedCarry.large_factor_count",
+      "Erdos396SignedCarry.large_factor_obstruction_bound"
+    ]
+  },
+  "sources": {
+    "PolynomialCut.lean": "8cbcf641d6a28f3685e4f10381cd73d02709effad86137af2ed25a2d598fe647",
+    "PolynomialDemand.lean": "e09b09a796ed548e2f245d7b6f07cbf3f119478c07277e17a92b626519b04846",
+    "PolynomialObstruction.lean": "37f826f30dfef8978580e54c7e213110a20cd2ae84f8097e7365796497efa9b1",
+    "PolynomialSupply.lean": "c7d0179992df449f3c5e63f5965e79fbbec6e739b6950f054c65ddd9d9105047",
+    "PowerShift.lean": "f61d4b26189a2893e6f939233d93ac13175c7484cfa784ef8a7b2b63d52786b5",
+    "PrimeParameterCount.lean": "82a17eb6f30060fde7b7da1b01732e4bdec5a0460417f815b166fd2edca06b8f",
+    "QuadraticBlock.lean": "fd17c96846d08e45143f693b74456ce965c275862f50b07c55957639d683a9ca",
+    "QuadraticDemand.lean": "0d1b62f1c498af1f92633007fef34b67382da611332cc0952ac2cae3935598b8",
+    "README.md": "1086e6a1ecee0c15e96157593b9bbf93c93cfb062c7f35a3af16040c8f7612c3",
+    "SignedCarry.lean": "e0ab521ad6c9091312db2ec1fe83d1cc605f7eda90919bd446933a460e4033ba",
+    "WindowDemand.lean": "1f5d87ce77e43c41fd9a7af2e899d9be38649840e17bc96923860d0f71124736",
+    "replay.py": "52066146f8008b46a2721f122b51207ef5a4b62a975308e90a846e31c4845247",
+    "verify.py": "5475e205f4d9ad6dd73d251c8343896d9dde5281c148afa057c97fc72897ab80"
+  }
+}
