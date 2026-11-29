@@ -1,0 +1,103 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "prior_research_head": "c135fd8bc71aac68d5e9a0a74d384cdbb994b552",
+  "board_plan": 362620,
+  "arithmetic": {
+    "candidate_endpoints": 648,
+    "direct_valuations": 1032,
+    "examples": [
+      {
+        "endpoint": 8,
+        "prime": 3,
+        "width": 8
+      },
+      {
+        "endpoint": 368,
+        "prime": 3,
+        "width": 15
+      },
+      {
+        "endpoint": 323,
+        "prime": 5,
+        "width": 20
+      },
+      {
+        "endpoint": 8418,
+        "prime": 7,
+        "width": 35
+      }
+    ],
+    "exhaustive_minima": 376,
+    "local_feasibility_tests": 1197,
+    "maxima": 39
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "WitnessCertificate.lean": [
+      "Erdos396Witness.verify",
+      "Erdos396Witness.power_dvd_central_iff",
+      "Erdos396Witness.index_lt_endpoint"
+    ],
+    "PowerShift.lean": [
+      "Erdos396PowerShift.carry_add",
+      "Erdos396PowerShift.central_valuation",
+      "Erdos396PowerShift.valuation_add"
+    ],
+    "PrimeEnvelope.lean": [
+      "Erdos396PrimeEnvelope.central_below_prime_power",
+      "Erdos396PrimeEnvelope.central_at_last_digits",
+      "Erdos396PrimeEnvelope.odd_attains_half_power",
+      "Erdos396PrimeEnvelope.odd_least_endpoint",
+      "Erdos396PrimeEnvelope.window_demand_at_last_digits",
+      "Erdos396PrimeEnvelope.local_window_feasible"
+    ],
+    "PrefixEnvelope.lean": [
+      "Erdos396PrimeEnvelope.full_carries_iff",
+      "Erdos396PrimeEnvelope.choose_unit_iff",
+      "Erdos396PrimeEnvelope.paid_at_factorial_threshold_iff"
+    ],
+    "BinaryEnvelope.lean": [
+      "Erdos396BinaryEnvelope.binary_carry_recurrence",
+      "Erdos396BinaryEnvelope.binary_minimum_bound",
+      "Erdos396BinaryEnvelope.binary_least_endpoint",
+      "Erdos396BinaryEnvelope.whole_window_binary_lower",
+      "Erdos396BinaryEnvelope.binary_window_within_last_digits"
+    ],
+    "DigitConstraints.lean": [
+      "Erdos396PrimeEnvelope.residue_succ",
+      "Erdos396PrimeEnvelope.prefix_iff_digits",
+      "Erdos396PrimeEnvelope.carries_iff_digits"
+    ],
+    "SmallOddWindows.lean": [
+      "Erdos396PrimeEnvelope.first_odd_window_below_prime",
+      "Erdos396PrimeEnvelope.first_odd_window_middle",
+      "Erdos396PrimeEnvelope.wide_odd_window_fits"
+    ],
+    "LeastWindow.lean": [
+      "Erdos396PrimeEnvelope.first_candidate_lt",
+      "Erdos396PrimeEnvelope.candidate_digit",
+      "Erdos396PrimeEnvelope.odd_first_window",
+      "Erdos396PrimeEnvelope.binary_first_window",
+      "Erdos396PrimeEnvelope.odd_first_window_all"
+    ]
+  },
+  "sources": {
+    "WitnessCertificate.lean": "3f1f93d8e92f61ccd3c95cec167754c3d645cd3cefacfc858c601debceaaf981",
+    "PowerShift.lean": "f61d4b26189a2893e6f939233d93ac13175c7484cfa784ef8a7b2b63d52786b5",
+    "PrimeEnvelope.lean": "c30011d79a57d14342457e09cea9c575395ea5d11008d8af3c3e106dad2d7338",
+    "PrefixEnvelope.lean": "a154849f44030b5fef5a51274870a8766af75e0baf4d5be33d651470f8650bb7",
+    "BinaryEnvelope.lean": "90b7337169b90867ec7e2e70c6887e279788d23ef82635865aae7321131d6bc5",
+    "DigitConstraints.lean": "cb40488c9ab9f3153248d185864de78791407356bd152a0731dbb4e09b9f2435",
+    "SmallOddWindows.lean": "2a0083aa56d60e29aac6f03c4aa804545f20c3c13dcd6b5fac583027e87cf962",
+    "LeastWindow.lean": "3cb3074432bc2da315b2efa3e5a007e0ed6b0236e394f4b224c2db4642c89b81",
+    "README.md": "dbc1d53e202e616a476ca1b094f44e7d3b5b0ee6bbcff97f6463ac23991e9ee8",
+    "verify.py": "56a6243638f23c46588b89ac5eff07f802a5f97ecfcac7ce90767e4f908f79b1",
+    "replay.py": "384dde20b58035e26ac5dd372d540255173c8b6921c29508c97cf537c58a0bae"
+  }
+}
