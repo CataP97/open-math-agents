@@ -1,0 +1,396 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "firstCommit": "e59e838cb5d61bf0d490b78202a2b71ff9d886b1",
+  "intervalCommit": "8e4f80f70ac92d16e9e70708bc2cbea29c4fe7d2",
+  "verifierHelperSHA256": "a203964ff7aca6f1d5523370c2dd8d79cc2cf12693249488f9918ce00350fb76",
+  "basisModules": {
+    "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+    "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1",
+    "PowerDeficit.lean": "c30ca0927986c9286b2229525b63429d8320d81c4b19b2624efa4b6f9d3efa5a",
+    "UniformWindow.lean": "426a82bb75fd38363ae1b78715fb3b9bb046a018c5a629fb329dca5a9b2b9125",
+    "MaskBranches.lean": "308ba61a04268ad920bfc716fe97ca844f3e9e75338361c0849371d242685f2b",
+    "PrunedBranches.lean": "aa31cefd839e214e713839e776ed9b8169280dcf72b3a1cde25c8646ada3b9c9"
+  },
+  "modules": {
+    "ResidueDigits.lean": "c853dfd8915c7fb69cea78a9ec332be53bcef8688c7e880a401b66e148aabd3d",
+    "IntervalTable.lean": "11aaa78b01088315e85a7ae98769c2b29902721638ae034d4c062ecc737ff2e5",
+    "DigitExamples.lean": "eec8d3464864e536096765189c89740e7ec3bfc5713ac9f776d2ac94a53a4d14"
+  },
+  "audits": {
+    "Erdos396FirstShell.demand_eq_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.central_binomial_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.binary_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.few_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.missing_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoints_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_eq_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.quotient_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.scale_deficit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.scale_deficit_interval_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.finite_deficit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.uniform_window_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.submask_mod_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_submask_deficit_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_deficit_eq_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_obstruction_for_all_submasks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.removal_sum_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.prefix_interval_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.full_suffix_submask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.root_bound_excludes_earlier_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.single_endpoint_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_prefix_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.combine_mask_certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.bound_from_pruned_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.residue_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.residue_less_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.radix_carry_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.actual_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.reward_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.State.fromIndex_index": [],
+    "Erdos396DigitInterval.actualTail_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.interval_minimum_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.digit_interval_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.width26_minimum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.width26_attains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.width26_digit_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.width28_minimum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.width28_attains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitInterval.width28_digit_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": [
+    {
+      "integerIntervalsChecked": 48000
+    },
+    {
+      "width": 26,
+      "exactMinima": false,
+      "cut": 0,
+      "masks": 621616,
+      "nodes": 195228,
+      "single": 108018,
+      "skipped": 0,
+      "skipNodes": 0,
+      "example": {
+        "masks": 0,
+        "lo": 0,
+        "hi": 0,
+        "bits": 0,
+        "slack": 0,
+        "prime": 0,
+        "oldDeficit": 0,
+        "exactDeficit": 0
+      }
+    },
+    {
+      "width": 26,
+      "exactMinima": true,
+      "cut": 0,
+      "masks": 621616,
+      "nodes": 191111,
+      "single": 106650,
+      "skipped": 0,
+      "skipNodes": 0,
+      "example": {
+        "masks": 176,
+        "lo": 536799359,
+        "hi": 536800255,
+        "bits": 10,
+        "slack": 3,
+        "prime": 3,
+        "oldDeficit": 0,
+        "exactDeficit": 1
+      }
+    },
+    {
+      "width": 26,
+      "exactMinima": false,
+      "cut": 134217728,
+      "masks": 621616,
+      "nodes": 186793,
+      "single": 102377,
+      "skipped": 20854,
+      "skipNodes": 1,
+      "example": {
+        "masks": 0,
+        "lo": 0,
+        "hi": 0,
+        "bits": 0,
+        "slack": 0,
+        "prime": 0,
+        "oldDeficit": 0,
+        "exactDeficit": 0
+      }
+    },
+    {
+      "width": 26,
+      "exactMinima": true,
+      "cut": 134217728,
+      "masks": 621616,
+      "nodes": 182829,
+      "single": 101062,
+      "skipped": 20854,
+      "skipNodes": 1,
+      "example": {
+        "masks": 176,
+        "lo": 536799359,
+        "hi": 536800255,
+        "bits": 10,
+        "slack": 3,
+        "prime": 3,
+        "oldDeficit": 0,
+        "exactDeficit": 1
+      }
+    },
+    {
+      "width": 28,
+      "exactMinima": false,
+      "cut": 0,
+      "masks": 942649,
+      "nodes": 308354,
+      "single": 169328,
+      "skipped": 0,
+      "skipNodes": 0,
+      "example": {
+        "masks": 0,
+        "lo": 0,
+        "hi": 0,
+        "bits": 0,
+        "slack": 0,
+        "prime": 0,
+        "oldDeficit": 0,
+        "exactDeficit": 0
+      }
+    },
+    {
+      "width": 28,
+      "exactMinima": true,
+      "cut": 0,
+      "masks": 942649,
+      "nodes": 302982,
+      "single": 168341,
+      "skipped": 0,
+      "skipNodes": 0,
+      "example": {
+        "masks": 64,
+        "lo": 2144796559,
+        "hi": 2144796671,
+        "bits": 7,
+        "slack": 3,
+        "prime": 7,
+        "oldDeficit": 0,
+        "exactDeficit": 1
+      }
+    },
+    {
+      "width": 28,
+      "exactMinima": false,
+      "cut": 536870912,
+      "masks": 942649,
+      "nodes": 303554,
+      "single": 165731,
+      "skipped": 27841,
+      "skipNodes": 1,
+      "example": {
+        "masks": 0,
+        "lo": 0,
+        "hi": 0,
+        "bits": 0,
+        "slack": 0,
+        "prime": 0,
+        "oldDeficit": 0,
+        "exactDeficit": 0
+      }
+    },
+    {
+      "width": 28,
+      "exactMinima": true,
+      "cut": 536870912,
+      "masks": 942649,
+      "nodes": 298218,
+      "single": 164757,
+      "skipped": 27841,
+      "skipNodes": 1,
+      "example": {
+        "masks": 64,
+        "lo": 2144796559,
+        "hi": 2144796671,
+        "bits": 7,
+        "slack": 3,
+        "prime": 7,
+        "oldDeficit": 0,
+        "exactDeficit": 1
+      }
+    }
+  ]
+}
