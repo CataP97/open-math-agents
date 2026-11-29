@@ -1,0 +1,133 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R3.H2.R1.H1",
+  "registeredParentCommit": "826ed8685aa8ed3f14dba253852e93eff342af74",
+  "registeredParentSourceSha256": "836d579c4c76dfd9ecd9b9f741e0bbf01d8eacea1ef36f82ad086194ed9616fd",
+  "companionCommit": "dabd2e6d243a559f4e1fa56f90cf768dfd0e9639",
+  "companionGitBlobs": {
+    "Erdos1052Pocklington.lean": "3da106b9d93c65a6200780a6ae5a445e29c6ed3b",
+    "Erdos1052SeedAmplification.lean": "130ebeebb1c1e117f192ac88be7f169fd71a62ca"
+  },
+  "scope": "Mutual supply, exact seed valuations, and a layer cap in the Fermat-six branch.",
+  "auditedTheorems": {
+    "Erdos1052FermatSix.primeP": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.primeQ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.order_P_mod_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.order_Q_mod_P": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.P_half_neg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.Q_half_neg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.P_forbidden_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.Q_forbidden_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.Q_in_P_successor_forces_14081": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.P_in_Q_successor_forces_10753": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.seed_forbidden_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.other_residue_two_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.no_cross_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.bilateral_seed_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.large_binary_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.repeat_in_binary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.exponent_Q_valuation_le_51": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.Q_degree_obstructions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.registered_constraints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.excludes_by_residue_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSix.additional_mass_exclusions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Scanned 2320 excluded odd primes, with exactly five relevant binary order witnesses.\nScanned 3709 residue-two primes, including five additional binary witnesses.\nBoth cross orders, both forced forbidden primes, the rational cap, and surviving degrees 8, 24, 32 verified.",
+  "sha256": {
+    "FermatSixOrders.lean": "e8f1faffd437286e0926abe6e901c28bf9381ee62fb16bb7c7704528bb527f60",
+    "CrossExclusion.lean": "ce5b70c6e950185af0cabe6e8565afb6837b7d3a27756e0fab978a3538707fe4",
+    "FermatSixBalance.lean": "acaa163a47c8f71a8f69f1dec83f23c8bd40bfef81f19dc83a63975996475d46",
+    "LayerCap.lean": "c30b6f5f3c22ef345f3be906dba18e8072c62bf81bfed56cf449e1a24ff2ce68",
+    "RegisteredFermatSix.lean": "58cd479047bb3e9a5604d67b2f285e61393cb208bc3b33e9aec0fe239a3394a8",
+    "ResidueMass.lean": "871eba444f2f3d70d4cd3d360a480245a3f9cd1e50f2e21847c713c02716ed5e",
+    "README.md": "7bda5a11199a2f3e5991b44684fbaec31e9bbc908f7ef45238eca925a29d3419",
+    "replay.py": "10266778ba7d8920a67f398c927cd4ee99cb2bc32a526c567bd7a927eda7f74b",
+    "build-certificate.py": "1015c2ce44739fe91b2bbd5b3866fa577472efa9c761a987d2d872ff30b83ffd"
+  }
+}
