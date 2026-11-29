@@ -1,0 +1,119 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "589c26474ec172433a81c8f7f6960367dbb27c65",
+  "basisRebuilt": false,
+  "basisModules": {
+    "R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "R_Erdos1052_erdos_1052_R1_H2_R1": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef"
+  },
+  "modules": {
+    "Erdos1052PocklingtonPow.lean": "c986109be74e03d577eda7981bbb300702d4f273315ef93b546bd43a589d861b",
+    "LargePrimes.lean": "693142cdd361273a4603271f66408999d936f4fee9caf0fc0745a6983d068583",
+    "Exclude409.lean": "a62880f7d9243035c0253ed7479be9d4abb97204b86d76b435c2775bfe78e907",
+    "OtherClasses.lean": "b58053492b55783813bfa59fed8dd3ad2738bf6686f1dc5c6153079c94109d16"
+  },
+  "audits": {
+    "Erdos1052Pocklington.prime_of_large_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.prime_from_partial_factor_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.unit_of_coprime_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.pow_eq_of_modularPow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_2215559895519021440219": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_15693914088789197333748406063": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_62775656355156789334993624253": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_18791937710720575305760721588966789412396307": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_32873221": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_369054083513": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_424255915796187428893811": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_22165207135937": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_20390349929234344504446761": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_3803909572078746837295094051706948091": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.collision409": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.unitary_exponent_avoids_409": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.collides_with_sixty_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.avoids_269_and_353": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "classes": [
+      269,
+      353,
+      409
+    ],
+    "largePrimeCertificates": 10,
+    "oddMultipleChecks": 800
+  }
+}
