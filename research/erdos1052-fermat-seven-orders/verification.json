@@ -1,0 +1,134 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R3.H2.R1.H3",
+  "registeredParentCommit": "826ed8685aa8ed3f14dba253852e93eff342af74",
+  "registeredParentSourceSha256": "836d579c4c76dfd9ecd9b9f741e0bbf01d8eacea1ef36f82ad086194ed9616fd",
+  "dependencies": {
+    "fermatKernelCommit": "dabd2e6d243a559f4e1fa56f90cf768dfd0e9639",
+    "FermatPrimes.lean": "e5f933da4877f55ab58915587cdfb3e81463598c",
+    "Erdos1052Pocklington.lean": "3da106b9d93c65a6200780a6ae5a445e29c6ed3b",
+    "Erdos1052SeedAmplification.lean": "130ebeebb1c1e117f192ac88be7f169fd71a62ca",
+    "sixStratumCommit": "1cce961058e398868a055bb372ee34198955b2c2",
+    "CrossExclusion.lean": "b24ef76921f967b945005d3e57bea81817f654ab",
+    "FermatSixBalance.lean": "1031804df9aa3a71b19f18f1b343736e9bf9b821",
+    "uniqueSupplierCommit": "1937a0e6f8d6a88446a65db0c42111354d568ebf",
+    "SimpleSources.lean": "320eee4f24850f36b7292a04da34d1840dc69455"
+  },
+  "scope": "Full cross-orders, a directional valuation ledger, and explicit modular exclusions.",
+  "auditedTheorems": {
+    "Erdos1052FermatSeven.order_P_mod_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.order_Q_mod_P": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.P_into_Q_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.Q_into_P_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.P_into_Q_forces_15361": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.simple_below_cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.unavailable_residue_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.seed_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.fermat_seven_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.no_P_supplies_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.P_exponent_holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.Q_exponent_holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.binary_index_holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.binary_valuations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.FermatSevenLedger.0.Erdos1052FermatSeven.Q_half_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.reverse_cross_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.directional_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.reverse_intake_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatSeven.later_binary_half_periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": [
+    "7 full-order witnesses and 1728 odd-multiple checks.",
+    "18 independent prime-power lifting checks, including P and P squared multiples.",
+    "Complete low-prime scan finds minimal binary periods at levels 7, 8 and 10.",
+    "Reverse transfer first occurs at exponent 29824794563748608."
+  ],
+  "sha256": {
+    "FermatSevenOrders.lean": "66e5aa3b7f995f87c9f035c48d17dc3de4bf2584c7b889340c754a5f6dbb6d61",
+    "RegisteredBranch.lean": "b8f8884b95989b97079c6c1aa4b21de26bbc3f8c81bd4f905f37eb7ab155d8f2",
+    "FermatSevenHoles.lean": "24fb4e30125aabb1bf10588737cf7cb7d05efe55a53b62c0f263bfb0ad6a8dc5",
+    "FermatSevenLedger.lean": "6a513832053e6de333007f4ffd08191036d416a11d0cb69c55f1fabe1697fb56",
+    "LaterBinaryHoles.lean": "0d224d655b905cb6a2d33494a604bf6243a52856a5c54271514db3a728d24412",
+    "README.md": "6a0449d4c33fb3e3ecb00133de55883aab325c47ee155371b88d02f273b50512",
+    "build-orders.py": "8088db32d28d318c30e1e2b98f63c10ba72d344bb54e21359d9b18632add4d3f",
+    "replay.py": "65ce4105ab0bbf576572d233094abdfc1d8a626ba2474db4a88ee27d8a67f53c",
+    "verify.py": "1bfcadc991dc87667710787fb17d7e68628091fa9c7dff338e045d07a7ba0a99"
+  }
+}
