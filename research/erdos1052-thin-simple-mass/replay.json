@@ -1,0 +1,46 @@
+{
+  "uniformDepth23": {
+    "first": 19423,
+    "secondRange": [
+      49468,
+      49765
+    ]
+  },
+  "smallerFixedDepths": {
+    "16": {
+      "lower": 201762,
+      "upper": 201827,
+      "survivors": []
+    },
+    "17": {
+      "lower": 79456,
+      "upper": 79465,
+      "survivors": []
+    },
+    "18": {
+      "lower": 60974,
+      "upper": 60979,
+      "survivors": []
+    },
+    "19": {
+      "lower": 54622,
+      "upper": 54626,
+      "survivors": []
+    },
+    "20": {
+      "lower": 51918,
+      "upper": 51921,
+      "survivors": []
+    },
+    "21": {
+      "lower": 50663,
+      "upper": 50666,
+      "survivors": []
+    },
+    "22": {
+      "lower": 50059,
+      "upper": 50062,
+      "survivors": []
+    }
+  }
+}

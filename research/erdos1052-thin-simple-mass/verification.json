@@ -1,0 +1,320 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "windowCommit": "01d3aa7d001deb22ef70ee565ae5067b70f4f45e",
+  "massCommit": "1c605394ccabc35b48a44a15967bf6a9e6afd615",
+  "registeredRootSHA256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+  "supportCommit": "7641104cb02102d440b07af4a742e85d4392aad6",
+  "supportManifestSHA256": "2bb092279d3cf49dfb766236cd4c89954b3ed14d6de0a1602661e27a4883ac47",
+  "replaySHA256": "f69199ea1e655c9987a951a10f13a6d615518a3efd1bcaef6f9103ea9a78387e",
+  "basisModules": {
+    "ProductIndices.lean": "62e896c6eb3f2a670926d45e7058a3f8cb6715cef93664bd95ab85bfc7d07a6b",
+    "SquarefreeIndices.lean": "727c7511766fc15871bc2259b2e07bebf6497e62e2c15d1f05494de3c954a9fa",
+    "BranchSupport.lean": "cc8d0fe2fcd6b36aefe7e69434ba582989e9f09832093035bb0a5f4b905e3039",
+    "SuccessorResidue.lean": "bbaf74fe45cb9d610c88fad88013fd0a66a6a8a608a4c5bea79448c54bf6404c",
+    "BinaryOrder.lean": "1fb1524823a89d0f11643cbf0aaca87c29a5157067beefa3f7036490cc4f2167",
+    "ProgressionProduct.lean": "853a8a2a6b1a398db60de5dfad95c229d2f9448e50170f2d79d472ff2a19d63c",
+    "SeedMass.lean": "6cf3734fd4a9afbaf4611ec532a9e0927e9e06528eb99258d865241c0ea9c698",
+    "RegisteredMass.lean": "d21f765a8e37259d336198b4c58e39d58bf34ce5a7484e60414cdbfd4cb6d69e",
+    "DenominatorGap.lean": "792c95ddb7b34e8a11aeff68c6982975ae80a59ca650313ac92ba1e889bd6f67",
+    "UnitaryGap.lean": "93102b258af617a2f5b0f4ede6ba4cb4627b30e97de34aba3a8b56072c7bc664",
+    "ReservedSuccessors.lean": "56d8819acd52dc0c18aebe088734d585f602e71ff35b3c65367616b11463a53a",
+    "WindowSupport.lean": "efdcedfff5a7d006c2e7e866f5a6cf58ef8ca7144c93e67d57c24bdef4dd50b0",
+    "ReciprocalBudget.lean": "c382d12dc74dfdb88c7af493ef5bb19a4206cf9a08dd4766231da3f340028190"
+  },
+  "modules": {
+    "RepeatedMass.lean": "45f202d66d58bef7dfe22cf35b6ebd7ec678a00021034f3b978c6b183d8dcde6",
+    "AdditionalMass.lean": "f0285ee730771e5c85f44d6675e77c4f568532be56aa396247ea9163c6c3cbbf",
+    "SimpleSuccessors.lean": "3fec40da4a6ab055bfbae7ce314aa148e1d7055819d243224a27c289faeb2e70",
+    "SmallWindows.lean": "e8a51ba1a399017edb8d02bf7a61ceb9a394ac9565a7c86e9ecb8ebb9fc02d9b",
+    "AtLeastThree.lean": "a5f7d74e678525e872827aef0828998b9c2faa7734f1b2e0e5edb896ecb1a8db"
+  },
+  "audits": {
+    "Erdos1052WindowResidue.linear_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.shallow_index_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.shifted_product_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.product_mod_quadratic": [
+      "propext"
+    ],
+    "Erdos1052WindowResidue.index_sum_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.product_expansion": [
+      "propext"
+    ],
+    "Erdos1052WindowResidue.linear_indices_sum_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.product_prime_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_shallow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.squarefree_window_factor_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.exists_large_window_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.large_prime_in_registered_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.unitary_window_count_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.mandatory_odd_divisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.successor_indices_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.window_successor_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.high_depth_successor_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowResidue.high_depth_successors_are_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.binary_seed_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.advanced_seed_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.extra_two_of_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.progression_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.fermat_divides_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.repeated_quotient_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.repeated_quotient_modulus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.marked_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.registered_gcd_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.gcd_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.binary_cutoff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.denominator_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.combined_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.outside_denominator_grows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.component_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.unitary_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.window_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.low_layer_divides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.squarefree_side_coprime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.half_shift_odd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.two_batches_divide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.two_generations_product_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.successor_disjoint_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.window_and_successors_divide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.reciprocal_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.extra_primepower_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.mandatory_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052WindowSupport.extra_small_simple_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.scaled_product_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.repeated_mass_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.additional_simple_facts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.additional_simple_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.odd_successor_half_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.additional_simple_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.power_times_odd_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.first_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.no_second_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThinSimpleMass.three_additional_simple_primes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "dependencyEvidence": "Reused the verified pinned basis and compiled all new sources against it."
+}
