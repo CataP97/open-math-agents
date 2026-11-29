@@ -1,0 +1,628 @@
+{
+  "17": [
+    {
+      "exponent": 12,
+      "roots": [
+        241
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            241,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 20,
+      "roots": [
+        61681
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            61681,
+            30841,
+            2203,
+            29,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 44,
+      "roots": [
+        353
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            353,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 52,
+      "roots": [
+        858001
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            858001,
+            337,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 68,
+      "roots": [
+        354689
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            354689,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 124,
+      "roots": [
+        290657
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            290657,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 196,
+      "roots": [
+        7057,
+        273617,
+        1007441
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            7057,
+            3529,
+            353,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 236,
+      "roots": [
+        1889,
+        11329,
+        84961
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            1889,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 244,
+      "roots": [
+        977
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            977,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 316,
+      "roots": [
+        504337,
+        994769
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            504337,
+            252169,
+            167,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 332,
+      "roots": [
+        11953
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            11953,
+            43,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 412,
+      "roots": [
+        454849,
+        667441
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            454849,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 436,
+      "roots": [
+        598193
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            598193,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 452,
+      "roots": [
+        9041
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            9041,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "257": [
+    {
+      "exponent": 24,
+      "roots": [
+        97,
+        673
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            97,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 88,
+      "roots": [
+        229153
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            229153,
+            114577,
+            971,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 136,
+      "roots": [
+        383521
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            383521,
+            113,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 152,
+      "roots": [
+        27361
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            27361,
+            13681,
+            6841,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 200,
+      "roots": [
+        1601,
+        25601
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            1601,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 232,
+      "roots": [
+        929,
+        5569,
+        8353
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            929,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 248,
+      "roots": [
+        8929
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            2,
+            8929,
+            5
+          ],
+          [
+            2,
+            8929,
+            19,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 344,
+      "roots": [
+        4129
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            4129,
+            59,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 424,
+      "roots": [
+        1697
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            1697,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 520,
+      "roots": [
+        2081
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            2081,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 712,
+      "roots": [
+        290497
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            2,
+            290497,
+            11173,
+            37,
+            19
+          ],
+          [
+            2,
+            290497,
+            11173,
+            151,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 776,
+      "roots": [
+        782209
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            782209,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 808,
+      "roots": [
+        203617
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            203617,
+            1669,
+            167,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 824,
+      "roots": [
+        19777,
+        88993
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            19777,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 856,
+      "roots": [
+        1489441
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            1489441,
+            744721,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 904,
+      "roots": [
+        3617,
+        65089
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            2,
+            3617,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "exponent": 920,
+      "roots": [
+        18401
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            18401,
+            3
+          ]
+        ]
+      }
+    }
+  ]
+}

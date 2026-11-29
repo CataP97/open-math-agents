@@ -1,0 +1,603 @@
+{
+  "17": [
+    {
+      "level": 1,
+      "roots": [
+        5,
+        29
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            17,
+            29,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "roots": [
+        41761
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            17,
+            41761,
+            19,
+            5
+          ],
+          [
+            17,
+            41761,
+            157,
+            79,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "roots": [
+        18913,
+        184417
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            17,
+            18913,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "roots": [
+        257,
+        1801601
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            17,
+            257,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "roots": [
+        1409,
+        165569
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            17,
+            1409,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 6,
+      "roots": [
+        769,
+        138497
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            17,
+            769,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 7,
+      "roots": [
+        3329,
+        544513
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            17,
+            3329,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 8,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 9,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 10,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 11,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 12,
+      "roots": [
+        4169729
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            17,
+            4169729,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 13,
+      "roots": [
+        65537,
+        22265857
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            17,
+            65537,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 14,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 15,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 16,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 17,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 18,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 19,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 20,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 21,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 22,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 23,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 24,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 25,
+      "roots": [],
+      "certificate": null
+    }
+  ],
+  "257": [
+    {
+      "level": 1,
+      "roots": [
+        5,
+        1321
+      ],
+      "certificate": {
+        "kind": "root-square",
+        "paths": [
+          [
+            257,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "roots": [
+        17
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            257,
+            17,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "roots": [
+        193,
+        1601,
+        12097,
+        15377,
+        165553
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            257,
+            193,
+            97,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "roots": [
+        97,
+        5857,
+        25409
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            257,
+            97,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "roots": [
+        65537,
+        80897,
+        298049
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            257,
+            65537,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 6,
+      "roots": [
+        769
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            769,
+            11,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 7,
+      "roots": [
+        7681,
+        19978241
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            7681,
+            23,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 8,
+      "roots": [
+        25601
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            25601,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 9,
+      "roots": [
+        40961
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            40961,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 10,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 11,
+      "roots": [
+        114689,
+        417793
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            114689,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 12,
+      "roots": [
+        319489
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            319489,
+            743,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 13,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 14,
+      "roots": [
+        163841
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            163841,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 15,
+      "roots": [
+        11272193
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            257,
+            11272193,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 16,
+      "roots": [
+        786433
+      ],
+      "certificate": {
+        "kind": "square",
+        "paths": [
+          [
+            257,
+            786433,
+            35747,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 17,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 18,
+      "roots": [
+        26214401
+      ],
+      "certificate": {
+        "kind": "collision",
+        "paths": [
+          [
+            5,
+            3
+          ],
+          [
+            257,
+            26214401,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "level": 19,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 20,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 21,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 22,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 23,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 24,
+      "roots": [],
+      "certificate": null
+    },
+    {
+      "level": 25,
+      "roots": [],
+      "certificate": null
+    }
+  ]
+}
