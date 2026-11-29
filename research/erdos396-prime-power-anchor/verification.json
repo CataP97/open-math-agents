@@ -1,0 +1,127 @@
+{
+  "arithmetic": {
+    "cases": 4447,
+    "example": {
+      "anchor": 12,
+      "anchor_carries": 2,
+      "endpoint": 13,
+      "prime": 2,
+      "shift_carries": 1,
+      "window": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "window_demand": 3
+    },
+    "positive_shift_carries": 2837,
+    "shared_prime_cases": 2996
+  },
+  "crt": {
+    "classes": 8,
+    "distinct_obstructions": 13626,
+    "endpoints": 16384,
+    "lucas_certificates": 36338,
+    "maximum_endpoint": 15853575134864736239,
+    "minimum_endpoint": 194385143136239,
+    "prime_cube_above_binomial_argument": 11882,
+    "prime_square_above_binomial_argument": 9526,
+    "single_copy": 16217,
+    "trial_bound": 3015
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "AnchorCertificate.lean": "e8251bc09398ad213ff7ddbd44a40029810c561ac2b00f1c925be83d13c0dba1",
+    "CRTExample.lean": "3ddbe4f42f41fab443ff1a7a74eb3b46dea53ca562f1592ce688e3c06f29b1be",
+    "PowerShift.lean": "f61d4b26189a2893e6f939233d93ac13175c7484cfa784ef8a7b2b63d52786b5",
+    "README.md": "69b6ac298e46c3f4359f0259dc0b5c869c86d84342628666808f468d93f1d4dd",
+    "ResidueCertificate.lean": "cc60f4548aa7fdb097ecd41754c18f45b958de097a3d75ae7eb869967eca4c5c",
+    "WindowDemand.lean": "1f5d87ce77e43c41fd9a7af2e899d9be38649840e17bc96923860d0f71124736",
+    "WitnessCertificate.lean": "3f1f93d8e92f61ccd3c95cec167754c3d645cd3cefacfc858c601debceaaf981",
+    "check_crt.py": "3c7b871dc0e42080273a2f9246bd65796f44e0c1eaa7da788ef4ef6024e8205e",
+    "crt-scan.json.gz": "ba459b8f1cfed4c78b8723676afc6bc8ee255377ae65d4bf38513e4eb0e97120",
+    "crt_search.py": "382adae20dc973710710e06761decf39ae66513627115b63a7252b02a82f372c",
+    "factor_tools.py": "c8789337de5fadacac850ce64c8e3bc926cfd2af95d35f272d7c6d51d2d83d92",
+    "replay.py": "de50762cdde4ed1c66fc1d4120967104a00b58ea04e3fc4aaa68229d3a3d9509",
+    "verify.py": "b1be984fde286611db92c7baf49ee21816c4b5cf51d2a630a36e7e8572b8e3f7"
+  },
+  "theorems": {
+    "Erdos396PowerShift.carry_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.central_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.certificate_of_anchors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.first_crt_class": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.high_carries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.pay_window_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.prime_paid_by_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.shared_two_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.valuation_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.valuation_anchor_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.valuation_at_distance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PowerShift.window_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Witness.index_lt_endpoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Witness.power_dvd_central_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Witness.verify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
