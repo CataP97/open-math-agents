@@ -1,0 +1,50 @@
+{
+  "arithmetic": {
+    "distinct omission configurations": 12474,
+    "exhaustive optimal transversals": 152,
+    "ordered column configurations": 11921,
+    "prime lengths": 11,
+    "prime-boundary progressions": 37957,
+    "prime-range progressions": 37797
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "FiniteWithEndpoint.lean": "af9d72ccd6e16ce65b56f78f8f5341c6ac5d5c9ce8ffa91bd3420d5d8b8f4229",
+    "replay.py": "0cab9c84d26164cf0d807823476ae4f3b0704b28ba1e360d4e4a5078e29a1c0c",
+    "verify.py": "bdc66a0e167189bda22e9360f316c6a1ed96b3a59a7b2fef886496899fb0c948"
+  },
+  "theorems": {
+    "Erdos142FinitePacking.block_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.exact_of_coprime_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.extra_omission": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.ordered_column_omissions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.prime_first_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142FinitePacking.prime_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
