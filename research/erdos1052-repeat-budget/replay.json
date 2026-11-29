@@ -1,0 +1,20 @@
+{
+  "1": {
+    "lastExcluded": 40421,
+    "firstPermittedByThisInequality": 40422,
+    "excessAtLastExcluded": "3923/13245355385000",
+    "excessAtFirstPermitted": "-18307/6622841535000"
+  },
+  "2": {
+    "lastExcluded": 80844,
+    "firstPermittedByThisInequality": 80845,
+    "excessAtLastExcluded": "71022049/66927125131942500",
+    "excessAtFirstPermitted": "-40183257/85668839491285000"
+  },
+  "3": {
+    "lastExcluded": 121268,
+    "firstPermittedByThisInequality": 121269,
+    "excessAtLastExcluded": "10812454268951/36523738465307139620000",
+    "excessAtFirstPermitted": "-423166485564533/584394272300004697665000"
+  }
+}
