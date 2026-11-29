@@ -1,0 +1,95 @@
+{
+  "registered_parent_commit": "5703304f6067f50bbe158dc3629b05879a113233",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "warnings_as_errors": true,
+  "registered_parent_lake_build": "passed",
+  "axiom_audit": {
+    "PeriodicChain": {
+      "Erdos1052Unary.DyadicPrimeChain.strictMono": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.periodic_block_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.not_periodic_exponents": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.not_eventually_periodic_exponents": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "RationalLimit": {
+      "Erdos1052Unary.no_bounded_integer_tail": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.no_rational_normalized_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.irrational_normalized_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.abundance_telescope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.irrational_abundance_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "BalanceBudget": {
+      "Erdos1052Unary.resonance_prime_power_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.charged_total": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.charged_vertex_count": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052Unary.finite_product_ne_balance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "RegisteredChain": {
+      "Erdos1052Unary.pure_unary_shape": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "exact_arithmetic_replay": {
+    "modular_block_trials": 2880,
+    "largest_block_return": 89,
+    "integer_tail_transitions": 8256,
+    "integer_tail_orbits": 8256,
+    "largest_tail_period": 55
+  },
+  "replay_reproduced": true
+}
