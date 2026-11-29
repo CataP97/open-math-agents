@@ -1,0 +1,23 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean toolchain leanprover/lean4:v4.33.1
+'Erdos101.MarkedSampling.class_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.sum_class_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.sampling_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.cutoff_52_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.thresholdPolynomial_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.fractional_pair_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.fractional_sampling_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.optimal_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.normalized_budget_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.threshold_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.strict_normalized_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.gap_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.diagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.face_defect_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.corrected_class_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.corrected_table_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101.MarkedSampling.cutoff_495_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 1296 class slacks and 326 pair/discriminant checks
+Verified 961 cutoff factors and 37500 two-rate sampling checks
+Verified 12 corrected slacks, 608 samples, and 720 diagonal deletions
