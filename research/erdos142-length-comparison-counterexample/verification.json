@@ -1,0 +1,44 @@
+{
+  "registered_parent_commit": "0ca080217254b5e748183607beb72068276c8e35",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registered_parent_lake_build": "passed",
+  "lean_warnings_as_errors": true,
+  "axiom_audit": {
+    "ExtremalSize": {
+      "Erdos142Length.shorter_interval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos142Length.exact_length": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos142Length.strict_growth_at_length": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos142Length.three_term_at_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos142Length.four_term_at_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "RegisteredDisproof": {
+      "Erdos142Length.registered_H2_false": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}
