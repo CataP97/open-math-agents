@@ -1,0 +1,20 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean toolchain leanprover/lean4:v4.33.1
+'Erdos1052KernelBound.initial_certificate' does not depend on any axioms
+'Erdos1052KernelBound.modExp_spec' depends on axioms: [propext, Quot.sound]
+'Erdos1052KernelBound.prime_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.every_child_scanned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.no_compatible_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.sum_add_one_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.prod_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.path_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.new_prime_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.thin_reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.large_repeated_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.kernel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.rational_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052KernelBound.integer_cutoff_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+{'states': 646, 'candidate occurrences': 5077, 'potential extensions': 645, 'factor exclusions': 4177, 'no candidate': 284, 'gap cutoffs': 6, 'abundance overshoots': 33, 'Fermat exclusions': 255}
+Largest cutoff 885332661576; largest prefix length 24
+Smallest residual gap 66031750586125325834090190717464721247507386867597/1461501637372687803320983622453254016749384427700250000000000
