@@ -1,0 +1,72 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R1.H2",
+  "registeredParentCommit": "3c3b1d5adc6431e3b0c68f387478ad41b08be7d8",
+  "registeredParentSourceSha256": "f31fdc4bc529999342028382a296f6eaab3966e68d02e7f865c812c16d760b30",
+  "scope": "Exact single-prime blocks and simultaneous selected-prime alignment. The full tail selection remains open.",
+  "auditedTheorems": {
+    "Erdos396CarryBlocks.quotient_remainder": [
+      "propext"
+    ],
+    "Erdos396CarryBlocks.full_carry_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.prefix_card_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.shortest_prefix_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.midpoint_carries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.first_row_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.first_row_attains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.propagation_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.prefix_to_registered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.prescribed_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CarryBlocks.aligned_finite_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked 33 base/depth pairs, 129981 quotient residues and 55082 smaller exact-valuation rows.\nWidth-19 endpoint 275197092746592090447943928160299984059059142656000000 modulo 1430853023252899163860901670982274958590566465536000000 passes the three selected primes.",
+  "sha256": {
+    "CarryBlockCount.lean": "283cb1ed86d0e54178ea928e78fb57353a27e616f501fde921788d9fb5a5e691",
+    "LocalSharpness.lean": "c9574108ca367309d82d3976fc7ca6e40b22263db85e67dc766bf710aaad5ca0",
+    "Alignment.lean": "5444ec17b86748fc4c15994407b15c21af322667ee5ee3f5151ebd8f2dc03a64",
+    "README.md": "f13d5a372fa1a7738010d19eb1db57d2300b62dddc798a6e96d33c45e9fdbc52",
+    "replay.py": "afab2f2a12dd1731aac5ab3bd58a04fceb031611d6f10248e2b68bb2064906fc"
+  }
+}
