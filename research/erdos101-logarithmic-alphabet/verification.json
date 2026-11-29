@@ -1,0 +1,163 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "e368bff89403c6256f6f78781e3ab87ba2d0503c",
+  "basisManifestSha256": "0b767a817444991783db2cc4553c242334c0f6c1b51c6af43289978b66f71482",
+  "basisRebuilt": false,
+  "modules": {
+    "CompareRows.lean": "210c3467ccb43099c31e2b171314009162f8d83f38b0aa855d0ad47b3340490a",
+    "RelativeEntropy.lean": "2a3fefe3680363e29a829d0e09f6e1aed9f9ad25953772bc0207432d51cdda72",
+    "PairLaw.lean": "c86e79f4cb08ae2edd3ea52fa8522ccade37e1ae7653ff029e168b2919888a3d",
+    "ComparisonExpectation.lean": "52e77f34a6cb2855de33cfef4b67683ddb7b374ce10078c9a758049db27d5465",
+    "SignGain.lean": "c928d22111e00dfd88fbd7a86938fed85de9f48b96c264d96a89b010d08410c4",
+    "AtomEscape.lean": "ee2598114aed2786a86416bdcaf48f379b3f870184eca998d140489d20200ed2",
+    "LogarithmicEntropy.lean": "76007e2eaab002e4540c33a459a5afb619bdb03ccdd2636f854a766511596a0d",
+    "GrowingAlphabet.lean": "9bcd345994cde28ed79a26ba93f79ad51228bfc1f7c9298c01993f9dae1739d6"
+  },
+  "audits": {
+    "Erdos101SignEntropy.cmp_negate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.cmp_abs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.weighted_sign_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.affine_comparison_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.ordered_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.sqrt_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.event_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.l1_sq_le_relative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.pair_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.pair_relative_eq_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.expectation2_push": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.expectation2_distance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.product_comparison_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.comparison_square_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.pair_gap_le_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.distinct_draw_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.three_comparison_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.far_entropy_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.escape_entropy_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.escape_mass_coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101SignEntropy.near_entropy_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_le_log_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.logarithmicCoefficient_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.logarithmic_alphabet_entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.logarithmic_alphabet_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.logarithmic_bounded_alphabet_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.growing_alphabet_pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "signIdentities": 5915,
+    "oneTieIdentities": 840,
+    "pointMassLaws": 24,
+    "nearAtomLaws": 58,
+    "spreadLaws": 110,
+    "pairComparisons": 1152
+  }
+}
