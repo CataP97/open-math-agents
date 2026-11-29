@@ -1,0 +1,285 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommits": {
+    "first": "e59e838cb5d61bf0d490b78202a2b71ff9d886b1",
+    "third": "e51031eb2c4c117859fbbad4b1b7934c00845b2d",
+    "fourth": "edaaf7b05bca80e8f43d4b66b6872d68956b3897"
+  },
+  "basisModules": {
+    "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+    "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1",
+    "DigitSieve.lean": "a050431334ee7961cb5ca3f244806e5a171c573d37655fb39cd6217a60cd8697",
+    "LucasCheck.lean": "6be3f00bba6929aea4ef7b86604972065bdafea6daa7f8c4026b74fca0533766",
+    "FastDigitSieve.lean": "0893b91ba31fe6a9e7dba1ae2146eb8c00fbf533fae67d1fd5a7db03e125b22d",
+    "MaskChecks.lean": "9e80c4f182736c85a7d78da0eb6e409b5b670c573c37084aa0a0665922138130",
+    "MaskSlack.lean": "49df7c9c418e5d3b670d1aee7989af826d2c0389039bf91a3ecf818babc559c1",
+    "WitnessListMasks.lean": "9a8962f2ee7b49121ae620c5b45f2b3fbd631a266ae5df2f14e6dc064ec3a726"
+  },
+  "modules": {
+    "Width24Base.lean": "b124cd2a353400080cf194416612debf06f22516b87aac2e4bb20d2ed62efaaa",
+    "Width24Part00.lean": "97871b85eaa74c62a8f68779710205ae24f06550fe15b3f0c1d0d5dd66b71898",
+    "Width24Part01.lean": "26622e650720bbf891a717677eb6517331338d6dfd913a2411da1cc6012a0a2b",
+    "Width24Part02.lean": "a9070c2965c63d2d8d1131aaa088a5b8a9e6a893b62dab0754222f6c456a4f8a",
+    "Width24Part03.lean": "92385c130cdbe20b461e4d964f91574eceaad5a92aa5276d6a6dff127acba423",
+    "Width24Part04.lean": "d597ed2c25aad49c7695b1b12f12d41d140295f7878db9f304bc5a61543ec24e",
+    "Width24Part05.lean": "f99794438739b2cd82dd98ab040e6908d91910b286a40f16c9149794bafe644d",
+    "Width24Part06.lean": "406f1a3b994d1612be3f30f69f59c58d4f517a343169dac41784b4d66f9d0dd1",
+    "Width24Part07.lean": "2ac92ed9398d6beb27d3f400de3581d0acb03098495e178c603d19cac32fd8ff",
+    "Width24Part08.lean": "6098356a664a72488a3719928df58896f905f48cdadb9c13cab5253605f6cd61",
+    "Width24Part09.lean": "006492ce862b5ad4c939555beea8b3ffccf37562ac8f47cd1b000bb0278d559c",
+    "Width24Part10.lean": "d342c8d088865afd0352a97840c8b961ce5b541d61cb0430b8b6493956efa420",
+    "Width24Part11.lean": "e50cf1c463822d53049b9a676814811db0484ab0bef5d30fd9b7ccd4fc636f7f",
+    "Width24Part12.lean": "45acf1fe61e95f928853ceb73768de6b32eda60211bc5a2e0eb58e6ee26f44df",
+    "Width24Part13.lean": "3e529d9c5374939bf0d8fa1c9e4daabc9a8bd6b2ff69d5e03e24477a708f2a8e",
+    "Width24Part14.lean": "f83f456d800d445f2faa1e903b605ef945345b92c72e1c4152f385a211d5df22",
+    "Width24Bound.lean": "cb17129a923ddb468d84cb0dcb68660468763fb3f2b3a8c254de14c6aabaef34"
+  },
+  "audits": {
+    "Erdos396FirstShell.demand_eq_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.central_binomial_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.binary_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.few_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.missing_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoints_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_eq_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.digit_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_digits_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Eighteen.powerMod_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Eighteen.check_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.digit_sum_fuel_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fast_blocker_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.check_masks_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.bound_from_checked_masks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.bound_from_mask_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.transfer_same_binary_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.witness_masks_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.test_witness_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.bound_from_witness_masks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24Primes_certified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_tape_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_00": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_01": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_02": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_03": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_04": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_05": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_06": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_07": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_08": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_09": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.width24_part_14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_shell_lower_bound_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_shell_lower_bound_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "checkedWidths": [
+      24,
+      25
+    ],
+    "minEndpoint": 67108864,
+    "distinctMasksPerWidth": 17902,
+    "distinctWitnessPrimes": 91,
+    "binaryWitnesses": 4648,
+    "prefixChecks": 15,
+    "largeWitnesses": [
+      {
+        "endpoint": 64683519,
+        "prime": 21561173,
+        "capacity": 0,
+        "demand": 1
+      },
+      {
+        "endpoint": 66053119,
+        "prime": 180473,
+        "capacity": 0,
+        "demand": 1
+      }
+    ]
+  }
+}
