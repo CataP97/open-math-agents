@@ -1,0 +1,142 @@
+{
+  "certificates": 18,
+  "disjointCaseSizes": [
+    8,
+    8,
+    2
+  ],
+  "supportIncrements": [
+    10,
+    10,
+    18,
+    4
+  ],
+  "rows": [
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 5,
+      "halfOrderAtSource": 2,
+      "orderOfTwo": 4
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 29,
+      "halfOrderAtSource": 2,
+      "orderOfTwo": 28
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 89,
+      "halfOrderAtSource": 22,
+      "orderOfTwo": 11
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 137,
+      "halfOrderAtSource": 34,
+      "orderOfTwo": 68
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 1361,
+      "halfOrderAtSource": 34,
+      "orderOfTwo": 680
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 11969,
+      "halfOrderAtSource": 374,
+      "orderOfTwo": 2992
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 211889,
+      "halfOrderAtSource": 646,
+      "orderOfTwo": 105944
+    },
+    {
+      "source": 17,
+      "requiredResidue": 25708463418,
+      "recipient": 2698649,
+      "halfOrderAtSource": 34,
+      "orderOfTwo": 337331
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 353,
+      "halfOrderAtSource": 88,
+      "orderOfTwo": 88
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 1553,
+      "halfOrderAtSource": 8,
+      "orderOfTwo": 194
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 2129,
+      "halfOrderAtSource": 1064,
+      "orderOfTwo": 532
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 5441,
+      "halfOrderAtSource": 136,
+      "orderOfTwo": 544
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 6689,
+      "halfOrderAtSource": 1672,
+      "orderOfTwo": 836
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 7793,
+      "halfOrderAtSource": 8,
+      "orderOfTwo": 1948
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 72353,
+      "halfOrderAtSource": 18088,
+      "orderOfTwo": 36176
+    },
+    {
+      "source": 354689,
+      "requiredResidue": 239945658568,
+      "recipient": 1286561,
+      "halfOrderAtSource": 1496,
+      "orderOfTwo": 80410
+    },
+    {
+      "source": 2879347902817,
+      "requiredResidue": 64,
+      "recipient": 257,
+      "halfOrderAtSource": 64,
+      "orderOfTwo": 16
+    },
+    {
+      "source": 2879347902817,
+      "requiredResidue": 64,
+      "recipient": 3329,
+      "halfOrderAtSource": 64,
+      "orderOfTwo": 1664
+    }
+  ]
+}

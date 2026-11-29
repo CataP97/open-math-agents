@@ -1,0 +1,41 @@
+{
+  "repo": "lefttosolve2/open-math-agents",
+  "revision": "589c26474ec172433a81c8f7f6960367dbb27c65",
+  "modules": {
+    "R_Erdos1052_erdos_1052_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a"
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "sha256": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef"
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.lean",
+      "blob": "154138c1816f1a0ca424fae34ba6bd194cd8b7a1",
+      "sha256": "83da1c2c60b8e8995ba4217473fb98ab5ad12aceacd80444c59bb4c69066f01e"
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean",
+      "blob": "e9b55d1b47fa060d71b46f28014c2288c4c44edf",
+      "sha256": "8d825c1f62a7c6b23deb46c0ab0ac45747114488f5cf34ff4fbe6873058cb4f8"
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1_H2_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean",
+      "blob": "146448f08e83194063623962705ea4c29dfa2c8a",
+      "sha256": "0a38a9a0c4354e2470b0f0e4da605c856890703a6c4151c75ff75bf1f2c1d35c"
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1_H2_R1_H3_R3": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R3.lean",
+      "blob": "1e7bdcd64153f8eac7336f1ad33301cb7cb11172",
+      "sha256": "c7b5321a4c279ee6d56f4c9f866f399300949e1d1a5480f84cd50d2cb2bb5d1f"
+    }
+  }
+}

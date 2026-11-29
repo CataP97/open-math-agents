@@ -1,0 +1,205 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "589c26474ec172433a81c8f7f6960367dbb27c65",
+  "basisRebuilt": false,
+  "basisModules": {
+    "R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "R_Erdos1052_erdos_1052_R1_H2_R1": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1": "83da1c2c60b8e8995ba4217473fb98ab5ad12aceacd80444c59bb4c69066f01e",
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1": "8d825c1f62a7c6b23deb46c0ab0ac45747114488f5cf34ff4fbe6873058cb4f8",
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1_H2_R1": "0a38a9a0c4354e2470b0f0e4da605c856890703a6c4151c75ff75bf1f2c1d35c"
+  },
+  "modules": {
+    "ModularTower.lean": "3b65c627e93c8d2edf9afdeaa8d37095a5f5bc22e2aad94754f3d73ace26bbe2",
+    "SuccessorCertificates.lean": "43406a7b14b6ade2249bcc9d305b34f15c4d7eb9060f46a59ec8a5b3980c8ddb",
+    "RegisteredSupport.lean": "37455ffda364f25f22b8b6927b7ed7382c335fd65d5da8e51aa7d7ee9a420c69"
+  },
+  "audits": {
+    "Erdos1052ThirdPrimeSuccessors.no_tower_member": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.successor_dvd_of_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.seventeen_facts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.large_facts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.third_six_facts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.tower_repeats": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.tower_with_successors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ThirdPrimeSuccessors.stronger_support_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "certificates": 18,
+    "disjointCaseSizes": [
+      8,
+      8,
+      2
+    ],
+    "supportIncrements": [
+      10,
+      10,
+      18,
+      4
+    ],
+    "rows": [
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 5,
+        "halfOrderAtSource": 2,
+        "orderOfTwo": 4
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 29,
+        "halfOrderAtSource": 2,
+        "orderOfTwo": 28
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 89,
+        "halfOrderAtSource": 22,
+        "orderOfTwo": 11
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 137,
+        "halfOrderAtSource": 34,
+        "orderOfTwo": 68
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 1361,
+        "halfOrderAtSource": 34,
+        "orderOfTwo": 680
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 11969,
+        "halfOrderAtSource": 374,
+        "orderOfTwo": 2992
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 211889,
+        "halfOrderAtSource": 646,
+        "orderOfTwo": 105944
+      },
+      {
+        "source": 17,
+        "requiredResidue": 25708463418,
+        "recipient": 2698649,
+        "halfOrderAtSource": 34,
+        "orderOfTwo": 337331
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 353,
+        "halfOrderAtSource": 88,
+        "orderOfTwo": 88
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 1553,
+        "halfOrderAtSource": 8,
+        "orderOfTwo": 194
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 2129,
+        "halfOrderAtSource": 1064,
+        "orderOfTwo": 532
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 5441,
+        "halfOrderAtSource": 136,
+        "orderOfTwo": 544
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 6689,
+        "halfOrderAtSource": 1672,
+        "orderOfTwo": 836
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 7793,
+        "halfOrderAtSource": 8,
+        "orderOfTwo": 1948
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 72353,
+        "halfOrderAtSource": 18088,
+        "orderOfTwo": 36176
+      },
+      {
+        "source": 354689,
+        "requiredResidue": 239945658568,
+        "recipient": 1286561,
+        "halfOrderAtSource": 1496,
+        "orderOfTwo": 80410
+      },
+      {
+        "source": 2879347902817,
+        "requiredResidue": 64,
+        "recipient": 257,
+        "halfOrderAtSource": 64,
+        "orderOfTwo": 16
+      },
+      {
+        "source": 2879347902817,
+        "requiredResidue": 64,
+        "recipient": 3329,
+        "halfOrderAtSource": 64,
+        "orderOfTwo": 1664
+      }
+    ]
+  },
+  "registeredParent": "1e7bdcd64153f8eac7336f1ad33301cb7cb11172"
+}
