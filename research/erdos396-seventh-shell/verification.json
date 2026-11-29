@@ -1,0 +1,240 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "firstCommit": "e59e838cb5d61bf0d490b78202a2b71ff9d886b1",
+  "largeCommit": "a3e2c4970070ec586b7c8e835ff526dccefddf79",
+  "priorVerifierSHA256": "a203964ff7aca6f1d5523370c2dd8d79cc2cf12693249488f9918ce00350fb76",
+  "largeManifestSHA256": "54f8f1b18a7a74b3721ee78ed54f06df7ec8f086cf0bacaa6eaf5e3a2ffc1bed",
+  "counts": {
+    "26": {
+      "bits": 30,
+      "total": 2804012,
+      "binary": 1324134,
+      "smallOddPrime": 1479235,
+      "largePrime": 643,
+      "largestWitness": 545747
+    },
+    "28": {
+      "bits": 32,
+      "total": 4514873,
+      "binary": 2173903,
+      "smallOddPrime": 2339953,
+      "largePrime": 1017,
+      "largestWitness": 1193123
+    }
+  },
+  "residualSHA256": {
+    "26": "0da034d7a639b90cf1e4cedb5992ecefb8174b633cd6aed6502a09df935227c6",
+    "28": "12b00dda39be591ba5e063b18f7cb2d043e465b13d0ee9c317635bb5823c4af9"
+  },
+  "basisModules": {
+    "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+    "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1",
+    "LargeRowObstruction.lean": "2a0648fa3893f24c9dc4b411e931a15a5e2f1687a0c20bad596faec7e3de159b"
+  },
+  "modules": {
+    "FactorialPrimeRows.lean": "e2323b0f7598158c9a59fbd79ea94a929dce0fb88a2a047737b7c33f62c438b8",
+    "Seventh26Part00.lean": "110b08528aefab528f4b664001702203b2a55ee5c4ec29a3c48b436a3311a086",
+    "Seventh26Part01.lean": "d459b4194955a3cd8ea36e7b659fd565696d37b832b36176ea5bb37217ba2acd",
+    "Seventh26Part02.lean": "53a7ff4b755b7228a780a908e847818e2b079a2ed15c2948f3b24a3b65451295",
+    "Seventh26Part03.lean": "6d174b23e09141b15d5fba5e8b888fbbf8d278cbd21357a13c2944cbc4fb26a6",
+    "Seventh26Part04.lean": "099c5db940e06da48e1c5d7f1d1d57bdaad24b6bd1d497fae1376582db20d8c0",
+    "Seventh26Part05.lean": "f0536183073f3bfa40073227778b5f757faaada4e2b5f926d388e1bdbc8b717d",
+    "Seventh26Part06.lean": "82393f1bc74cd40c9222078425653086c30e1e1e0af89c47233a268281683845",
+    "Seventh26Residuals.lean": "0edd86e857f98014683c776838601a2c51b3527c05c532e815d888e48be64772",
+    "Seventh28Part00.lean": "0764b2e380fbb21b0759f9c562220d3a981a8d3182a1f167cd262ff016521649",
+    "Seventh28Part01.lean": "aafb6a6779a6d268b264fc45664e4d259ff1bd3f8329c78218176312d4166c2f",
+    "Seventh28Part02.lean": "e4b7794df90c3f2b6493f77adcd27c14ce32e2175779b28839138ab22d6c2171",
+    "Seventh28Part03.lean": "c1319899fdf3e2cebe072ad51c793ad01effc6dad04b251210c664da25a690e4",
+    "Seventh28Part04.lean": "cb786647acd6fce075c6b2e62578d4d7b05f253f7e85a93966111ebad643e291",
+    "Seventh28Part05.lean": "f2840181bf0cef06232dbfa03a68980bc200a3bf5072e6cf96a71863b2553c7f",
+    "Seventh28Part06.lean": "0b41b131949974e033993d8be6a9628756a7e3a47d12b6ef84cc9d1a3ee1e20a",
+    "Seventh28Part07.lean": "685a4011ffcfcf1a9f852d8e67adcf66bc62e3cdd972743c13e187675a6eef44",
+    "Seventh28Part08.lean": "8c6865dcade97943782353479bd99672b3e336fd7ba76f226d11e8515fce37ba",
+    "Seventh28Part09.lean": "c2ba8ea3e74db922eba7966b55a83d2aec1fc838768b4ff3a3cfda31363aa588",
+    "Seventh28Part10.lean": "14d51e11c7877b4d5b78efa4ee1cab7d6ba1060acd39b4f65764d6f64e3f7bc7",
+    "Seventh28Residuals.lean": "9321f6abcf72aaef4f70d54e6fb5b4b272b5f93f2393282fcdbf30ee5ead775f"
+  },
+  "audits": {
+    "Erdos396FirstShell.demand_eq_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.central_binomial_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.binary_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.few_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.missing_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoints_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_eq_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_below_prime_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.doubling_quotient_without_carry": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.large_prime_window_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.prime_of_factorial_gcd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.tested_rows_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_00": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_01": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_02": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_03": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_04": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_05": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_26_06": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_00": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_01": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_02": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_03": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_04": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_05": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_06": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_07": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_08": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_09": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.excluded_28_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.seventh_large_residuals_excluded_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396SeventhShell.seventh_large_residuals_excluded_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
