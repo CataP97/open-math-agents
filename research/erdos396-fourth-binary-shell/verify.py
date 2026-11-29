@@ -22,7 +22,7 @@ BASES = (
      "cd1f889f657d1151bab404419c440d031d6b3cacefd5e6ea2a1b7c6d2b895b2e",
      ("FastDigitSieve.lean", "MaskChecks.lean")),
 )
-MODULES = ("MaskSlack", "FourthWidth19")
+MODULES = ("MaskSlack", "FourthWidth19", "WitnessListMasks", "WitnessListWidth20", "WitnessListWidth22")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(
     r"^'([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)", re.M | re.S

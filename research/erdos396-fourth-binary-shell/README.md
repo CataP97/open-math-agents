@@ -24,9 +24,14 @@ $n\ge2^{v_2(w!)+4}$ throughout widths 19 through 64.
 
 `MaskSlack.lean` gives the soundness theorem for any nonnegative mask
 slack and transfers a bound between increasing widths when their
-binary demands agree. The numerical module checks all 6,196 masks below the new bound
-at width 19 and proves $n\ge2^{20}$ in Lean. The broader range
-uses the exact integer certificates.
+binary demands agree. The three numerical modules check every mask
+below the new bound at widths 19, 20 and 22. At widths 20 and 22
+the evaluator reads one proposed prime per mask and checks it. The
+soundness theorem transfers that evaluation to the same generic
+mask bound. The resulting Lean
+bounds are $n\ge2^{20}$ for width 19, $n\ge2^{22}$ for widths 20 and
+21, and $n\ge2^{23}$ for widths 22 and 23. The remaining widths in
+the stated range use the exact integer certificates.
 
 ## Reproduction
 

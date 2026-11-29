@@ -25,7 +25,10 @@
   "buildMode": "individual Lean invocations",
   "modules": {
     "MaskSlack.lean": "49df7c9c418e5d3b670d1aee7989af826d2c0389039bf91a3ecf818babc559c1",
-    "FourthWidth19.lean": "4eeccfc0ad5f9f0ac732d3d50d2c9260828102d2d47dcfc63d2d5aa2620d1bc9"
+    "FourthWidth19.lean": "4eeccfc0ad5f9f0ac732d3d50d2c9260828102d2d47dcfc63d2d5aa2620d1bc9",
+    "WitnessListMasks.lean": "9a8962f2ee7b49121ae620c5b45f2b3fbd631a266ae5df2f14e6dc064ec3a726",
+    "WitnessListWidth20.lean": "5f1cf1223b1e09d8db232ead71271fa60be81475bbae429779adb97c9ad0ce91",
+    "WitnessListWidth22.lean": "2186b2192ec7e6b6c079df23e3edf4483b43605669ce9d3136f91a7cc0b6ec5a"
   },
   "audits": {
     "Erdos396FirstShell.bound_from_mask_slack": [
@@ -44,6 +47,50 @@
       "propext"
     ],
     "Erdos396FirstShell.fourth_mask_bound_19": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.witness_masks_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.test_witness_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.bound_from_witness_masks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_witness_test_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_witness_bound_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_witness_bound_21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_witness_test_22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_witness_bound_22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_witness_bound_23": [
       "Classical.choice",
       "Quot.sound",
       "propext"
