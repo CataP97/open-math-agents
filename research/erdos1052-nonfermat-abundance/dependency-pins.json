@@ -1,0 +1,11 @@
+{
+  "repo": "lefttosolve2/open-math-agents",
+  "revision": "589c26474ec172433a81c8f7f6960367dbb27c65",
+  "modules": {
+    "R_Erdos1052_erdos_1052_R1": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+    }
+  }
+}

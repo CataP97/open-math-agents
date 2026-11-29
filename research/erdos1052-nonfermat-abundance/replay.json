@@ -1,0 +1,10 @@
+{
+  "pointwiseProductChecks": 49149,
+  "finiteProductChecks": 48514,
+  "seedChecks": 369,
+  "orderChecks": 234,
+  "fermatOverlapChecks": 10,
+  "denominatorGapChecks": 320,
+  "successorChecks": 3360,
+  "firstLayerExample": true
+}

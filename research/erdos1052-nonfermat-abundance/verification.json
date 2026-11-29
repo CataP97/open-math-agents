@@ -1,0 +1,129 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "589c26474ec172433a81c8f7f6960367dbb27c65",
+  "basisRebuilt": false,
+  "basisModules": {
+    "R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+  },
+  "modules": {
+    "BinaryOrder.lean": "1fb1524823a89d0f11643cbf0aaca87c29a5157067beefa3f7036490cc4f2167",
+    "ProgressionProduct.lean": "853a8a2a6b1a398db60de5dfad95c229d2f9448e50170f2d79d472ff2a19d63c",
+    "SeedMass.lean": "6cf3734fd4a9afbaf4611ec532a9e0927e9e06528eb99258d865241c0ea9c698",
+    "RegisteredMass.lean": "d21f765a8e37259d336198b4c58e39d58bf34ce5a7484e60414cdbfd4cb6d69e",
+    "DenominatorGap.lean": "792c95ddb7b34e8a11aeff68c6982975ae80a59ca650313ac92ba1e889bd6f67",
+    "UnitaryGap.lean": "93102b258af617a2f5b0f4ede6ba4cb4627b30e97de34aba3a8b56072c7bc664",
+    "OddSuccessors.lean": "145d37834ffdb515dd9b61daf094ca023b40873b3c2ec6fcf381f716220dfc95",
+    "MarkedSuccessors.lean": "27d3ef8b3752409efdb263dba860b4009201f684c32fc21bfc03a63f26728fa6"
+  },
+  "audits": {
+    "Erdos1052NonFermat.binary_seed_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.extra_two_of_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.advanced_seed_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.progression_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.fermat_divides_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.repeated_quotient_modulus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.repeated_quotient_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.marked_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.gcd_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.registered_gcd_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.combined_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.denominator_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.binary_cutoff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.unitary_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.component_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.outside_denominator_grows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.successor_exits_progression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.marked_successor_outside_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.first_layer_exception": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052NonFermat.first_layer_overlap": [
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "pointwiseProductChecks": 49149,
+    "finiteProductChecks": 48514,
+    "seedChecks": 369,
+    "orderChecks": 234,
+    "fermatOverlapChecks": 10,
+    "denominatorGapChecks": 320,
+    "successorChecks": 3360,
+    "firstLayerExample": true
+  }
+}
