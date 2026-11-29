@@ -1,0 +1,106 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "productIdentityBlob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+  "modules": {
+    "SquareShiftProducts.lean": "c9ee1a3eb829a5e99e35d27b7963bb24ccdff0fed535967ad874d1f2728e5279",
+    "SquareShiftPacking.lean": "c336034d14aaa13da16a98aa0187b3f3bc5c7442511deb18256aa422228a0c68",
+    "RecipientCardinality.lean": "e48b27390630ae0eb945c32fbf572b86d5dc5af85092b798141135fe608383a9",
+    "R_Erdos1052_erdos_1052_R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "ExactSquareSupport.lean": "1b4ba2f7f99e2070cda2ca59220a40665544c7808842f6e5885e7f14cbfa8462",
+    "AbsoluteCardinality.lean": "4341ce49e72fb4b58a9bfec0d9a90c8f626637090795386951d29a2f0b2e7b8f"
+  },
+  "audits": {
+    "Erdos1052SquareShifts.prod_prime_powers_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.products_coprime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.half_product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.supplies_half_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.supply_product_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.SupplySets.recipient_product_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.SupplySets.packed_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.SupplySets.extra_odd_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.SupplySets.packing_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.card_product_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.cardinality_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.exact_supply_sets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.unitary_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.exact_extra_divisor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.exact_packing_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.exact_cardinality_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.count_and_donor_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquareShifts.absolute_cardinality_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

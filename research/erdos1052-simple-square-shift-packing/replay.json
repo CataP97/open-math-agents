@@ -1,0 +1,14 @@
+{
+  "donor_groups": 8192,
+  "nonempty_supports": 8191,
+  "tight_product_bounds": 4,
+  "packed_templates_tested": 40955,
+  "unitary_perfect_examples": [
+    6,
+    60,
+    90,
+    87360,
+    146361946186458562560000
+  ],
+  "two_recipient_tight_donor": 449
+}
