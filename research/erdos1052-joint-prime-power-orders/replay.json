@@ -1,0 +1,24 @@
+{
+  "families": 6318,
+  "compatibleFamilies": 446,
+  "incompatibleFamilies": 5872,
+  "smallExponentChecks": 612846,
+  "largeExponentChecks": 1784,
+  "liftedOrderChecks": 47500,
+  "examples": {
+    "twoToTwentyFiveAndOneHundredSixtyNine": {
+      "orders": [
+        20,
+        156
+      ],
+      "leastExponent": 390
+    },
+    "threeToFiveAndSeven": {
+      "orders": [
+        4,
+        6
+      ],
+      "leastExponent": null
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "PrimePowerOrder.lean": "213da1daab4c6f2f6caa2b77478eba5cd80665dfe71bef9b721c66a2c0f3b22b",
+    "JointOrder.lean": "c4d7d1912e0f1261575c3ebd82a3b919db90d7345b4e1e34bb6d4fc8478c43b9",
+    "LiftOrder.lean": "cc7c622f57e2b5aa04305bf4fea8e57f1e0f0dac3f4d9a3cbebd80542a1ae39d",
+    "Examples.lean": "a5ae94026e38c735f0701f087d6fbe07ac952db0b020db693498573ac7c8bd0b"
+  },
+  "audits": {
+    "Erdos1052JointSupply.prime_power_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.odd_multiple_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.odd_multiple_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.joint_odd_multiples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.order_to_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.single_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.joint_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.least_joint_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.transfer_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.lift_requirement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.height_preserves_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.two_prime_powers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.no_common_exponent_for_five_and_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "families": 6318,
+    "compatibleFamilies": 446,
+    "incompatibleFamilies": 5872,
+    "smallExponentChecks": 612846,
+    "largeExponentChecks": 1784,
+    "liftedOrderChecks": 47500,
+    "examples": {
+      "twoToTwentyFiveAndOneHundredSixtyNine": {
+        "orders": [
+          20,
+          156
+        ],
+        "leastExponent": 390
+      },
+      "threeToFiveAndSeven": {
+        "orders": [
+          4,
+          6
+        ],
+        "leastExponent": null
+      }
+    }
+  }
+}
