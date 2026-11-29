@@ -1,0 +1,71 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R2.H2.R1.H1",
+  "registeredParentCommit": "242569fe6c4bb769d2ccff74782e683b465c0cb4",
+  "registeredParentSourceSha256": "59fcfa4436240f7bc2c1ab503f1724f7d0abe5d2d90c0eab839aa600f87e3e65",
+  "valuationCompanionCommit": "dc3d55f29ba03887633b5cfd6b3a606a1a89bbea",
+  "scope": "Necessary source bounds in the simple-7927 case. The uniform binary exponent bound remains open.",
+  "auditedTheorems": {
+    "Erdos1052Source7927.seed_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.exponent_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.coprime_exponent_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.cubic_residues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.shift_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.RepeatedBounds.0.Erdos1052Source7927.cubic_prime_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.odd_shift_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.repeated_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.eight_member_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Source7927.branch_source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked seed, all cubic residues, the simple cutoff and 125 obstructed cubic candidates.\nSimple source floor 19278463, repeated component power floor 7738787715412653271.",
+  "sha256": {
+    "Modular.lean": "8aebf2c88934d2fdf47df741520b6c2d8ffd1a9316ca8ea46f13319f34640b3f",
+    "ShiftBounds.lean": "51672ae96801cbce497c19cfe4c19242c0167e3d465ce0e1f09435d612c0814f",
+    "RepeatedBounds.lean": "afd6d43385ce44350c830568a1619a663e836d316ae31ad21e23d95efe4e69d2",
+    "Application.lean": "384a2e37580030d11ab96580411f95ddd008f9db743786584e32cff5489c3054",
+    "README.md": "58ec6a705ec85e075a3426226a638b7c4ee03b5c27837d57c86398283c7e4d94",
+    "replay.py": "5e976a6550447ddab21f02d192c14a1269b8c371fb5b27826545563726430604"
+  }
+}
