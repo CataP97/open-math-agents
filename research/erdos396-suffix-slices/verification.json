@@ -1,0 +1,448 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "firstCommit": "e59e838cb5d61bf0d490b78202a2b71ff9d886b1",
+  "intervalCommit": "8e4f80f70ac92d16e9e70708bc2cbea29c4fe7d2",
+  "residueCommit": "9c994d61005b85f1a080649a3043737589049fca",
+  "verifierHelperSHA256": "a203964ff7aca6f1d5523370c2dd8d79cc2cf12693249488f9918ce00350fb76",
+  "basisModules": {
+    "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+    "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1",
+    "PowerDeficit.lean": "c30ca0927986c9286b2229525b63429d8320d81c4b19b2624efa4b6f9d3efa5a",
+    "UniformWindow.lean": "426a82bb75fd38363ae1b78715fb3b9bb046a018c5a629fb329dca5a9b2b9125",
+    "MaskBranches.lean": "308ba61a04268ad920bfc716fe97ca844f3e9e75338361c0849371d242685f2b",
+    "PrunedBranches.lean": "aa31cefd839e214e713839e776ed9b8169280dcf72b3a1cde25c8646ada3b9c9",
+    "BinaryResidueWeight.lean": "e6d954536bbcc557c928c5945b9346cd17c203c983d9eac9d959dd0902a758cb"
+  },
+  "modules": {
+    "StrideThreshold.lean": "b12efdf7b8d85cfcd15f5744b71eda7e7667397d49808f6f697552f916ac24c1",
+    "BinarySlices.lean": "492b9b6b0d06ddea6e46faef50c2c2ef098b23a30743ca9d7e72cd2d9e905569",
+    "ShortProgressions.lean": "b05e2974022f8167ecd052bf1e515ed31af3772d041fa551c3ea2f9b5b8e8bf0",
+    "FloorRotation.lean": "220cfd8d7baeff7ab89115bdbd102cf128f0660f54eae4f0f1145ad9a5804b5a",
+    "EuclideanFloor.lean": "fed3847677c8ad7898be3e211d142332d6bab426b35a737ba596f5c99366b4ee"
+  },
+  "audits": {
+    "Erdos396FirstShell.demand_eq_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.central_binomial_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.binary_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.few_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.missing_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoints_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_eq_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.quotient_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.scale_deficit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.scale_deficit_interval_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.finite_deficit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.uniform_window_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.submask_mod_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_submask_deficit_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_deficit_eq_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_obstruction_for_all_submasks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.removal_sum_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.prefix_interval_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.full_suffix_submask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.root_bound_excludes_earlier_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.single_endpoint_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_prefix_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.combine_mask_certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.bound_from_pruned_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396BinaryResidueWeight.weight_iff_residue_walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396BinaryResidueWeight.lifts_to_binary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.quotient_bump": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.threshold_hits_eq_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.threshold_hits_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.strided_step_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.strided_interval_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.binary_pass_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.suffix_without_borrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.filled_low_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.suffix_with_borrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.joint_progression_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.strided_mask_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.width26_strided_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.width26_mask_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.width28_strided_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.width28_mask_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.width28_mixed_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.width28_requires_mixed_among_six": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.floor_normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.floor_rotate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.euclidean_floor_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.euclidean_hits_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Strided.trillion_term_example": []
+  },
+  "baseline": [
+    {
+      "stridedThresholds": 12000,
+      "floorSums": 12000
+    },
+    {
+      "width": 26,
+      "strided": false,
+      "cut": 134217728,
+      "slices": 34,
+      "binarySurvivors": 348073,
+      "binaryExcluded": 273543,
+      "oddNodes": 235044,
+      "individual": 213429,
+      "earlier": 13532,
+      "largestNewGroup": {},
+      "multiCap": 0,
+      "mixedNodes": 0,
+      "largestMixedGroup": {}
+    },
+    {
+      "width": 26,
+      "strided": true,
+      "cut": 134217728,
+      "slices": 34,
+      "binarySurvivors": 348073,
+      "binaryExcluded": 273543,
+      "oddNodes": 185347,
+      "individual": 145032,
+      "earlier": 13532,
+      "largestNewGroup": {
+        "p": 3,
+        "lo": 532675054,
+        "hi": 532676590,
+        "stride": 64,
+        "bits": 5,
+        "cap": 2,
+        "masks": 16,
+        "basic": 0,
+        "strided": 1
+      },
+      "multiCap": 0,
+      "mixedNodes": 0,
+      "largestMixedGroup": {}
+    },
+    {
+      "width": 28,
+      "strided": false,
+      "cut": 536870912,
+      "slices": 37,
+      "binarySurvivors": 524533,
+      "binaryExcluded": 418116,
+      "oddNodes": 326945,
+      "individual": 299415,
+      "earlier": 18257,
+      "largestNewGroup": {},
+      "multiCap": 0,
+      "mixedNodes": 0,
+      "largestMixedGroup": {}
+    },
+    {
+      "width": 28,
+      "strided": true,
+      "cut": 536870912,
+      "slices": 37,
+      "binarySurvivors": 524533,
+      "binaryExcluded": 418116,
+      "oddNodes": 308151,
+      "individual": 264100,
+      "earlier": 18257,
+      "largestNewGroup": {
+        "p": 3,
+        "lo": 2130704109,
+        "hi": 2130704365,
+        "stride": 64,
+        "bits": 3,
+        "cap": 1,
+        "masks": 4,
+        "basic": 0,
+        "strided": 1
+      },
+      "multiCap": 0,
+      "mixedNodes": 0,
+      "largestMixedGroup": {}
+    }
+  ],
+  "mixed": [
+    {
+      "stridedThresholds": 12000,
+      "floorSums": 12000
+    },
+    {
+      "width": 26,
+      "strided": true,
+      "cut": 134217728,
+      "slices": 34,
+      "binarySurvivors": 348073,
+      "binaryExcluded": 273543,
+      "oddNodes": 107326,
+      "individual": 76418,
+      "earlier": 13532,
+      "largestNewGroup": {
+        "p": 3,
+        "lo": 532675054,
+        "hi": 532676590,
+        "stride": 64,
+        "bits": 5,
+        "cap": 2,
+        "masks": 16,
+        "basic": 0,
+        "strided": 1
+      },
+      "multiCap": 32,
+      "mixedNodes": 22478,
+      "largestMixedGroup": {
+        "lo": 536869918,
+        "hi": 536870910,
+        "stride": 32,
+        "bits": 5,
+        "cap": 5,
+        "masks": 32,
+        "intervalTerms": 32,
+        "primes": [
+          3
+        ]
+      }
+    },
+    {
+      "width": 28,
+      "strided": true,
+      "cut": 536870912,
+      "slices": 37,
+      "binarySurvivors": 524533,
+      "binaryExcluded": 418116,
+      "oddNodes": 194082,
+      "individual": 148997,
+      "earlier": 18257,
+      "largestNewGroup": {
+        "p": 3,
+        "lo": 2145124143,
+        "hi": 2145124335,
+        "stride": 64,
+        "bits": 2,
+        "cap": 2,
+        "masks": 4,
+        "basic": 0,
+        "strided": 1
+      },
+      "multiCap": 32,
+      "mixedNodes": 31869,
+      "largestMixedGroup": {
+        "lo": 2143288351,
+        "hi": 2143289343,
+        "stride": 32,
+        "bits": 5,
+        "cap": 5,
+        "masks": 32,
+        "intervalTerms": 32,
+        "primes": [
+          3,
+          5,
+          13
+        ]
+      }
+    }
+  ]
+}
