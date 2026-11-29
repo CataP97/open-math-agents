@@ -10,7 +10,8 @@ and 661. Lean proves that the following equality is impossible.
 
 This settles the mathematical assertion needed for the 47 row of
 PR #81371, with exponent bound 20000. The exact step file
-`ExactH3.lean` passed the project linter against that pinned reduction.
+`ExactH3.lean` was accepted by the local project checker against that
+pinned reduction with only the standard three axioms.
 [Parent reduction](https://github.com/lefttosolve2/open-math-agents/pull/81371)
 
 The seed and a large prime divisor of the seed reserve two of the

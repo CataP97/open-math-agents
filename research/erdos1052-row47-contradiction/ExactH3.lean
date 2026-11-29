@@ -113,14 +113,14 @@ abbrev excluded : Finset ℕ := {7,17,23,31,47,67,83,331,661}
 
 set_option maxRecDepth 12000 in
 private theorem even_multiplier_table : ∀ m : Fin 94, 2 ≤ m.val → m.val%2=0 →
-    ordCompl[2] m.val ∣ 81 ∨ ∃ t : Fin 47, 3<t.val ∧ t.val.Prime ∧ t.val∣m.val := by
+    ordCompl[2] m.val ∣ 81 ∨ ∃ t : Fin 47, 3 < t.val ∧ t.val.Prime ∧ t.val ∣ m.val := by
   decide +kernel
 
 theorem admissible_edge {r i b : ℕ} (rp : r.Prime) (ip : i.Prime)
     (r3 : 3 < r) (i3 : 3 < i) (clear : i ∉ excluded) (div : r ∣ i+1)
-    (source : ∀ t : ℕ, t.Prime → 3<t → t∣i+1 → 47≤t)
-    (budget : i<20000 → (i+1).factorization 3 ≤ b) :
-    2*r ≤ i+1 ∧ (94*r ≤ i+1 ∨ ∃ m∈multipliers b r, i=m*r-1) := by
+    (source : ∀ t : ℕ, t.Prime → 3 < t → t ∣ i+1 → 47 ≤ t)
+    (budget : i < 20000 → (i+1).factorization 3 ≤ b) :
+    2*r ≤ i+1 ∧ (94*r ≤ i+1 ∨ ∃ m ∈ multipliers b r, i=m*r-1) := by
   obtain ⟨m,eq⟩ := div
   have ro := Nat.odd_iff.mp (rp.odd_of_ne_two (by omega))
   have io := Nat.odd_iff.mp (ip.odd_of_ne_two (by omega))
@@ -129,18 +129,18 @@ theorem admissible_edge {r i b : ℕ} (rp : r.Prime) (ip : i.Prime)
     rw [Nat.mul_mod,ro,one_mul,Nat.mod_mod] at h
     omega
   have m2 : 2 ≤ m := by
-    have m0 : m≠0 := by intro h; simp [h] at eq
+    have m0 : m ≠ 0 := by intro h; simp [h] at eq
     omega
   have eq' : i+1=m*r := eq.trans (Nat.mul_comm _ _)
   refine ⟨eq' ▸ Nat.mul_le_mul_right r m2,?_⟩
-  by_cases hm : 94≤m
+  by_cases hm : 94 ≤ m
   · exact Or.inl (eq' ▸ Nat.mul_le_mul_right r hm)
   right
-  have small : m<94 := by omega
+  have small : m < 94 := by omega
   have odd : ordCompl[2] m ∣ 81 := by
     rcases even_multiplier_table ⟨m,small⟩ m2 even with odd | ⟨t,t3,tp,tm⟩
     · exact odd
-    · have big := source t.val tp t3 (tm.trans (show m∣i+1 from ⟨r,eq'⟩))
+    · have big := source t.val tp t3 (tm.trans (show m ∣ i+1 from ⟨r,eq'⟩))
       exact (Nat.not_le_of_lt t.isLt big).elim
   have form : i=m*r-1 := by omega
   refine ⟨m,Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨m2,small⟩,even,odd,?_⟩,form⟩
@@ -153,9 +153,9 @@ theorem admissible_edge {r i b : ℕ} (rp : r.Prime) (ip : i.Prime)
   obtain ⟨k,_,hk⟩ := (Nat.dvd_prime_pow Nat.prime_three).mp odd
   have k3 : (ordCompl[2] m).factorization 3 = k := by
     rw [hk,Nat.factorization_pow_self Nat.prime_three]
-  have inc := (Nat.factorization_le_iff_dvd (Nat.ne_of_gt (by omega : 0<m))
-    (Nat.succ_ne_zero i)).mpr (show m∣i+1 from ⟨r,eq'⟩) 3
-  rw [Nat.factorization_ordCompl,Finsupp.erase_ne (by decide : (3:ℕ)≠2)] at k3
+  have inc := (Nat.factorization_le_iff_dvd (Nat.ne_of_gt (by omega : 0 < m))
+    (Nat.succ_ne_zero i)).mpr (show m ∣ i+1 from ⟨r,eq'⟩) 3
+  rw [Nat.factorization_ordCompl,Finsupp.erase_ne (by decide : (3:ℕ) ≠ 2)] at k3
   have kb := inc.trans (budget (by omega))
   rw [hk]
   exact pow_dvd_pow 3 (k3 ▸ kb)
@@ -176,9 +176,9 @@ theorem small_terminal_table : ∀ r : Fin 601, 53 ≤ r.val → r.val.Prime →
     r.val ∉ ({7,17,23,31,47,67,83,331,661}:Finset ℕ) → ordCompl[2] (r.val+1) ∣ 34263 →
     r.val ∈ smallCandidates := by decide +kernel
 
-def ternary (L : Finset ℕ) : ℕ := ∑ r∈L,(r+1).factorization 3
+def ternary (L : Finset ℕ) : ℕ := ∑ r ∈ L,(r+1).factorization 3
 
-def other (L : Finset ℕ) : ℕ := ∑ r∈L,(r+1).factorization 47
+def other (L : Finset ℕ) : ℕ := ∑ r ∈ L,(r+1).factorization 47
 
 /-- Upper bounds for the depth-three potentials in millionths. -/
 def scaled (budget r : ℕ) : ℕ :=
@@ -215,19 +215,19 @@ private def sieveDivisors : List ℕ :=
   [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,
     101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197]
 
-def passesSieve (v : ℕ) : Prop := if v≤197 then v.Prime else v.gcd sieveDivisors.prod=1
+def passesSieve (v : ℕ) : Prop := if v ≤ 197 then v.Prime else v.gcd sieveDivisors.prod=1
 
 instance (v : ℕ) : Decidable (passesSieve v) := by
   unfold passesSieve
   infer_instance
 
 theorem prime_passes_sieve {v : ℕ} (hp : v.Prime) : passesSieve v := by
-  by_cases small : v≤197
+  by_cases small : v ≤ 197
   · simpa [passesSieve,small] using hp
-  have free : ¬v∣sieveDivisors.prod := by
+  have free : ¬v ∣ sieveDivisors.prod := by
     intro h
     obtain ⟨r,hr,div⟩ := (Prime.dvd_prod_iff hp.prime).mp h
-    have props : ∀ r∈sieveDivisors, 0<r ∧ r≤197 := by decide +kernel
+    have props : ∀ r ∈ sieveDivisors, 0 < r ∧ r ≤ 197 := by decide +kernel
     exact small ((Nat.le_of_dvd (props r hr).1 div).trans (props r hr).2)
   simpa [passesSieve,small] using (hp.coprime_iff_not_dvd.mpr free).gcd_eq_one
 
@@ -241,7 +241,7 @@ instance (b r m : ℕ) : Decidable (viable b r m) := by
 
 def viableMultipliers (b r : ℕ) : List ℕ := vettedMultipliers.filter (fun m => decide (viable b r m))
 
-theorem viable_of_multiplier {b r m : ℕ} (h : m∈multipliers b r) : m∈viableMultipliers b r := by
+theorem viable_of_multiplier {b r m : ℕ} (h : m ∈ multipliers b r) : m ∈ viableMultipliers b r := by
   obtain ⟨range,even,odd,rest⟩ := Finset.mem_filter.mp h
   have bounds := Finset.mem_Ico.mp range
   exact List.mem_filter.mpr
@@ -252,28 +252,28 @@ def scale : ℕ := 1000000000
 
 def upperDiv (n d : ℕ) : ℕ := (n+d-1)/d
 
-private theorem upperDiv_scaled (n d : ℕ) (dp : 0<d) :
+private theorem upperDiv_scaled (n d : ℕ) (dp : 0 < d) :
     (n:ℚ)/(d:ℚ) ≤ (upperDiv (n*scale) d:ℚ)/(scale:ℚ) := by
   have h := Nat.div_add_mod (n*scale+d-1) d
   have rem := Nat.mod_lt (n*scale+d-1) dp
   have bound : n*scale ≤ d * upperDiv (n*scale) d := by
     unfold upperDiv
     omega
-  have dq : (0:ℚ)<d := by exact_mod_cast dp
-  have sq : (0:ℚ)<scale := by norm_num [scale]
+  have dq : (0:ℚ) < d := by exact_mod_cast dp
+  have sq : (0:ℚ) < scale := by norm_num [scale]
   have num : (n:ℚ)*scale ≤ (d:ℚ)*upperDiv (n*scale) d := by exact_mod_cast bound
   apply (div_le_div_iff₀ dq sq).mpr
   linarith
 
-private theorem roundGeneric {r : ℕ} (r3 : 3<r) :
+private theorem roundGeneric {r : ℕ} (r3 : 3 < r) :
     generic r ≤ (upperDiv (2*scale) (r-1):ℚ)/scale := by
   have h := upperDiv_scaled 2 (r-1) (by omega)
-  simpa [generic,Nat.cast_sub (show 1≤r by omega)] using h
+  simpa [generic,Nat.cast_sub (show 1 ≤ r by omega)] using h
 
-private theorem roundTail {r : ℕ} (r3 : 3<r) :
+private theorem roundTail {r : ℕ} (r3 : 3 < r) :
     tail r ≤ (upperDiv (2*scale) (94*r-2):ℚ)/scale := by
   have h := upperDiv_scaled 2 (94*r-2) (by omega)
-  simpa [tail,Nat.cast_sub (show 2≤94*r by omega)] using h
+  simpa [tail,Nat.cast_sub (show 2 ≤ 94*r by omega)] using h
 
 private theorem roundCost (r : ℕ) :
     cost r ≤ (upperDiv scale (r+1):ℚ)/scale := by
@@ -288,7 +288,7 @@ private theorem natMax_initial (xs : List ℕ) (x : ℕ) : x ≤ natMax xs x := 
   | nil => exact le_rfl
   | cons a xs ih => exact (le_max_right _ _).trans (ih _)
 
-private theorem natMax_member {xs : List ℕ} {v : ℕ} (mem : v∈xs) (x : ℕ) :
+private theorem natMax_member {xs : List ℕ} {v : ℕ} (mem : v ∈ xs) (x : ℕ) :
     v ≤ natMax xs x := by
   induction xs generalizing x with
   | nil => exact False.elim (List.not_mem_nil mem)
@@ -299,22 +299,22 @@ private theorem natMax_member {xs : List ℕ} {v : ℕ} (mem : v∈xs) (x : ℕ)
 
 def integerCap (b : ℕ) : ℕ → ℕ → ℕ
   | 0,r => upperDiv (2*scale) (r-1)
-  | d+1,r => if 20000≤r then upperDiv (2*scale) (r-1) else
+  | d+1,r => if 20000 ≤ r then upperDiv (2*scale) (r-1) else
     upperDiv scale (r+1)+natMax
       ((viableMultipliers b r).map (fun m => integerCap b d (m*r-1)))
       (upperDiv (2*scale) (94*r-2))
 
-private theorem cast_scaled_le {v w : ℕ} (h : v≤w) :
+private theorem cast_scaled_le {v w : ℕ} (h : v ≤ w) :
     (v:ℚ)/scale ≤ (w:ℚ)/scale := by
   apply div_le_div_of_nonneg_right (by exact_mod_cast h)
   norm_num [scale]
 
-theorem potential_le_integer (b d r : ℕ) (r3 : 3<r) :
+theorem potential_le_integer (b d r : ℕ) (r3 : 3 < r) :
     potential b d r ≤ (integerCap b d r:ℚ)/scale := by
   induction d generalizing r with
   | zero => exact roundGeneric r3
   | succ d ih =>
-    change min (potential b d r) (if 20000≤r then generic r else
+    change min (potential b d r) (if 20000 ≤ r then generic r else
       cost r+(gains (fun i => potential b d i) b r).max' (gains_nonempty ..)) ≤ _
     apply (min_le_right _ _).trans
     rw [integerCap]
@@ -322,7 +322,7 @@ theorem potential_le_integer (b d r : ℕ) (r3 : 3<r) :
     · exact roundGeneric r3
     let vals := (viableMultipliers b r).map (fun m => integerCap b d (m*r-1))
     let t := upperDiv (2*scale) (94*r-2)
-    have cap : (gains (fun i => potential b d i) b r).max' (gains_nonempty ..) ≤
+    have cap : (gains (fun i => potential b d i) b r).max' (gains_nonempty ..) ≤ 
         (natMax vals t:ℚ)/scale := by
       apply Finset.max'_le
       intro x hx
@@ -331,21 +331,21 @@ theorem potential_le_integer (b d r : ℕ) (r3 : 3<r) :
       · obtain ⟨m,allowed,rfl⟩ := Finset.mem_image.mp hm
         have m2 := (Finset.mem_Ico.mp (Finset.mem_filter.mp allowed).1).1
         have grow := Nat.mul_le_mul_right r m2
-        have vr : 3<m*r-1 := by omega
-        have member : integerCap b d (m*r-1)∈vals :=
+        have vr : 3 < m*r-1 := by omega
+        have member : integerCap b d (m*r-1) ∈ vals :=
           List.mem_map.mpr ⟨m,viable_of_multiplier allowed,rfl⟩
         exact (ih _ vr).trans (cast_scaled_le (natMax_member member t))
     exact (add_le_add (roundCost r) cap).trans_eq (by dsimp [vals,t]; push_cast; ring)
 
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
-theorem integer_table : ∀ b : Fin 5, ∀ r∈smallCandidates,
+theorem integer_table : ∀ b : Fin 5, ∀ r ∈ smallCandidates,
     integerCap b.val 3 r ≤ 1000*scaled b.val r := by decide +kernel
 
-theorem integer_checked : ∀ b : Fin 5, ∀ r∈smallCandidates,
+theorem integer_checked : ∀ b : Fin 5, ∀ r ∈ smallCandidates,
     potential b.val 3 r ≤ (scaled b.val r:ℚ)/1000000 := by
   intro b r hr
-  have positive : ∀ r∈smallCandidates,3<r := by decide +kernel
+  have positive : ∀ r ∈ smallCandidates,3 < r := by decide +kernel
   apply (potential_le_integer _ _ _ (positive r hr)).trans
   calc
     _ ≤ ((1000*scaled b.val r:ℕ):ℚ)/scale := cast_scaled_le (integer_table b r hr)
@@ -357,13 +357,13 @@ namespace Erdos1052Row47Paths
 open Finset
 
 def completeCap (L : Finset ℕ) : ℚ :=
-  (∑ r∈L,(scaled (4-ternary L) r:ℚ)/1000000)+
+  (∑ r ∈ L,(scaled (4-ternary L) r:ℚ)/1000000)+
     2*(paidSlack L:ℚ)/600+1/1024+1/10000
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 theorem complete_profiles : ∀ L ∈ smallCandidates.powerset, ternary L ≤ 4 → other L ≤ 1 →
-    2^15*(∏ r∈L,(r+1)) < 34263*(∏ r∈L,r) →
+    2^15*(∏ r ∈ L,(r+1)) < 34263*(∏ r ∈ L,r) →
     completeCap L < threshold := by decide +kernel
 
 end Erdos1052Row47Paths
@@ -380,7 +380,7 @@ theorem reserve_four {R : Finset ℕ} {p : ℕ}
     (bal : (2^p+1)*(∏ r ∈ R,(r+1))=2^(p-15)*34263*(∏ r ∈ R,r)) :
     ∃ z ∈ R, 20000 < z ∧ (∑ r ∈ R.erase z,(r+1).factorization 3) ≤ 4 := by
   classical
-  have dp : 0<2^p+1 := by positivity
+  have dp : 0 < 2^p+1 := by positivity
   have ledger := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H1_R1.singleton_ledger (q:=47) (b:=6) dp (by decide : (47:ℕ).Prime) pr bal
   have odd := pp.odd_of_ne_two (by omega)
   obtain ⟨d,ed,dm⟩ := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.exists_quot_mod (z:=2) odd
@@ -388,27 +388,27 @@ theorem reserve_four {R : Finset ℕ} {p : ℕ}
   change d%3=p%3 at dm
   obtain ⟨z,zp,dz,zm⟩ := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.exists_prime_mod3 d (dm.trans pm)
   have zs : z ∣ 2^p+1 := dz.trans ⟨3,by omega⟩
-  have zh : z≠2 := by
+  have zh : z ≠ 2 := by
     rintro rfl
-    have even := dvd_pow_self 2 (by omega : p≠0)
+    have even := dvd_pow_self 2 (by omega : p ≠ 0)
     omega
   have z3 : 3 < z := by have := zp.two_le; omega
   have zbig := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1.seed_above pp odd zp z3 zs
   have zR : z ∈ R := by
     by_contra no
     have l := ledger z
-    simp only [if_neg zh,if_neg (show z≠3 by omega),if_neg no,if_neg (show z≠47 by omega),
+    simp only [if_neg zh,if_neg (show z ≠ 3 by omega),if_neg no,if_neg (show z ≠ 47 by omega),
       Nat.add_zero] at l
     have live := zp.factorization_pos_of_dvd dp.ne' zs
     omega
-  have no3 : 3∉R := fun h => (Nat.lt_irrefl 3) (pr 3 h).2
+  have no3 : 3 ∉ R := fun h => (Nat.lt_irrefl 3) (pr 3 h).2
   have l := ledger 3
   norm_num [no3] at l
   have seed := Nat.prime_three.factorization_pos_of_dvd dp.ne'
     (show 3 ∣ 2^p+1 from ⟨d,by omega⟩)
   have successor := Nat.prime_three.factorization_pos_of_dvd (Nat.succ_ne_zero z)
     (show 3 ∣ z+1 by omega)
-  change 0<(z+1).factorization 3 at successor
+  change 0 < (z+1).factorization 3 at successor
   have rest := Finset.sum_erase_add (f:=fun r : ℕ => (r+1).factorization 3) R zR
   exact ⟨z,zR,by omega,by omega⟩
 
@@ -435,20 +435,20 @@ lemma unique_parent {R : Finset ℕ} {D k c : ℕ}
   intro r hr i hi j hj di dj
   by_contra ne
   obtain ⟨rp,r2,rc⟩ := pr r hr
-  have nn : ∀ q∈R, q≠0 := fun q hq => (pr q hq).1.ne_zero
+  have nn : ∀ q ∈ R, q ≠ 0 := fun q hq => (pr q hq).1.ne_zero
   have ledger := congrArg (fun m : ℕ => m.factorization r) bal
-  change (D*(∏q∈R,(q+1))).factorization r = (2^k*c*(∏q∈R,q)).factorization r at ledger
+  change (D*(∏q ∈ R,(q+1))).factorization r = (2^k*c*(∏q ∈ R,q)).factorization r at ledger
   rw [Nat.factorization_mul hD.ne' (Finset.prod_ne_zero_iff.mpr (fun q _ => Nat.succ_ne_zero q)),
     Nat.factorization_mul (by positivity) (Finset.prod_ne_zero_iff.mpr nn),
     Nat.factorization_mul (by positivity) hc.ne', Finsupp.add_apply, Finsupp.add_apply,
     Finsupp.add_apply, Nat.factorization_prod_apply (fun q _ => Nat.succ_ne_zero q),
     Nat.factorization_prod_apply nn, Nat.factorization_eq_zero_of_not_dvd rc,
     Nat.Prime.factorization_pow Nat.prime_two, Finsupp.single_apply] at ledger
-  have sums : (∑ q∈R, q.factorization r) = 1 := by
-    calc _ = ∑ q∈R, (if q=r then 1 else 0) := Finset.sum_congr rfl (fun q hq => by
+  have sums : (∑ q ∈ R, q.factorization r) = 1 := by
+    calc _ = ∑ q ∈ R, (if q=r then 1 else 0) := Finset.sum_congr rfl (fun q hq => by
            rw [(pr q hq).1.factorization]; simp [Finsupp.single_apply])
          _ = _ := by simp [hr]
-  simp [show 2≠r by omega,sums] at ledger
+  simp [show 2 ≠ r by omega,sums] at ledger
   have vi := rp.factorization_pos_of_dvd (Nat.succ_ne_zero i) di
   have vj := rp.factorization_pos_of_dvd (Nat.succ_ne_zero j) dj
   change 0 < (i+1).factorization r at vi
@@ -459,11 +459,11 @@ lemma unique_parent {R : Finset ℕ} {D k c : ℕ}
   omega
 
 private theorem charge_mono (L K : Finset ℕ) (sub : L ⊆ K) (q : ℕ) :
-    (∑ r∈L,(r+1).factorization q) ≤ ∑ r∈K,(r+1).factorization q :=
+    (∑ r ∈ L,(r+1).factorization q) ≤ ∑ r ∈ K,(r+1).factorization q :=
   Finset.sum_le_sum_of_subset_of_nonneg sub (by simp)
 
 private theorem largePaidCard {L U : Finset ℕ} (apart : Disjoint L U)
-    (pay : ∀ r∈U,3∣r+1 ∨ 47∣r+1) (three : ternary (L∪U) ≤ 4) (fortySeven : other (L∪U) ≤ 1) :
+    (pay : ∀ r ∈ U,3 ∣ r+1 ∨ 47 ∣ r+1) (three : ternary (L∪U) ≤ 4) (fortySeven : other (L∪U) ≤ 1) :
     U.card ≤ paidSlack L := by
   have cnt : U.card ≤ ternary U + other U := by
     have unit (r : ℕ) (hr : r ∈ U) : 1 ≤ (r+1).factorization 3 + (r+1).factorization 47 := by
@@ -490,7 +490,7 @@ private theorem potential_bound {r b : ℕ} (lo : 3 < r) :
   apply (div_le_div_iff₀ (by linarith) (by positivity)).mpr
   linarith
 
-private theorem largeCap {r d b : ℕ} (floor : d+1 ≤ r) (pos : 0<d) :
+private theorem largeCap {r d b : ℕ} (floor : d+1 ≤ r) (pos : 0 < d) :
     potential b 3 r ≤ 2/(d:ℚ) := by
   apply (potential_le_generic b 3 r).trans
   have high : (d:ℚ)+1 ≤ r := by exact_mod_cast floor
@@ -501,11 +501,11 @@ private theorem largeCap {r d b : ℕ} (floor : d+1 ≤ r) (pos : 0<d) :
 
 set_option maxHeartbeats 3000000 in
 theorem row47_implication
-    (potential_table : ∀ b : Fin 5, ∀ r∈smallCandidates,
+    (potential_table : ∀ b : Fin 5, ∀ r ∈ smallCandidates,
       potential b.val 3 r ≤ (scaled b.val r:ℚ)/1000000)
     (complete_profiles : ∀ L ∈ smallCandidates.powerset, ternary L ≤ 4 → other L ≤ 1 →
-      2^15*(∏ r∈L,(r+1)) < 34263*(∏ r∈L,r) →
-      ((∑ r∈L,(scaled (4-ternary L) r:ℚ)/1000000)+
+      2^15*(∏ r ∈ L,(r+1)) < 34263*(∏ r ∈ L,r) →
+      ((∑ r ∈ L,(scaled (4-ternary L) r:ℚ)/1000000)+
         2*(paidSlack L:ℚ)/600+1/1024+1/10000) < threshold)
     {R : Finset ℕ} {p : ℕ}
     (pp : p.Prime) (big : 20000 < p) (pm : p%3=2)
@@ -529,7 +529,7 @@ theorem row47_implication
     right
     by_contra outside
     have l := led t
-    simp only [if_neg (show t≠2 by omega),if_neg (show t≠3 by omega),if_neg outside,
+    simp only [if_neg (show t ≠ 2 by omega),if_neg (show t ≠ 3 by omega),if_neg outside,
       if_neg paid,Nat.add_zero] at l
     have s := Finset.single_le_sum (f:=fun i : ℕ => (i+1).factorization t)
       (fun _ _ => Nat.zero_le _) hr
@@ -554,12 +554,12 @@ theorem row47_implication
   have eSub : E ⊆ R := Finset.filter_subset _ _
   have leaf {r : ℕ} (hr : r ∈ E) (t : ℕ) (ht : t ∈ R) : ¬t ∣ r+1 :=
     fun d => (Finset.mem_filter.mp hr).2 ⟨t,ht,d⟩
-  have child (i : ℕ) (hi : i ∈ R \ E) : ∃ r ∈ R,r∣i+1 := by
+  have child (i : ℕ) (hi : i ∈ R \ E) : ∃ r ∈ R,r ∣ i+1 := by
     by_contra missing
     obtain ⟨mem,no⟩ := Finset.mem_sdiff.mp hi
     exact no (Finset.mem_filter.mpr ⟨mem,missing⟩)
   let T := E.erase z
-  let F := T.filter (fun r => r=127 ∨ 3∣r+1 ∨ 47∣r+1)
+  let F := T.filter (fun r => r=127 ∨ 3 ∣ r+1 ∨ 47 ∣ r+1)
   let P := T \ F
   let L := F.filter (· ≤ 600)
   let U := F \ L
@@ -587,8 +587,8 @@ theorem row47_implication
     exact small r (lE hr) (Finset.mem_filter.mp hr).2
   have l3 : ternary L ≤ 4 := (charge_mono L (R.erase z) lPast 3).trans budget
   have l47 : other L ≤ 1 := (charge_mono L R (lF.trans fR) 47).trans total47
-  have b5 : b<5 := by dsimp [b]; omega
-  have move : (∑ r∈R,cost r) ≤ ∑ r∈E,potential b 3 r := by
+  have b5 : b < 5 := by dsimp [b]; omega
+  have move : (∑ r ∈ R,cost r) ≤ ∑ r ∈ E,potential b 3 r := by
     apply transport R E eSub cost (potential b 3) (potential b 3)
     · intro r hr
       simpa only [ite_self] using cost_le_potential b 3 r (primes r hr).2
@@ -596,7 +596,7 @@ theorem row47_implication
     · exact uniq
     · intro r hr i hi di
       have iL : i ∉ L := fun h => leaf (lE h) r hr di
-      have smallBudget (ilo : i<20000) : (i+1).factorization 3 ≤ b := by
+      have smallBudget (ilo : i < 20000) : (i+1).factorization 3 ≤ b := by
         have ins : insert i L ⊆ R.erase z := Finset.insert_subset_iff.mpr
           ⟨Finset.mem_erase.mpr ⟨by omega,hi⟩,lPast⟩
         have val := (charge_mono (insert i L) (R.erase z) ins 3).trans budget
@@ -612,17 +612,17 @@ theorem row47_implication
             · have := (pr t h).2.1
               omega) smallBudget
       simpa only [ite_self] using potential_step (primes r hr).2 (primes i hi).2 grow edge 3
-  have purePays (r : ℕ) (hr : r ∈ P) : ¬3∣r+1 ∧ ¬47∣r+1 := by
+  have purePays (r : ℕ) (hr : r ∈ P) : ¬3 ∣ r+1 ∧ ¬47 ∣ r+1 := by
     have hm := Finset.mem_sdiff.mp hr
     exact not_or.mp (fun h => hm.2 (Finset.mem_filter.mpr ⟨hm.1,Or.inr h⟩))
-  have purePowers (r : ℕ) (hr : r ∈ P) : ∃ e : ℕ, 13≤e ∧ r+1=2^e := by
+  have purePowers (r : ℕ) (hr : r ∈ P) : ∃ e : ℕ, 13 ≤ e ∧ r+1=2^e := by
     have rR := tR (pT hr)
     have rE := pE hr
     have clear := purePays r hr
     have rbig : 201 ≤ r := by
       by_contra! low
       have cases := small r rE (by omega)
-      have ne : r≠127 := fun h => (Finset.mem_sdiff.mp hr).2
+      have ne : r ≠ 127 := fun h => (Finset.mem_sdiff.mp hr).2
         (Finset.mem_filter.mpr ⟨pT hr,Or.inl h⟩)
       simp only [smallCandidates,paidCandidates,Finset.mem_insert,Finset.mem_singleton] at cases
       rcases cases with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
@@ -632,7 +632,7 @@ theorem row47_implication
     rcases source rR tp t3 d with he|inside
     · exact clear.2 (he ▸ d)
     · exact leaf rE t inside d
-  have pureCap : (∑ r∈P,potential b 3 r) ≤ 1/1024 := by
+  have pureCap : (∑ r ∈ P,potential b 3 r) ≤ 1/1024 := by
     apply le_trans _ (pure_tail P purePowers)
     exact Finset.sum_le_sum (fun r hr => potential_bound (primes r (tR (pT hr))).2)
   have lU : L∪U=F := Finset.union_sdiff_of_subset lF
@@ -640,14 +640,14 @@ theorem row47_implication
   have large (r : ℕ) (hr : r ∈ U) : 601 ≤ r := by
     by_contra! low
     exact (Finset.mem_sdiff.mp hr).2 (Finset.mem_filter.mpr ⟨uF hr,by omega⟩)
-  have counts (r : ℕ) (hr : r ∈ U) : 3∣r+1 ∨ 47∣r+1 :=
+  have counts (r : ℕ) (hr : r ∈ U) : 3 ∣ r+1 ∨ 47 ∣ r+1 :=
     (Finset.mem_filter.mp (uF hr)).2.resolve_left (by have := large r hr; omega)
   have count := largePaidCard apart counts
     (by rw [lU]; exact (charge_mono F (R.erase z) fPast 3).trans budget)
     (by rw [lU]; exact (charge_mono F R fR 47).trans total47)
-  have payCap : (∑ r∈U,potential b 3 r) ≤ 2*(paidSlack L:ℚ)/600 := by
+  have payCap : (∑ r ∈ U,potential b 3 r) ≤ 2*(paidSlack L:ℚ)/600 := by
     calc
-      _ ≤ ∑ _∈U,(2/600:ℚ) := by
+      _ ≤ ∑ _ ∈ U,(2/600:ℚ) := by
         apply Finset.sum_le_sum
         intro r hr
         exact largeCap (d:=600) (large r hr) (by decide)
@@ -655,25 +655,25 @@ theorem row47_implication
         rw [Finset.sum_const,nsmul_eq_mul]
         have countQ : (U.card:ℚ) ≤ paidSlack L := by exact_mod_cast count
         linarith
-  have zCap : (∑ r∈E,potential b 3 r) ≤ (∑ r∈E.erase z,potential b 3 r)+1/10000 := by
-    by_cases he : z∈E
+  have zCap : (∑ r ∈ E,potential b 3 r) ≤ (∑ r ∈ E.erase z,potential b 3 r)+1/10000 := by
+    by_cases he : z ∈ E
     · rw [←Finset.sum_erase_add (f:=potential b 3) E he]
       have cap := largeCap (b:=b) (d:=20000) (r:=z) (by omega) (by decide)
       linarith
     · rw [Finset.erase_eq_of_notMem he]
       linarith
-  have lCap : (∑ r∈L,potential b 3 r) ≤ ∑ r∈L,(scaled b r:ℚ)/1000000 :=
+  have lCap : (∑ r ∈ L,potential b 3 r) ≤ ∑ r ∈ L,(scaled b r:ℚ)/1000000 :=
     Finset.sum_le_sum (fun r hr => potential_table ⟨b,b5⟩ r (lCandidates hr))
   have enough := price (p:=p) (v:=15) (c:=34263) (lF.trans fR) (by omega) bal
   have finite := complete_profiles L (Finset.mem_powerset.mpr lCandidates) l3 l47 enough
-  have split : (∑ r∈E.erase z,potential b 3 r) =
-      (∑ r∈L,potential b 3 r)+(∑ r∈U,potential b 3 r)+(∑ r∈P,potential b 3 r) := by
-    change (∑ r∈T,potential b 3 r) = _
+  have split : (∑ r ∈ E.erase z,potential b 3 r) =
+      (∑ r ∈ L,potential b 3 r)+(∑ r ∈ U,potential b 3 r)+(∑ r ∈ P,potential b 3 r) := by
+    change (∑ r ∈ T,potential b 3 r) = _
     rw [←Finset.sum_sdiff fT (f:=potential b 3),←Finset.sum_sdiff lF (f:=potential b 3)]
     ring
   have low := loss_lower (v:=15) (c:=34263) (by omega) (by omega) (by decide) bal
-  change threshold ≤ ∑ r∈R,cost r at low
-  change (∑ r∈L,(scaled b r:ℚ)/1000000)+2*(paidSlack L:ℚ)/600+1/1024+1/10000 <
+  change threshold ≤ ∑ r ∈ R,cost r at low
+  change (∑ r ∈ L,(scaled b r:ℚ)/1000000)+2*(paidSlack L:ℚ)/600+1/1024+1/10000 < 
     threshold at finite
   linarith only [move,lCap,pureCap,payCap,zCap,split,low,finite]
 
@@ -686,9 +686,9 @@ namespace Erdos1052Row47Paths
 open Finset
 
 theorem no_row47 {R : Finset ℕ} {p : ℕ}
-    (pp : p.Prime) (big : 20000<p) (pm : p%3=2)
-    (pr : ∀ r∈R,r.Prime ∧ 53≤r ∧ r∉excluded)
-    (bal : (2^p+1)*(∏r∈R,(r+1))=2^(p-15)*34263*(∏r∈R,r)) : False :=
+    (pp : p.Prime) (big : 20000 < p) (pm : p%3=2)
+    (pr : ∀ r ∈ R,r.Prime ∧ 53 ≤ r ∧ r ∉ excluded)
+    (bal : (2^p+1)*(∏r ∈ R,(r+1))=2^(p-15)*34263*(∏r ∈ R,r)) : False :=
   row47_implication integer_checked complete_profiles pp big pm pr bal
 
 end Erdos1052Row47Paths
