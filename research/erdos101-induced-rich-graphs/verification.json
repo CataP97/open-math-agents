@@ -1,0 +1,97 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredProblem": "Erdos101.erdos_101",
+  "relatedReduction": "Erdos101.erdos_101.R19.H2",
+  "relatedReductionCommit": "f306b81b95abf1b58cc8ae2560c8dfe98256b82f",
+  "relatedReductionSourceSha256": "7ebd56835fba6c40d3e3b47e2b9c2bd0bab42de100deb62d5efca8e9a0f56f76",
+  "reusedParabolaSourceGitBlob": "364de3d74cf9a81cd123d796832acf1b750d7e66",
+  "scope": "Exact finite realizations of prescribed rich edges and rich triangles.",
+  "auditedTheorems": {
+    "Erdos101RichGraphs.fresh_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.lineCount_insert_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.lineCount_insert_miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.other_line_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.realize_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.nonCollinearFor_of_lineCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.exact_four_point_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.AnchorGraph.0.Erdos101RichGraphs.rich_triangle_anchors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.realize_anchor_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ElevenAbscissae.graph_line_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ElevenAbscissae.collinear_parabola_card_le_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.ParabolaGraphs.0.Erdos101RichGraphs.parabola_anchors_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.realize_labelled_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RichGraphs.realize_complete_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": [
+    "1100 labelled graphs through five vertices with 1313 rich triangles.",
+    "Larger complete graphs (anchors, total points, rich triangles): [(7, 49, 35), (12, 144, 220), (20, 400, 1140)]."
+  ],
+  "sha256": {
+    "FreshWitness.lean": "b603c15f7f000a7d45a8471242842ae7673453ec7fa6b25c06c37e5f3774f7bc",
+    "RealizeLines.lean": "7896ba6ee74453ead9660e48daf39b5157e3746a460ef91c58c4c625d22f8b3b",
+    "AnchorGraph.lean": "ddf7ed9ac8b1b19c02a005ced75fa83e418b61bdf4043f67cd6940db9715e698",
+    "PlaneLines.lean": "4b6c538fba6886cac4e7a556aec4ea408072edbcbba887e2b237685154fd682a",
+    "ParabolaGraphs.lean": "ed996270a9c7cbc0fd7d760feffd5f9efbf8e5f7bd82a86abd46b7440385fecf",
+    "README.md": "aebc5ec51ef3e6842f9e5e1ca4ee8acb5fa489cbd2ee8c3b5b129821f416e39e",
+    "replay.py": "25ee00a39dc782d8844e9deabab05ff6d7529d7396361be014b996e7270ff710",
+    "verify.py": "c9c1713ff35199ed987fd477ba39d86bac25e582ef805db3c44eac1da6e84b2b"
+  }
+}
