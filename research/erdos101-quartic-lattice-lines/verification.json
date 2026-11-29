@@ -1,0 +1,297 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "latticeCommit": "b60e5755ee144d0ba0af6f56b00e8cfdcf8a8249",
+  "curvedCommit": "20fb4ac60d726c807f2ffed15e54def68e57df0f",
+  "ellipseCommit": "02b7c80e253831c20f7773330bb1a3a2a1d05b12",
+  "splitVerifierCommit": "774adbd5e1034b85896e7c7abe3f95aaad607235",
+  "splitVerifierSHA256": "5ced890c7873b4c41e7c5bc0b7750e2ce88969bacda0f651cd068cfeaba9efa3",
+  "priorVerifierSHA256": "36b39297dcbf6a614ea337fdbe57c54e167d9d404ede2a608eda8a5b0f1efa25",
+  "basisModules": {
+    "ParabolicGeometry.lean": "1d5cbb949c6361e2cbce011024dde4dcb8b6cb7de816cf59d8283ad4cf9f7942",
+    "LineSpan.lean": "4af2bd173d828f524994ab1813acdf8d4d951d29c1f8c80fb1ab27495a13144c",
+    "LatticeCount.lean": "9d1a7316c909405d3d8f872e31536371a459e13d08aca180a20c77c26e777b76",
+    "EuclideanLines.lean": "43106c7e86504190cee3fd88f4a0bdf0cabd687613ac97f200ab69639c1a8727",
+    "ConvexGap.lean": "0d5a33c41aa6c807aa6e7263129e77f165d79188c9f1ac2430b05f6660b26c19",
+    "RealLineCharts.lean": "9933c15c6e59686d5750e8cefc9ed9c74b35bc19ffd3c8f8be42eb89d5890615",
+    "RichGraph.lean": "74222cf36ede121af79a6995ec5e6d69cd31956a4570fd3dbb2ebbbbd42c4d4e",
+    "PairBudget.lean": "29f7f088efd71b0be7ab77efd929d77a2229032b1dfc7d4a4fbf406a7e4fd3ec",
+    "EllipsePolynomial.lean": "6aa1afaa0f087e5bec6b00ccbfc1f716f1e26f4d3ce9a7c749a402df453239b5",
+    "LatticeLine.lean": "a8490a7b353f1e72c03eb430475999d42623cbc1556dda62e6183063657ab963",
+    "RichEllipseLine.lean": "d23cd030774ddee18a017631797c2c32b58dde22ad072ddd21fd8f4219b9478d",
+    "EllipseCounting.lean": "9a2dcb16cd47d829c18a0adf75751a320d0213a07ad58f5d380df376140fe056"
+  },
+  "modules": {
+    "QuarticMoments.lean": "6098e17477b08354edab68d9bd389c59442c722624df6a99323a369c18624344",
+    "QuarticLineData.lean": "333da2088b080c43040ef5428eff20c98985a447b8055767c1eafa242c6e51e0",
+    "QuarticLineCount.lean": "483ee82ae7c9e3505831dfcb20bbca9602cfe6e2467cc914995da7588244df6a"
+  },
+  "audits": {
+    "Erdos101Parabolic.secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.balanced_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.strip_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.sharp_four_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.line_span_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.distinct_abscissae_determine_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.column_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_count_of_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.vertical_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.four_line_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_verticalLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_graphLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.lattice_line_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.curvature_secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_point_close_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.mem_verticalAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.line_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_abscissa_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.onAffine_ncard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.finite_four_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_by_forward_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_vertical_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_columns_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.restrict_form": [
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.completed_square": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.positive_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.gram_identity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.ordered_levels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.boundary_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.offset_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.primitive_segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.latticeRun_of_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.collinear_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.span_eq_of_direction_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.line_rich_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.direction_in_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.gcd_eq_one_of_bezout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.label_identifies_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101IntegralEllipses.four_line_divisor_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.moments_of_four_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.factor_at_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.affine_hits_iff_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.squared_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.radius_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.graph_x": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.graph_y": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.data_of_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.rich_line_divides_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.no_rich_line_below_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuarticLines.quartic_four_line_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "forms": 856,
+    "configurations": 3424,
+    "candidateLines": 350195,
+    "fourPointLines": 3187,
+    "negativeLeadingLines": 1314,
+    "tightRadiusLines": 22,
+    "maximumLines": 6
+  }
+}
