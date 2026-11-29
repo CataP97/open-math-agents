@@ -23,6 +23,11 @@ with the prime number theorem dependency supplied by the pinned proof
 library. The rank-three and higher-rank cases are combined by the
 merged reduction of part (ii). [Four-cycle formalization](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos765.lean#L21) · [Part (ii) reduction](https://github.com/lefttosolve2/open-math-agents/pull/3939) · [Rank-three proof](https://github.com/lefttosolve2/open-math-agents/pull/6881) · [Higher-rank proof](https://github.com/lefttosolve2/open-math-agents/pull/40530)
 
+`ValueSubmission.lean` gives the explicit function and proves the
+exact formal-conjectures statement under the equality with its
+designated answer placeholder. The local project axiom audit
+checks the solution with only that placeholder skipped.
+
 ## Exact thresholds for small vertex sets
 
 For $n<2t$, two $t$-edges cannot be disjoint, so all

@@ -100,6 +100,10 @@ def main():
             raise SystemExit(report)
         print(report.strip())
 
+        relative = module_path("ValueSubmission")
+        shutil.copyfile(here / relative, root / relative)
+        checked_module(root, "ValueSubmission", env)
+
 
 if __name__ == "__main__":
     main()
