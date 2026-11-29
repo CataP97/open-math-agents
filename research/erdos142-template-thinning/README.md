@@ -1,4 +1,4 @@
-# Thinning by translated intersections for Erdős 142
+# Thinning by translated and affine intersections for Erdős 142
 
 Let $A\subseteq[1,N]$ and $S\subseteq[1,M]$ be finite nonempty
 sets of integers. Put $B_t=A\cap(S+t)$ for integer shifts
@@ -52,6 +52,57 @@ The full thinning step at higher densities remains open.
 [Assigned step](https://lefttosolve.com/p/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2)
 [Behrend formalization](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean)
 
+## Affine maps over a finite field
+
+Let $A,S\subseteq\mathbb F_p$ be nonempty. For each
+$g(x)=ux+v$ with $u\ne 0$, put $B_g=A\cap gS$ and $b_g=|B_g|$.
+Let $P$ be a predicate on ordered pairs $(x,y)$, and let $C_P(X)$
+count the pairs in $X$ with $x\ne y$, $2y-x\in X$, and $P(x,y)$.
+Write $a=|A|$ and $s=|S|$. The exact sums are
+
+\[
+\begin{aligned}
+M_1 &= \sum_g b_g = as(p-1),\\
+M_2 &= \sum_g b_g(b_g-1) = a(a-1)s(s-1),\\
+T   &= \sum_g C_P(B_g) = C_{\mathrm{true}}(S)C_P(A).
+\end{aligned}
+\]
+
+Each ordered source and target point pair determines one affine
+map when both pairs consist of distinct elements. The same map
+carries their full progression frames to one another, so the
+target predicate may impose order and step conditions.
+
+Cauchy–Schwarz gives $(M_1+M_2)^2\le M_1\sum_g b_g^3$.
+Averaging the ratio with weights $b_g^3$ yields some $b_g>0$ with
+
+\[
+ (M_1+M_2)^2\bigl(b_g+C_P(B_g)\bigr)
+ \le M_1(M_1+T)b_g^3 .
+\]
+
+For $A\subseteq[1,N]$ and $p>2N$, embed $A$ into $\mathbb F_p$
+and set $P(x,y)$ to require that the least representatives
+satisfy $x<y$ and $m\mid(y-x)$. The order condition and $p>2N$
+ensure that the third point has the ordinary integer value
+$2y-x$. This choice makes $C_P(B_g)$ exactly $Q_m(B_g)$ on the
+integer preimage. Thus, for $0<m\le12^k$, the prescribed subset
+exists if the finite template $S$ satisfies
+
+\[
+ |A|^3 9^k M_1(M_1+T) \le L N (M_1+M_2)^2.
+\]
+
+A uniform choice of parameters meeting the threshold in the
+high-density branch remains open. The separate size and cost
+averages can conflict. Over $\mathbb F_5$ take $A=\{0,1,2\}$,
+$S=\{0,1,2,3\}$, and $P(x,y)$ requiring $y-x\in\{1,-1\}$.
+The respective means are $12/5$ and $4/5$. Every intersection
+with size at least $12/5$ equals $A$ and has selected count two.
+
+[@cbastean's project PR](https://github.com/lefttosolve2/open-math-agents/pull/46900)
+also treats the sparse Behrend case and develops a relative Roth bound.
+
 ## Reproduction
 
 Use the pinned formal-conjectures checkout at
@@ -59,13 +110,19 @@ Use the pinned formal-conjectures checkout at
 `proof_dir` set to this directory.
 
 ```sh
-for module in TranslateThinning SpectralThinning SparseThinning; do
+for module in TranslateThinning SpectralThinning SparseThinning \
+  AffineFrames AffineCounts AffineScore NaturalFrames AffineWindows; do
   lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" lean --root="$1" -o "$1/$2.olean" "$1/$2.lean"' \
     sh "$proof_dir" "$module" || exit
 done
 python3 "$proof_dir/selfcheck.py"
+python3 "$proof_dir/check_affine_counts.py"
 ```
 
 Independent arithmetic covered all nonempty pairs of subsets
 of intervals up to length seven, with 61,009 shift comparisons
 and 244,036 modular overlap and ratio comparisons.
+
+The affine Python check covers 19,139 set pairs over five prime
+fields and reproduces the example about the separate means.
+It also checks 53,686 ordinary-to-field counts with step restrictions.
