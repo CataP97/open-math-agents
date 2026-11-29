@@ -1,0 +1,241 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "e59e838cb5d61bf0d490b78202a2b71ff9d886b1",
+  "basisModules": {
+    "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+    "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1"
+  },
+  "modules": {
+    "PowerDeficit.lean": "c30ca0927986c9286b2229525b63429d8320d81c4b19b2624efa4b6f9d3efa5a",
+    "UniformWindow.lean": "426a82bb75fd38363ae1b78715fb3b9bb046a018c5a629fb329dca5a9b2b9125",
+    "MaskBranches.lean": "308ba61a04268ad920bfc716fe97ca844f3e9e75338361c0849371d242685f2b",
+    "PrunedBranches.lean": "aa31cefd839e214e713839e776ed9b8169280dcf72b3a1cde25c8646ada3b9c9",
+    "ExampleGroups.lean": "cc1b46ee749f261a1c0fe1697fd0724719d1f9089b7490917c4107f4ba418e00"
+  },
+  "audits": {
+    "Erdos396FirstShell.demand_eq_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.central_binomial_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.binary_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.few_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.missing_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoints_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_eq_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.quotient_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.scale_deficit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.scale_deficit_interval_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.finite_deficit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.uniform_window_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.submask_mod_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_submask_deficit_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_deficit_eq_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_obstruction_for_all_submasks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.removal_sum_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.prefix_interval_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.full_suffix_submask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.root_bound_excludes_earlier_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.single_endpoint_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.binary_prefix_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.combine_mask_certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.bound_from_pruned_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.width26_example_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrefixInterval.width28_example_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "singleScales": 29784,
+    "endpointIntervals": 50112,
+    "binarySubmaskWindows": 107491
+  },
+  "compression": [
+    {
+      "width": 26,
+      "masks": 621616,
+      "obstructedByPrime": {
+        "3": 328583,
+        "2": 57549,
+        "11": 10001,
+        "7": 14458,
+        "individual": 108018,
+        "5": 96717,
+        "13": 6290
+      },
+      "certificateNodes": {
+        "3": 30192,
+        "2": 41933,
+        "11": 1890,
+        "7": 2975,
+        "5": 9129,
+        "13": 1091
+      },
+      "remainingIndividual": 108018,
+      "certificateSavings": 426388,
+      "largestOddPrimeGroup": {
+        "prime": 3,
+        "lo": 536834175,
+        "endpoint": 536838143,
+        "bits": 12,
+        "slack": 5,
+        "fuel": 19,
+        "lowerDeficit": 1,
+        "masks": 1586
+      }
+    },
+    {
+      "width": 28,
+      "masks": 942649,
+      "obstructedByPrime": {
+        "11": 9127,
+        "individual": 169328,
+        "2": 125143,
+        "7": 57209,
+        "3": 509843,
+        "5": 61591,
+        "13": 10408
+      },
+      "certificateNodes": {
+        "11": 2254,
+        "2": 82950,
+        "7": 8700,
+        "3": 33144,
+        "5": 9976,
+        "13": 2002
+      },
+      "remainingIndividual": 169328,
+      "certificateSavings": 634295,
+      "largestOddPrimeGroup": {
+        "prime": 3,
+        "lo": 1610358783,
+        "endpoint": 1610481663,
+        "bits": 17,
+        "slack": 4,
+        "fuel": 21,
+        "lowerDeficit": 1,
+        "masks": 3214
+      }
+    }
+  ]
+}

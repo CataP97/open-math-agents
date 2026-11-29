@@ -1,0 +1,68 @@
+[
+  {
+    "width": 26,
+    "masks": 621616,
+    "obstructedByPrime": {
+      "3": 328583,
+      "2": 57549,
+      "11": 10001,
+      "7": 14458,
+      "individual": 108018,
+      "5": 96717,
+      "13": 6290
+    },
+    "certificateNodes": {
+      "3": 30192,
+      "2": 41933,
+      "11": 1890,
+      "7": 2975,
+      "5": 9129,
+      "13": 1091
+    },
+    "remainingIndividual": 108018,
+    "certificateSavings": 426388,
+    "largestOddPrimeGroup": {
+      "prime": 3,
+      "lo": 536834175,
+      "endpoint": 536838143,
+      "bits": 12,
+      "slack": 5,
+      "fuel": 19,
+      "lowerDeficit": 1,
+      "masks": 1586
+    }
+  },
+  {
+    "width": 28,
+    "masks": 942649,
+    "obstructedByPrime": {
+      "11": 9127,
+      "individual": 169328,
+      "2": 125143,
+      "7": 57209,
+      "3": 509843,
+      "5": 61591,
+      "13": 10408
+    },
+    "certificateNodes": {
+      "11": 2254,
+      "2": 82950,
+      "7": 8700,
+      "3": 33144,
+      "5": 9976,
+      "13": 2002
+    },
+    "remainingIndividual": 169328,
+    "certificateSavings": 634295,
+    "largestOddPrimeGroup": {
+      "prime": 3,
+      "lo": 1610358783,
+      "endpoint": 1610481663,
+      "bits": 17,
+      "slack": 4,
+      "fuel": 21,
+      "lowerDeficit": 1,
+      "masks": 3214
+    }
+  }
+]
