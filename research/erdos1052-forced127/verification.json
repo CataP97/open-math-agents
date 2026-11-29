@@ -1,0 +1,89 @@
+{
+  "ancestors": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.lean": "db938a8f01a743c26d9bce37f2dcc9348366e2a905f53cf64882f02231c98716",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1.lean": "17a5e828a42f69ba4e5207ca66ab3128c6398b4a930fe0acc64d0d74f4983ed4",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1.lean": "783bf83661c55c912db60ccdee0854368e8dbe144cf82dd21fe1fe3d3a80f937",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2.lean": "7aca32cc2c7d338f01ce2407255d71d309a8e3959ab3d0dddc500f3b5c8f9b1b",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1.lean": "04168fd00a9dea7ff0de5918e20d0f1ac421a5ef97d739c67b3084c03a211d52",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1.lean": "19ea79b1badcc0df351e0f9c35bfc4c25cecf3e26ebf250ffac05b0f2f04698a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1.lean": "a6441d6a7de83dcff443b9679d1cf9e5b2eac35e202d3be0e869c4ccb3d56602"
+  },
+  "arithmetic": {
+    "lower": "50163875839/1149675503616",
+    "margin": "4498423783/28741887590400",
+    "small_terminals": [
+      53,
+      71,
+      107,
+      127,
+      191,
+      281
+    ],
+    "upper": "1113/25600"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "repository_ancestors": "8f8fb9cf4ab5390ab838aa776e0bd94a959514a4",
+  "sources": {
+    "ChargeBonus.lean": "e446139d8a3c536bfb7bdd2d0f8557b9fdb4327063142a11b5b32c883d96e388",
+    "ExactAudit.lean": "a68a915efb3e96b5433dae0dafb02b5e94bf82c7aaffb63a76e1f13ee3671ea6",
+    "Forced127.lean": "45d179c9f0875f1d8626ea30c7c610f0b06f5829ef2c4d533d94b1303c5095fd",
+    "Multiplier.lean": "67ea4c086fec288e6c87f901204f0775a309eb320b79b29dee632e16e0558cff",
+    "README.md": "ba0fda7497e1944e6d6abd66273a39d77fdabd7bc1143f585284c83bca22c7d5",
+    "ReservedTernary.lean": "61313e5b1ef177cb80dacdc9f1e8c02a49d95de409b5e1185124d4552dd6aba6",
+    "Row47Caps.lean": "5ffdb77f46670f7b1f07b1fea809658cb5599a9112cc197bd7185084fe834db2",
+    "replay.py": "eb91082b0c2ca4b4fa1c0aa11645bca61916aad4b8b1b8ce400785d074ea04f7",
+    "verify.py": "d8790f09680807b37fcfcfaa1854720ff3e96d619d05f0a10ea98c48fb84bf8e"
+  },
+  "theorems": {
+    "Erdos1052SingletonTerminals.even_multiplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.forces_127": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.paid47_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.refined_caps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.reserve_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.row47_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.special_multiplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.ternary_four_units": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H1_R1.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
