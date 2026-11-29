@@ -1,0 +1,161 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Axiom reports from the individual module builds and the two independent integer replays",
+  "modules": {
+    "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+    "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1",
+    "DigitSieve.lean": "a050431334ee7961cb5ca3f244806e5a171c573d37655fb39cd6217a60cd8697",
+    "LucasCheck.lean": "6be3f00bba6929aea4ef7b86604972065bdafea6daa7f8c4026b74fca0533766",
+    "ExceptionalEndpoint.lean": "f44de6217a9ecb02ba1fe8c9431b821024d58bcc934a4951cdad168840cea134",
+    "SecondExceptionalEndpoint.lean": "57a75c19a7be4791facfbf4ce1a890cfa76732fbaa978aff72793ef050fbc2e4",
+    "SmallShellCertificate.lean": "a4575f82cfeee117f1e58ab97b79acc23aa5710627e26b9b1cd188e13d1a47fe"
+  },
+  "audits": {
+    "Erdos396FirstShell.demand_eq_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.central_binomial_binary_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.binary_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.few_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.missing_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoints_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.deficit_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_eq_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.legendre_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.digit_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.blocked_digits_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Eighteen.powerMod_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Eighteen.check_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.exceptional_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.exceptional_shift_dvd": [
+      "propext"
+    ],
+    "Erdos396FirstShell.exceptional_endpoint_blocked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.second_exception_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.second_exception_blocked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.basic_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.first_shell_empty_through_64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "replay.py": {
+      "first_width": 19,
+      "last_width": 512,
+      "raw_shell_candidates": 129877,
+      "width_failures": 0,
+      "binary_failures": 2268,
+      "odd_prime_failures": 127609,
+      "failure_counts_by_prime": {
+        "3": 127557,
+        "5": 38,
+        "7": 6,
+        "11": 2,
+        "13": 1,
+        "43": 1,
+        "53": 1,
+        "71": 2,
+        "248857419834659684869": 1
+      },
+      "primality_certificate_primes": 18
+    },
+    "second_replay.py": {
+      "first_width": 19,
+      "last_width": 64,
+      "new_second_shell_candidates": 39945,
+      "binary_failures": 6004,
+      "odd_prime_failures": 33941,
+      "small_prime_failures": 33909,
+      "large_prime_failures": 32,
+      "most_frequent_blocker": [
+        3,
+        33404
+      ],
+      "primality_certificate_primes": 86
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "first_width": 19,
+  "last_width": 64,
+  "new_second_shell_candidates": 39945,
+  "binary_failures": 6004,
+  "odd_prime_failures": 33941,
+  "small_prime_failures": 33909,
+  "large_prime_failures": 32,
+  "most_frequent_blocker": [
+    3,
+    33404
+  ],
+  "primality_certificate_primes": 86
+}
