@@ -1,0 +1,69 @@
+{
+  "arithmetic": {
+    "configurations": 340,
+    "configurations with 12 distinct explicit anchors": 80,
+    "generated points": 438,
+    "generated-rich lines with 3 total points": 43,
+    "generated-rich lines with 4 total points": 40,
+    "reserved unordered generated pairs": 23,
+    "secants with 3 anchors": 443,
+    "secants with 4 anchors": 42
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "AnchorCapacity.lean": "29b3ef197e64c9925e1bf31a79c853c1113d7090aa67123b56541c96df9f313a",
+    "DenseTriples.lean": "09907e354e065bcbd55a9b55d472b157d3da1a356f48cb953f46d1b4e598636a",
+    "IncidencePairs.lean": "c72e05affa0ae2ad1ded107c86e57fa5958f5fa5f186490b1cf475e859d93551",
+    "replay.py": "a97beb81c44d40b49acce9fa6150d79420b6d9871e979cc30b14a676b6222f4e",
+    "verify.py": "faa59769a0e827483981adfd48ab5247329fb7547e1bebe9eca51fc4bb4ad935"
+  },
+  "theorems": {
+    "Erdos101AnchorCapacity.exact_anchor_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.line_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.mem_generated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.pair_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.reserved_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.strict_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.three_or_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.triple_on_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101AnchorCapacity.weighted_anchor_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
