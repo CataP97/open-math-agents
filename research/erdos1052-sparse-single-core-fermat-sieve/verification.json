@@ -1,0 +1,236 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "FermatProgression.lean": "84f06fd0862a3f727f0ef24819e0a5f69d6641b89521014aa44c34dca9b8a2a5",
+    "FermatTwenty.lean": "ad735bcb7b40f5e14de761542bbf8c209a6eea27d2eaba616a35e09403a8be0a",
+    "FermatTwentyOne.lean": "22f9ac234b6b8f4bf7d199ffb08c1978b652c6fc3e944d14f6c6bc43f100c22e",
+    "FermatTail.lean": "f9d0e25e7ad2580b1f0b1669cbcb5fb35019edcc549ef4e2a5a5a9e4da1dfa4f",
+    "SeedSplits.lean": "00911d91c94e1237384362e164b9b0f624058b5c7ba8247005e20bab5d7f4035",
+    "SplitCertificates.lean": "0366100b81494fa9b19e4cece3cc4e513349040c8a5debed1e3fb072fd5ac084",
+    "SeedPaths.lean": "a642ea4e9986aeedf5402d8ff6702fd23e90039fa0e70c34064b948c49b20de5",
+    "PathCertificates.lean": "939715dd9607ce22c9f5b566798027307e64e52efaf4bf1bc595a639790a7dfa",
+    "FermatClassification.lean": "cfe91e8479478a34098f0cdfc8e6216b1b9460bf84bdc3192d9affd685208637",
+    "TwoBases.lean": "3c211b86249e30e2f01838ccbb634202c120596cdc87256a976e7cbde3725aea"
+  },
+  "audits": {
+    "Erdos1052FermatProgression.fermat_residue_correct": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_block_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.successful_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.progression_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_20": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_21": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_22": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_23": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_24": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_25": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_26": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_27": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_28": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_29": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_30": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_31": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_32": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_33": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_34": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.scan_35": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.prime_factor_two_mod_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.fermat_dvd_from_mod": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.five_not_in_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.residue_two_forces_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.disjoint_split_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.seven_split_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.prime_from_lucas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.seed_coprime_from_mod": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.obstructed_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.path_excludes_seed_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.seven_path_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.unique_high_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.survivor_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.survivor_divides": [
+      "propext"
+    ],
+    "Erdos1052FermatProgression.high_classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.no_middle_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.fermat_four_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.two_seed_bases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.sigma_two_prime_powers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.single_prime_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.seed_support_from_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FermatProgression.sparse_single_core_two_bases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "primeBound": 274877906944,
+    "candidates": 43682,
+    "candidatesByIndex": {
+      "20": 21845,
+      "21": 10922,
+      "22": 5461,
+      "23": 2730,
+      "24": 1365,
+      "25": 682,
+      "26": 341,
+      "27": 170,
+      "28": 85,
+      "29": 42,
+      "30": 21,
+      "31": 10,
+      "32": 5,
+      "33": 2,
+      "34": 1,
+      "35": 0
+    },
+    "survivors": [
+      [
+        23,
+        167772161
+      ]
+    ],
+    "coprimeSplitIndices": [
+      9,
+      11,
+      12,
+      13,
+      15,
+      18,
+      19
+    ],
+    "descendingPathIndices": [
+      6,
+      7,
+      8,
+      10,
+      14,
+      16,
+      17
+    ],
+    "lucasNodes": 52
+  }
+}
