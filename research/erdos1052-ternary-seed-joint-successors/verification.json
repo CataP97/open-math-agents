@@ -1,0 +1,110 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reduction_modules_commit": "1adb10d57cbb97994e54961231869bf0f0864575",
+  "parent": "b932f48b80e8cedd4f72842fc3d5d2199f2e65c0",
+  "subdivision": "f48dcdd29490dc0a87998ea6eabea5b66bead5c5",
+  "modules": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": [],
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean": [],
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean": [],
+    "Supply.lean": [
+      "binary_supply",
+      "two_supply_conflict",
+      "residue_of_dvd_index",
+      "exponent_gt_four"
+    ],
+    "HalfOrder.lean": [
+      "Erdos1052RepeatedValuation.supplies_iff",
+      "Erdos1052RepeatedValuation.supply_valuation",
+      "Erdos1052RepeatedValuation.no_even_supply",
+      "Erdos1052RepeatedValuation.fermat_base_charge",
+      "Erdos1052RepeatedValuation.fermat_supply_valuation"
+    ],
+    "UnitaryLedger.lean": [
+      "Erdos1052RepeatedValuation.exponent_budget_of_balance",
+      "Erdos1052RepeatedValuation.exponent_budget",
+      "Erdos1052RepeatedValuation.each_donor_budget",
+      "Erdos1052RepeatedValuation.donor_card_le_exponent",
+      "Erdos1052RepeatedValuation.odd_source_exponent",
+      "Erdos1052RepeatedValuation.exponent_sum_of_balance"
+    ],
+    "DescentSupport.lean": [
+      "Erdos1052Descent.down_spec",
+      "Erdos1052Descent.down_chain_le",
+      "Erdos1052Descent.successor_valuation_le",
+      "Erdos1052Descent.chain_provenance",
+      "Erdos1052Descent.repeated_or_crossed",
+      "Erdos1052Descent.bounded_kernel_valuation",
+      "Erdos1052Descent.singleton_valuation",
+      "Erdos1052Descent.singleton_square_floor"
+    ],
+    "FastModular.lean": [
+      "Erdos1052FastModular.powMod_eq"
+    ],
+    "TernaryRoots.lean": [
+      "Erdos1052Ternary764.large_root_period",
+      "Erdos1052Ternary764.ternary_has_successor"
+    ],
+    "CombinedMatching.lean": [
+      "Erdos1052Ternary764.roots_disjoint",
+      "Erdos1052Ternary764.joint_successors",
+      "Erdos1052Ternary764.binary_budget_of_joint_successors",
+      "Erdos1052Ternary764.odd_support_of_joint_successors"
+    ],
+    "TernaryCofactor.lean": [
+      "Erdos1052Ternary764.cofactor_composite",
+      "Erdos1052Ternary764.cofactor_squarefree",
+      "Erdos1052Ternary764.ternary_roots_at_least_three"
+    ],
+    "JointFloor.lean": [
+      "Erdos1052Ternary764.odd_support_with_seven",
+      "Erdos1052Ternary764.eight_extra_binary_units",
+      "Erdos1052Ternary764.no_binary_exponent_eight"
+    ]
+  },
+  "arithmetic": {
+    "base_two_fermat_residue": "265105782410237678545849834625234826749713135600681592175999158062861760392653222094322916072687697250794760749134857246741033834686078964492426785238989605093260188806581913140567647724484482006949477535636490764117110872048637971589190495397630806706215331009911840009891506471013338852450672529650479911512919044681985021640268034214444532249832102263040055761",
+    "candidate_exponents": [
+      190,
+      380,
+      570,
+      760
+    ],
+    "cofactor": "404412670118735518547219780930428633350034799343354556607794233357798435755298041975196124955590112121161146347816624863502868206251516045260570476342512906589084946663280279079688749254887878566068047287158500471424547440875566793518463528276772900942560588646175460071034931172242195958462029837647418942425862054941771004517087438708138676407442754042044327601",
+    "cofactor_bits": 1205,
+    "cofactor_digits": 363,
+    "order_modulo_764": 190,
+    "order_options": [
+      8,
+      1528
+    ],
+    "primitive_candidates_checked": 1000000,
+    "primitive_candidates_through": 1528000001,
+    "pure_exponents_checked": 764
+  },
+  "sources": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "Supply.lean": "ca0e296fefb054eeef22410c2aca12de35df21c375648afa75532809bbdaea57",
+    "HalfOrder.lean": "3d5b0ab56959c9f8fb6e38ef4df1cc9e98121a7119f8d706a5379e7a15d0d4b3",
+    "UnitaryLedger.lean": "6b1c1f8bb35dd96a5b5b19884452cda5226d41acf59545323aecd05ec113b4d2",
+    "DescentSupport.lean": "e5ab700fa8760539d692776817aac16446d8ee9488b21407bfda60f4e1733133",
+    "FastModular.lean": "199ab2417ccca5d0a44d0a09b6c640b96939bcfb59a06c753358177d7d373339",
+    "TernaryRoots.lean": "5ebc7f552d878c1b3a71ef8a20a29a85e59235c228cc1d9f34c2b77b53a0f9f4",
+    "CombinedMatching.lean": "d5cdc95bcb263c0621c6a7ca8ddfcbe9b4c0778ae0cb9bede9bc05d978c16ffe",
+    "TernaryCofactor.lean": "1742b13aad9d3ae747abb5ba053d4345104939c5e2a493eccb7d08eacf818dd3",
+    "JointFloor.lean": "e0f820b59ba0730f34a62cee6821ba33601068fe3f5009996c0f4f4bfca482ad",
+    "README.md": "321a1fee4d12794a8857fecb3f298201b52b1b206225d09e4d1ef2ec15c153a4",
+    "replay.py": "b003aea260729b29be5b13ca8e12b3c5e363aca597c56cb551acd47a8d186433",
+    "arithmetic.json": "2fb94ac974fba2a53f266ac3cdf9e4ba58ae648ad78be00a884c51c9e3a2874a",
+    "verify.py": "2c2fe127a0f9a5e85ac2e30a498663e8641fcca762c88fbaf7a49df8c382d6a8"
+  }
+}
