@@ -1,0 +1,59 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1",
+  "registeredParentCommit": "929542b294c069ce8080ed3a247516ad29945607",
+  "registeredParentSourceSha256": "5c57b3f9cf65d848648c2827afc8d17ce90f84649701618b33a93b71e9e7e728",
+  "scope": "Finite pure returns to a prime supplied exactly once by the binary seed.",
+  "auditedTheorems": {
+    "Erdos1052SharedPrimeReturn.affine_return": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.seed_of_binary_predecessor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.return_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.seed_return": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.source_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.returning_supplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.exponent_of_simple_first_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SharedPrimeReturn.pure_start_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked 122729 affine candidates, 30 positive remainders and 3 equalities.\nFull unitary balance verified for 90 and Wall's number; (return, other) = (1, 0) and (1, 2).",
+  "sha256": {
+    "ReturnPower.lean": "309f401328ddfab12b5aa245ec00876c346c82a85daa3a91926d7cbf0f142017",
+    "UPNLedger.lean": "45980518ee9075e854e3f4742a887a84fef619c4c9178e9997c0a27352027665",
+    "ReturnDegree.lean": "918940a59b92fa13e88c6852173ff7e96e2dfbf34863609685ac10dc8d0fe04c",
+    "README.md": "9aa269f913ac90fb0687937208a62ddb3d4c3c2a1999918238c62a5d926cd3b2",
+    "replay.py": "40447894fd7f96b9ec13ee16a367a5111bf1d4b5da14a6d466c072cbebe4677a"
+  }
+}
