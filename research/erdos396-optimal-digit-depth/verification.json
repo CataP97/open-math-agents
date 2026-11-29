@@ -1,0 +1,87 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos396.erdos_396.R2.H2",
+  "registeredParentCommit": "8cdea95b9ea1a651bb0e612ed1532a1a25e5947d",
+  "registeredParentSourceSha256": "e5bf807c157684101e918f41a4918ef0e6bb3d2f136e38522c937051eeeca0e9",
+  "digitStepDependenciesCommit": "843984aab214b6feaebc7e47c6ea32eebdccdc67",
+  "scope": "Primewise optimal finite loss, exact frontier transfers, and a checked cutoff obstruction.",
+  "auditedTheorems": {
+    "Erdos396DigitOptimal.optimal_cost_formula": [
+      "propext"
+    ],
+    "_private.DepthMinimum.0.Erdos396DigitOptimal.step_decreases": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.optimal_cost_le_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.optimal_cost_above_sqrt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.no_saving_above_sqrt_twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.complete_block_cost_le_twice_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.optimized_loss_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.fixed_frontier_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.uniform_frontier_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.mandatory_wide_band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.blocked_cutoff_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.projectH1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396DigitOptimal.projectH2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": [
+    "331857 finite minima and 448 logarithmic boundary cases.",
+    "Near factor-two saving at p=1009: depth zero 1009, optimum 505.",
+    "Width four sample: square loss 20724, mandatory wide-band loss 132188, range 100000."
+  ],
+  "sha256": {
+    "DepthMinimum.lean": "bc7c4a4a8a743b501da3ada25fa92af419381935dbd32b6bf3f947ff29cd1841",
+    "Frontier.lean": "c395a7c5e3565170d4a189856d56814a7f22aeb6f19e78e3d09c1b2c8aa54858",
+    "prepare-deps.py": "97dd6dd7a0b747a38a4e94d847474971b78ca12b9e737b7ebc8f7bcc2554b2d9",
+    "README.md": "dd914ff50e4064fa32fde6525953d21b382d61efe915560ed0a08e14bd04d70c",
+    "replay.py": "4c888f1302d691df58292f0c542012c3eded87c09ca02b913c21b7db79bc0c2e",
+    "verify.py": "3289c81be608d7305fd2cbf80174e0a8650d422b7acb52d78631d595c2697d4f"
+  }
+}
