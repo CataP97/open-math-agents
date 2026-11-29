@@ -1,0 +1,129 @@
+{
+  "ancestors": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.lean": "db938a8f01a743c26d9bce37f2dcc9348366e2a905f53cf64882f02231c98716",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1.lean": "17a5e828a42f69ba4e5207ca66ab3128c6398b4a930fe0acc64d0d74f4983ed4",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1.lean": "783bf83661c55c912db60ccdee0854368e8dbe144cf82dd21fe1fe3d3a80f937",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2.lean": "7aca32cc2c7d338f01ce2407255d71d309a8e3959ab3d0dddc500f3b5c8f9b1b",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1.lean": "04168fd00a9dea7ff0de5918e20d0f1ac421a5ef97d739c67b3084c03a211d52",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1.lean": "19ea79b1badcc0df351e0f9c35bfc4c25cecf3e26ebf250ffac05b0f2f04698a",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1.lean": "a6441d6a7de83dcff443b9679d1cf9e5b2eac35e202d3be0e869c4ccb3d56602"
+  },
+  "arithmetic": {
+    "integer_entries": 45,
+    "minimum_entry": {
+      "budget": 0,
+      "r": 281
+    },
+    "minimum_integer_slack": 8,
+    "profile_replay": {
+      "eligible_profiles": 74,
+      "examined_subsets": 512,
+      "potential_entries": 45,
+      "strict_gap": "4781531742967/17963679744000000",
+      "terminal_candidates": [
+        53,
+        71,
+        107,
+        127,
+        191,
+        281,
+        383,
+        431,
+        563
+      ],
+      "worst_profile": [
+        53,
+        127,
+        191
+      ]
+    },
+    "sieve_up_to": 197
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "repository_ancestors": "8f8fb9cf4ab5390ab838aa776e0bd94a959514a4",
+  "sources": {
+    "CompleteProfiles.lean": "cbfe97a93748a9cf2beccd04c0e485f566ba44ad18992c69764f5da0daf063e4",
+    "ExactAudit.lean": "a68a915efb3e96b5433dae0dafb02b5e94bf82c7aaffb63a76e1f13ee3671ea6",
+    "ExactH3.lean": "103f1ebca9e111862ae48a4ac78e62d06d450dac8c007dda6f66c51ea72347bb",
+    "IntegerPath.lean": "ceddac1a606dc44383683e5eb82f64042943e48e409bdc40abba23c6de49d403",
+    "PathAdmissible.lean": "50032e1a30cafd2c7a92df11f8a4a510ec2a3b34e99bd3bb1decab0bcb050612",
+    "PathPotential.lean": "8784ef67cb696c8e777054bb22ba32c0efef5966f14621141d395f96464f9972",
+    "PathProfileData.lean": "8f667a605472fb3d6b19dfe91a8e45becc784fa273648c0b24828a40e339cde2",
+    "README.md": "fd8ad8f6888f1a9acda558aa2f6a2a0ea8c65e44e3566cca2afd03b5ab336f84",
+    "ReservedTernary.lean": "61313e5b1ef177cb80dacdc9f1e8c02a49d95de409b5e1185124d4552dd6aba6",
+    "Row47Implication.lean": "d0b49bd3618563cf8e55e58368bce455b952ae4166711cc0eecedd56cdb2c1c2",
+    "Row47Solution.lean": "a4585af32b87cf034cdb6955cb49e1fda56bbddffd3be28dd8f5533db82a961d",
+    "replay-integer-path.py": "98f7d5a6fef9b9b632009b04d62013708f3f9f1ed045d92c9377e3db7d1b22d3",
+    "replay-row47-all.py": "510be331671867061dffd0ff51a11103e3ca446b28f04699af3af654db5d7081",
+    "verify.py": "f63fe3aec91a60b9f38df271abd52923bcca4ad26f5d7832d29ff6363cc5a24d"
+  },
+  "step": {
+    "catalogue_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H1.R1.H3",
+    "linter": "passed",
+    "parent_head": "0f03e9976dba5d80f3f62491860e69e84d7710c7",
+    "parent_pull": 81371,
+    "parent_source_sha256": "5447dfae102649f14c425f74e95f80513a37c94d9771cd9c9f5128c88e51ebe7"
+  },
+  "theorems": {
+    "Erdos1052Row47Paths.admissible_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.complete_profiles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.cost_le_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.integer_checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.no_row47": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.potential_le_integer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.potential_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.row47_implication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Row47Paths.small_terminal_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SingletonTerminals.reserve_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H1_R1.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
