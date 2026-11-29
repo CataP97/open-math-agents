@@ -1,0 +1,218 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "latticeCommit": "b60e5755ee144d0ba0af6f56b00e8cfdcf8a8249",
+  "curvedCommit": "20fb4ac60d726c807f2ffed15e54def68e57df0f",
+  "verifierHelperSHA256": "36b39297dcbf6a614ea337fdbe57c54e167d9d404ede2a608eda8a5b0f1efa25",
+  "basisModules": {
+    "ParabolicGeometry.lean": "1d5cbb949c6361e2cbce011024dde4dcb8b6cb7de816cf59d8283ad4cf9f7942",
+    "LineSpan.lean": "4af2bd173d828f524994ab1813acdf8d4d951d29c1f8c80fb1ab27495a13144c",
+    "LatticeCount.lean": "9d1a7316c909405d3d8f872e31536371a459e13d08aca180a20c77c26e777b76",
+    "EuclideanLines.lean": "43106c7e86504190cee3fd88f4a0bdf0cabd687613ac97f200ab69639c1a8727",
+    "ConvexGap.lean": "0d5a33c41aa6c807aa6e7263129e77f165d79188c9f1ac2430b05f6660b26c19",
+    "RealLineCharts.lean": "9933c15c6e59686d5750e8cefc9ed9c74b35bc19ffd3c8f8be42eb89d5890615",
+    "RichGraph.lean": "74222cf36ede121af79a6995ec5e6d69cd31956a4570fd3dbb2ebbbbd42c4d4e",
+    "PairBudget.lean": "29f7f088efd71b0be7ab77efd929d77a2229032b1dfc7d4a4fbf406a7e4fd3ec"
+  },
+  "modules": {
+    "QuadraticFactor.lean": "e222dc6c5870fda26945e3d443288febda8f902e5d0032d554e276b707b92c6a",
+    "QuadraticLines.lean": "cfd6559c087fbd7bfb3efbeb45c480b982d8dd2b1197d12483d003bcef93787e",
+    "FactorBudget.lean": "63f78b921a290604a712cc18646cee518d566fbd79774e2a56b27896a5f05d80"
+  },
+  "audits": {
+    "Erdos101Parabolic.secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.balanced_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.strip_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.sharp_four_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.line_span_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.distinct_abscissae_determine_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.column_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_count_of_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.vertical_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.four_line_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_verticalLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_graphLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.lattice_line_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.curvature_secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_point_close_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.mem_verticalAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.line_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_abscissa_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.onAffine_ncard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.finite_four_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_by_forward_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_vertical_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_columns_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.quadratic_secant_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.eval_secant_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.eval_gap_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.recover_partner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.graph_hits_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.vertical_hits_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.four_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.factor_in_signedDivisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.signedDivisors_card_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.code_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.quadratic_pair_line_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101QuadraticPairs.quadratic_pair_symmetric_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "attributedCodes": 2368,
+    "configurations": 652,
+    "crossCurveOverlaps": 91,
+    "determinedLines": 139917,
+    "fourPointLines": 592,
+    "unequalCurvatureFourPointLines": 381
+  }
+}
