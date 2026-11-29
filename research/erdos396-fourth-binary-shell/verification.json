@@ -1,0 +1,113 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisPins": [
+    {
+      "commit": "e59e838cb5d61bf0d490b78202a2b71ff9d886b1",
+      "manifest": "f0b14b68d746c4dfbef426bdc842b99d1fdb41703c7cd35887ca2a405a964cd5",
+      "modules": {
+        "BinaryShell.lean": "2d00d280ef36605db537e1672ef6730eb1968aeb55d01ebba0cfcecebcdc353a",
+        "LegendreObstruction.lean": "a0fa46907efaef0243c9f316144f1fe10b2d9030fabf7d8912a6f8c638c5eec1",
+        "DigitSieve.lean": "a050431334ee7961cb5ca3f244806e5a171c573d37655fb39cd6217a60cd8697"
+      }
+    },
+    {
+      "commit": "e51031eb2c4c117859fbbad4b1b7934c00845b2d",
+      "manifest": "cd1f889f657d1151bab404419c440d031d6b3cacefd5e6ea2a1b7c6d2b895b2e",
+      "modules": {
+        "FastDigitSieve.lean": "0893b91ba31fe6a9e7dba1ae2146eb8c00fbf533fae67d1fd5a7db03e125b22d",
+        "MaskChecks.lean": "9e80c4f182736c85a7d78da0eb6e409b5b670c573c37084aa0a0665922138130"
+      }
+    }
+  ],
+  "basisRebuilt": false,
+  "buildMode": "individual Lean invocations",
+  "modules": {
+    "MaskSlack.lean": "49df7c9c418e5d3b670d1aee7989af826d2c0389039bf91a3ecf818babc559c1",
+    "FourthWidth19.lean": "4eeccfc0ad5f9f0ac732d3d50d2c9260828102d2d47dcfc63d2d5aa2620d1bc9"
+  },
+  "audits": {
+    "Erdos396FirstShell.bound_from_mask_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.transfer_same_binary_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_mask_test_19": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396FirstShell.fourth_mask_bound_19": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "firstWidth": 19,
+    "lastWidth": 64,
+    "candidates": 8480452,
+    "binaryExclusions": 2105598,
+    "prime3Exclusions": 6184523,
+    "oddPrimesThrough257": 6352506,
+    "primesBetween257And4093": 17180,
+    "largePrimeExclusions": 5168,
+    "primalityCertificateNodes": 10372,
+    "largestObstructionPrime": 147573882195162431471,
+    "independentRepresentativeMasks": 26208,
+    "widthCounts": {
+      "19": 5036,
+      "20": 7547,
+      "21": 7547,
+      "22": 9109,
+      "23": 9109,
+      "24": 15276,
+      "25": 15276,
+      "26": 17902,
+      "27": 17902,
+      "28": 24158,
+      "29": 24158,
+      "30": 27841,
+      "31": 27841,
+      "32": 52956,
+      "33": 52956,
+      "34": 59536,
+      "35": 59536,
+      "36": 74519,
+      "37": 74519,
+      "38": 82993,
+      "39": 82993,
+      "40": 112792,
+      "41": 112792,
+      "42": 124314,
+      "43": 124314,
+      "44": 149986,
+      "45": 149986,
+      "46": 164221,
+      "47": 164221,
+      "48": 231526,
+      "49": 231526,
+      "50": 251176,
+      "51": 251176,
+      "52": 294204,
+      "53": 294204,
+      "54": 317683,
+      "55": 317683,
+      "56": 396607,
+      "57": 396607,
+      "58": 425924,
+      "59": 425924,
+      "60": 489406,
+      "61": 489406,
+      "62": 523686,
+      "63": 523686,
+      "64": 768692
+    }
+  }
+}
