@@ -1,0 +1,33 @@
+{
+  "base": 401,
+  "maximumUntranslatedDigit": 199,
+  "alphabetSize": 58,
+  "orientedMidpoints": 464,
+  "alphabetSumsetSize": 383,
+  "quantileChecks": 116,
+  "betweenBlockChecks": 1652,
+  "minimumBlockMargin": 191912,
+  "verifiedBudgetFromDepth": 15,
+  "cutoffBudgetLeft": 101794391791058049607616670047959416832,
+  "cutoffIntervalLength": 554572939645182282584304544682335560986,
+  "enumeratedExamples": [
+    {
+      "depth": 1,
+      "points": 58,
+      "intervalLength": 200,
+      "properTriples": 203,
+      "sumsetSize": 383,
+      "minimumIntervalMargin": 194912,
+      "largestNormLayer": 1
+    },
+    {
+      "depth": 2,
+      "points": 3364,
+      "intervalLength": 79999,
+      "properTriples": 105966,
+      "sumsetSize": 146689,
+      "minimumIntervalMargin": 38068612545,
+      "largestNormLayer": 3
+    }
+  ]
+}

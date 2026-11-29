@@ -1,0 +1,91 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "DigitNorm.lean": "db2f7f9f550ab608525216ada7c13bfebf9070b64c7ef78180dd39bad4f94070",
+    "RegisteredBudget.lean": "a8250a9bb202f7db843d110c9744c2f32186090e526c880f8cfdf82f9330b654",
+    "DigitProducts.lean": "2d6d709b4955e8d89819f259038bbbf57e90ae7461b13f912554123a25ce9301"
+  },
+  "audits": {
+    "Erdos142DigitNorm.digit_norm_le": [
+      "propext"
+    ],
+    "Erdos142DigitNorm.separate_midpoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.digit_norm_midpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.large_norm_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.bounded_digit_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.digit_product_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.digit_product_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.tensor_budget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.sample_product_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142DigitNorm.sample_interval_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "base": 401,
+    "maximumUntranslatedDigit": 199,
+    "alphabetSize": 58,
+    "orientedMidpoints": 464,
+    "alphabetSumsetSize": 383,
+    "quantileChecks": 116,
+    "betweenBlockChecks": 1652,
+    "minimumBlockMargin": 191912,
+    "verifiedBudgetFromDepth": 15,
+    "cutoffBudgetLeft": 101794391791058049607616670047959416832,
+    "cutoffIntervalLength": 554572939645182282584304544682335560986,
+    "enumeratedExamples": [
+      {
+        "depth": 1,
+        "points": 58,
+        "intervalLength": 200,
+        "properTriples": 203,
+        "sumsetSize": 383,
+        "minimumIntervalMargin": 194912,
+        "largestNormLayer": 1
+      },
+      {
+        "depth": 2,
+        "points": 3364,
+        "intervalLength": 79999,
+        "properTriples": 105966,
+        "sumsetSize": 146689,
+        "minimumIntervalMargin": 38068612545,
+        "largestNormLayer": 3
+      }
+    ]
+  }
+}
