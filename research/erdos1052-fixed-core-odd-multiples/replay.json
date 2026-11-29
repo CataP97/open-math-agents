@@ -1,0 +1,16 @@
+{
+  "divisor_certificates": 28,
+  "certificates_by_chain_position": [
+    16,
+    10,
+    2
+  ],
+  "rational_comparison_inputs": 4179,
+  "enumerated_prime_supports": 16384,
+  "exact_quotient_forests": 56,
+  "wall_number": 146361946186458562560000,
+  "small_odd_multiple_example": [
+    2,
+    6
+  ]
+}

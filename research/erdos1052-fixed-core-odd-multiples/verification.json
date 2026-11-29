@@ -1,0 +1,129 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "QuotientBalance.lean": "ea3a4f19df05c79be4fe35009ad002a0a1fa81fe234cedb192747f7985e6bfd8",
+    "QuotientForest.lean": "5e5b99de7fb9f5d04c095cd94d366705b1671873691c4db77d3c3797abd2fbfa",
+    "QuotientCaps.lean": "af276e527e1b33e94669d5ba7910e80dbcea75f972c92bc9d48a785870de1eac",
+    "ExponentAntichain.lean": "acdc9801d34becc70a2faa6ab39e8582a8ce3f14744334aa36872aa32383b02b",
+    "ExponentWindow.lean": "20a341883025139e478e9cc85f7a9b32d62492db340a8bef7b73e601c29f6971",
+    "ExactWitness.lean": "068143c783f052cb21c480e9293dab5477d8ba761109c8c915a21f72043e4920"
+  },
+  "audits": {
+    "Erdos1052ExponentAntichain.support_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.quotient_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.quotient_abundance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.new_prime_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.quotient_abundance_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.quotient_child_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.terminal_abundance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.terminal_spacing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.terminal_product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.large_parent_of_no_double": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.tail_lt_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.cap_tail_lt_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.second_cap_tail_lt_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.quotient_forces_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.odd_multiple_forces_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.window_certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.no_proper_odd_multiple_through_126": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.witness_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.witness_odd_multiple_forces_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.witness_no_proper_odd_multiple_through_126": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.wall_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.wall_balance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExponentAntichain.wall_odd_multiples_infeasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
