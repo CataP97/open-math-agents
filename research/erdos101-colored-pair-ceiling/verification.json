@@ -1,0 +1,131 @@
+{
+  "arithmetic": [
+    {
+      "blocks": 15,
+      "fieldOrderOrBase": 1,
+      "orderedCrossBudget": 150,
+      "orderedCrossPairs": 150,
+      "points": 15,
+      "restricted": {
+        "blocks": 0,
+        "orderedCrossBudget": 50,
+        "orderedCrossPairs": 0,
+        "points": 10
+      }
+    },
+    {
+      "blocks": 135,
+      "fieldOrderOrBase": 3,
+      "orderedCrossBudget": 1350,
+      "orderedCrossPairs": 1350,
+      "points": 45,
+      "restricted": {
+        "blocks": 35,
+        "orderedCrossBudget": 750,
+        "orderedCrossPairs": 350,
+        "points": 35
+      }
+    },
+    {
+      "blocks": 375,
+      "fieldOrderOrBase": 5,
+      "orderedCrossBudget": 3750,
+      "orderedCrossPairs": 3750,
+      "points": 75,
+      "restricted": {
+        "blocks": 120,
+        "orderedCrossBudget": 2250,
+        "orderedCrossPairs": 1200,
+        "points": 60
+      }
+    },
+    {
+      "blocks": 735,
+      "fieldOrderOrBase": 7,
+      "orderedCrossBudget": 7350,
+      "orderedCrossPairs": 7350,
+      "points": 105,
+      "restricted": {
+        "blocks": 255,
+        "orderedCrossBudget": 4550,
+        "orderedCrossPairs": 2550,
+        "points": 85
+      }
+    },
+    {
+      "blocks": 1815,
+      "fieldOrderOrBase": 11,
+      "orderedCrossBudget": 18150,
+      "orderedCrossPairs": 18150,
+      "points": 165,
+      "restricted": {
+        "blocks": 675,
+        "orderedCrossBudget": 11550,
+        "orderedCrossPairs": 6750,
+        "points": 135
+      }
+    }
+  ],
+  "assembledSha256": "2cfa57f203328a4bd722b297dd35c549fe85cd26e76f52eb07fff5226d4c57a1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "leanVersion": "4.33.1",
+  "registeredParentSha256": "9f8ca7b579eb432fb7772e49aa8d6a355bd33eb02765c6b7d58e914b3f9fe839",
+  "registeredTree": "a6cb37bf74587a94b233a6cd2797c59bd969b95b",
+  "theorems": {
+    "base_intersection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "block_pair_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ceiling_multiple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "desargues_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imbalance_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "infeasible_above_one_fifteenth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lifted_pair_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "marked_pair_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "near_ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "registered_from_small_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sharp_finite_fields": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
