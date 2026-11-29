@@ -1,0 +1,162 @@
+[
+  {
+    "width": 26,
+    "slack": 5,
+    "bits": 28,
+    "cases": 122438,
+    "smallPrimeBlocked": 122428,
+    "largePrimeBlocked": 10,
+    "solutions": [],
+    "largePrimeWitnesses": [
+      {
+        "endpoint": 267255583,
+        "prime": 23131,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 257949563,
+        "prime": 33301,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 256638974,
+        "prime": 30809,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 251494334,
+        "prime": 149521,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 230620991,
+        "prime": 26557,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 224382975,
+        "prime": 23269,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 217776095,
+        "prime": 32359,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 197123519,
+        "prime": 23767,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 192413663,
+        "prime": 39953,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 184546814,
+        "prime": 39041,
+        "demand": 1,
+        "capacity": 0
+      }
+    ]
+  },
+  {
+    "width": 28,
+    "slack": 5,
+    "bits": 30,
+    "cases": 174437,
+    "smallPrimeBlocked": 174424,
+    "largePrimeBlocked": 13,
+    "solutions": [],
+    "largePrimeWitnesses": [
+      {
+        "endpoint": 1072938974,
+        "prime": 58369,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1071513023,
+        "prime": 119057,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1071480767,
+        "prime": 46477,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1063239614,
+        "prime": 49199,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1060372478,
+        "prime": 62581,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1052241917,
+        "prime": 67499,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1031274494,
+        "prime": 49633,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1030749055,
+        "prime": 48779,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 1004322815,
+        "prime": 88471,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 989789695,
+        "prime": 44549,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 989789694,
+        "prime": 44549,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 938377214,
+        "prime": 63649,
+        "demand": 1,
+        "capacity": 0
+      },
+      {
+        "endpoint": 938377213,
+        "prime": 63649,
+        "demand": 1,
+        "capacity": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "width": 26,
+    "slack": 5,
+    "lowerBound": 268435456,
+    "cases": 122438,
+    "largeWitnessEndpoints": 10
+  },
+  {
+    "width": 28,
+    "slack": 5,
+    "lowerBound": 1073741824,
+    "cases": 174437,
+    "largeWitnessEndpoints": 13
+  },
+  {
+    "width": 26,
+    "slack": 6,
+    "lowerBound": 536870912,
+    "cases": 621616,
+    "largeWitnessEndpoints": 50
+  },
+  {
+    "width": 28,
+    "slack": 6,
+    "lowerBound": 2147483648,
+    "cases": 942649,
+    "largeWitnessEndpoints": 185
+  }
+]
