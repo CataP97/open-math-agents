@@ -1,0 +1,125 @@
+{
+  "registered_parent_commit": "0ca080217254b5e748183607beb72068276c8e35",
+  "registered_parent_lake_build": "passed",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_warnings_as_errors": true,
+  "lean_axiom_audit": {
+    "Saturation": {
+      "Erdos396Saturation.factorization_sub_of_saturation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.small_of_saturation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.middle_of_saturation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.local_from_factorial_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.sixteen_dvd_add_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Witnesses": {
+      "Erdos396Saturation.witness_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.witness_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "TailBounds": {
+      "Erdos396Saturation.carries_le_log": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.tail_power_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.one_carry_below_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.tail_above_cube_root_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "TraceObstruction": {
+      "_private.TraceObstruction.0.Erdos396Saturation.trace_initial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "_private.TraceObstruction.0.Erdos396Saturation.trace_12_finite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.sixteen_dvd_trace_add_four": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.not_sixteen_dvd_trace_three_add_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.shifted_trace_witness_parameters": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.no_three_trace_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Registered": {
+      "Erdos396Saturation.registered_shape": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos396Saturation.registered_iff_width_at_least_seven": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "independent_witness_rows": 13,
+  "independent_large_prime_checks": 40,
+  "fixed_index_search_reproduced": true,
+  "generated_module_reproduced": true,
+  "trace_replay": {
+    "modulo_sixteen_trace_checks": 384,
+    "lifting_parameter_samples": 17,
+    "lifting_residues_checked": 139230,
+    "largest_lifting_modulus": 32768
+  }
+}
