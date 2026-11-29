@@ -1,0 +1,86 @@
+{
+  "arithmetic": {
+    "anchorMembershipCases": 72,
+    "forcedTernaryCosts": {
+      "21": [
+        6,
+        [
+          5,
+          11,
+          17,
+          43,
+          271,
+          5419
+        ]
+      ],
+      "23": [
+        6,
+        [
+          5,
+          11,
+          17,
+          43,
+          271,
+          5419,
+          2796203
+        ]
+      ]
+    },
+    "longerPathCap": "77309411328/40893461455",
+    "requiredAtLeast": "36/19",
+    "supplierCandidatesChecked": 20,
+    "twoUnitCap": "536870912/284502295"
+  },
+  "assembledSha256": "ad3e0a28f523989752c9027a217fe4000772e880280567094cd9da551a52bccc",
+  "forestCommit": "9eddc3861ee91327e626757fae7f6d72a03b8765",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "leanVersion": "4.33.1",
+  "projectCommit": "cb3defb81e3b2ceb0e799f1adee18b892dde62b9",
+  "theorems": {
+    "anchor_product_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "anchored_nine_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "anchored_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "no_eleven_or_thirteen_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "no_nine_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "no_twentyone_or_twentythree_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "septic_odd_divisor_exclusions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "septic_odd_not_nine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supplier_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
