@@ -1,0 +1,65 @@
+[
+  {
+    "depth": 10,
+    "primeLower": 79873,
+    "halfSuccessor": 39937,
+    "composite": 32,
+    "blocked": 6
+  },
+  {
+    "depth": 11,
+    "primeLower": 638977,
+    "halfSuccessor": 319489,
+    "composite": 129,
+    "blocked": 26
+  },
+  {
+    "depth": 12,
+    "primeLower": 638977,
+    "halfSuccessor": 319489,
+    "composite": 66,
+    "blocked": 11
+  },
+  {
+    "depth": 13,
+    "primeLower": 638977,
+    "halfSuccessor": 319489,
+    "composite": 33,
+    "blocked": 5
+  },
+  {
+    "depth": 14,
+    "primeLower": 2752513,
+    "halfSuccessor": 1376257,
+    "composite": 73,
+    "blocked": 10
+  },
+  {
+    "depth": 15,
+    "primeLower": 2752513,
+    "halfSuccessor": 1376257,
+    "blocked": 6,
+    "composite": 35
+  },
+  {
+    "depth": 16,
+    "primeLower": 2752513,
+    "halfSuccessor": 1376257,
+    "composite": 18,
+    "blocked": 2
+  },
+  {
+    "depth": 17,
+    "primeLower": 16515073,
+    "halfSuccessor": 8257537,
+    "composite": 53,
+    "blocked": 9
+  },
+  {
+    "depth": 18,
+    "primeLower": 28311553,
+    "halfSuccessor": 14155777,
+    "composite": 46,
+    "blocked": 7
+  }
+]
