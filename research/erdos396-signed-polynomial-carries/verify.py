@@ -6,14 +6,18 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT=Path(__file__).resolve().parent
 
 
 def command(args, cwd=None):
-    result=subprocess.run(args,cwd=cwd,check=True,text=True,stdout=subprocess.PIPE,
+    result=subprocess.run(args,cwd=cwd,check=False,text=True,stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT)
+    if result.returncode:
+        sys.stderr.write(result.stdout)
+        result.check_returncode()
     return result.stdout
 
 
@@ -30,13 +34,13 @@ def main():
     assert f"version {pins['lean']}," in command(["lake","env","lean","--version"],fc)
     audit={}
     with tempfile.TemporaryDirectory(prefix="signed-polynomial-") as d:
-        build=Path(d)
+        build=Path(d).resolve()
         for name,theorems in pins["modules"].items():
             src=build/name
             shutil.copyfile(ROOT/name,src)
             output=command(["lake","env","bash","-c",
                 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean -j1 --root="$1" -o "$2" "$3"',
-                "_",d,str(src.with_suffix(".olean")),str(src)],fc)
+                "_",str(build),str(src.with_suffix(".olean")),str(src)],fc)
             for theorem in theorems:
                 match=re.search(r"'"+re.escape(theorem)+r"' depends on axioms: \[([^]]*)\]",output)
                 assert match, (name,theorem)

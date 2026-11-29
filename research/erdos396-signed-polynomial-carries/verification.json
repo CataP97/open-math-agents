@@ -22,6 +22,7 @@
     "Quot.sound"
   ],
   "modules": {
+    "WitnessCertificate.lean": [],
     "PowerShift.lean": [
       "Erdos396PowerShift.carry_add",
       "Erdos396PowerShift.central_valuation",
@@ -76,6 +77,7 @@
     "SignedCarry.lean": "e0ab521ad6c9091312db2ec1fe83d1cc605f7eda90919bd446933a460e4033ba",
     "WindowDemand.lean": "1f5d87ce77e43c41fd9a7af2e899d9be38649840e17bc96923860d0f71124736",
     "replay.py": "52066146f8008b46a2721f122b51207ef5a4b62a975308e90a846e31c4845247",
-    "verify.py": "443ae48ee323bd5e21374746f6e9513a297d6bcb6aae1e805fd02018f5256ba2"
+    "verify.py": "240bbb56aa1edc53b00ce26b2595e4adf57bcc53f1a59dd1a08aa3eaedde05f8",
+    "WitnessCertificate.lean": "3f1f93d8e92f61ccd3c95cec167754c3d645cd3cefacfc858c601debceaaf981"
   }
 }
