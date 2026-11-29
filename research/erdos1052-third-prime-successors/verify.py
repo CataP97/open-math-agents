@@ -12,7 +12,6 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
-from urllib.request import urlopen
 
 FORMAL_CONJECTURES = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
@@ -28,8 +27,9 @@ def digest(raw):
 
 def fetch(pins, item):
     address = f"https://raw.githubusercontent.com/{pins['repo']}/{pins['revision']}/{quote(item['path'])}"
-    with urlopen(address, timeout=30) as response:
-        return response.read()
+    return subprocess.check_output(
+        ["curl", "--fail", "--silent", "--show-error", "--max-time", "30", address],
+    )
 
 
 def compile_lean(relative, work, env):
