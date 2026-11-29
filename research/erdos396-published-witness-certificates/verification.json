@@ -1,0 +1,124 @@
+{
+  "arithmetic": {
+    "cannotExtendLargestEndpointAt": [
+      39679,
+      12013892699
+    ],
+    "largestEndpoint": 20021368432952099,
+    "primePowerChecks": 533,
+    "publishedWitnesses": 17
+  },
+  "assembledSha256": "a414171c50251798765bf57edac6e31ac03dd6171c9483deaf43b05ba92a83f6",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "leanVersion": "4.33.1",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "theorems": {
+    "all_through_sixteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "index_lt_endpoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "largest_endpoint_fails_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "power_dvd_central_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "verify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_0": [
+      "propext"
+    ],
+    "witness_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,3308 @@
+{
+  "source": "OEIS A375077",
+  "witnesses": [
+    {
+      "k": 0,
+      "n": 1,
+      "primePowers": []
+    },
+    {
+      "k": 1,
+      "n": 2,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "n": 2480,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 5,
+          "cutoff": 13,
+          "valuation": 5
+        },
+        {
+          "p": 3,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 5,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 7,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 67,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "n": 8178,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 5,
+          "cutoff": 14,
+          "valuation": 10
+        },
+        {
+          "p": 3,
+          "demand": 2,
+          "cutoff": 9,
+          "valuation": 5
+        },
+        {
+          "p": 5,
+          "demand": 2,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 7,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 47,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 73,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 109,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "n": 45153,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 6,
+          "cutoff": 17,
+          "valuation": 6
+        },
+        {
+          "p": 3,
+          "demand": 3,
+          "cutoff": 11,
+          "valuation": 5
+        },
+        {
+          "p": 5,
+          "demand": 2,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 7,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 43,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 83,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 151,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 163,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 173,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 277,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "n": 3648841,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 6,
+          "cutoff": 23,
+          "valuation": 13
+        },
+        {
+          "p": 3,
+          "demand": 2,
+          "cutoff": 15,
+          "valuation": 6
+        },
+        {
+          "p": 5,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 6
+        },
+        {
+          "p": 7,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 2
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 5
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 41,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 53,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 127,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 157,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 383,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1171,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1187,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1361,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1427,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2339,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2557,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "n": 7979090,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 8,
+          "cutoff": 24,
+          "valuation": 10
+        },
+        {
+          "p": 3,
+          "demand": 3,
+          "cutoff": 16,
+          "valuation": 6
+        },
+        {
+          "p": 5,
+          "demand": 2,
+          "cutoff": 11,
+          "valuation": 5
+        },
+        {
+          "p": 7,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 5
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 233,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 331,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 379,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 503,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 509,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 547,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 569,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 673,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 709,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 761,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3677,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3919,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "n": 101130029,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 7,
+          "cutoff": 28,
+          "valuation": 14
+        },
+        {
+          "p": 3,
+          "demand": 2,
+          "cutoff": 18,
+          "valuation": 10
+        },
+        {
+          "p": 5,
+          "demand": 2,
+          "cutoff": 12,
+          "valuation": 4
+        },
+        {
+          "p": 7,
+          "demand": 3,
+          "cutoff": 10,
+          "valuation": 6
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 1
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 5
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 41,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 43,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 83,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 113,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 149,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 167,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 347,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 1039,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1187,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1597,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1657,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2543,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3259,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 5113,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 6047,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 12433,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 14083,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "n": 339949252,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 12,
+          "cutoff": 30,
+          "valuation": 12
+        },
+        {
+          "p": 3,
+          "demand": 5,
+          "cutoff": 19,
+          "valuation": 8
+        },
+        {
+          "p": 5,
+          "demand": 4,
+          "cutoff": 13,
+          "valuation": 5
+        },
+        {
+          "p": 7,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 8
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 6
+        },
+        {
+          "p": 13,
+          "demand": 2,
+          "cutoff": 8,
+          "valuation": 2
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 4
+        },
+        {
+          "p": 41,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 73,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 79,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 191,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 331,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 491,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 541,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 701,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 743,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 859,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 1279,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1583,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2383,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2539,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 4127,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 5417,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 6247,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 6997,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 20593,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 25643,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "n": 1019547844,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 12,
+          "cutoff": 31,
+          "valuation": 12
+        },
+        {
+          "p": 3,
+          "demand": 5,
+          "cutoff": 20,
+          "valuation": 7
+        },
+        {
+          "p": 5,
+          "demand": 2,
+          "cutoff": 14,
+          "valuation": 6
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 12,
+          "valuation": 6
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 4
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 2
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 4
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 67,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 137,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 179,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 181,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 199,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 409,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 557,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 653,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 751,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 811,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 1039,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 1217,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 1223,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 2731,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2741,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 13127,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 15013,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 18839,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 19417,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 22637,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 34259,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 42979,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "n": 17609764994,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 15,
+          "cutoff": 36,
+          "valuation": 15
+        },
+        {
+          "p": 3,
+          "demand": 6,
+          "cutoff": 23,
+          "valuation": 11
+        },
+        {
+          "p": 5,
+          "demand": 2,
+          "cutoff": 16,
+          "valuation": 11
+        },
+        {
+          "p": 7,
+          "demand": 3,
+          "cutoff": 13,
+          "valuation": 6
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 6
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 6
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 4
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 2
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 4
+        },
+        {
+          "p": 71,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 4
+        },
+        {
+          "p": 89,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 97,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 109,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 163,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 197,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 223,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 283,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 293,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 307,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 313,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 557,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 599,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 733,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 743,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 1171,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 3121,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 8447,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 28559,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 32189,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 51941,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 94351,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 95633,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 97973,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 101537,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 148429,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 152909,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "n": 1070858041585,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 12,
+          "cutoff": 41,
+          "valuation": 22
+        },
+        {
+          "p": 3,
+          "demand": 5,
+          "cutoff": 26,
+          "valuation": 10
+        },
+        {
+          "p": 5,
+          "demand": 4,
+          "cutoff": 18,
+          "valuation": 6
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 15,
+          "valuation": 6
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 12,
+          "valuation": 4
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 12,
+          "valuation": 9
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 5
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 6
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 4
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 41,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 53,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 113,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 131,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 149,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 4
+        },
+        {
+          "p": 233,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 433,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 691,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 937,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 1319,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 3779,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 3967,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 6703,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 7927,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 8663,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 8929,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 13613,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 17789,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 19079,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 19457,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 19727,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 24421,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 30757,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 42397,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 44293,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 74507,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 304301,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 433229,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 530711,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1323997,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1335371,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "n": 5048891644646,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 13,
+          "cutoff": 44,
+          "valuation": 21
+        },
+        {
+          "p": 3,
+          "demand": 6,
+          "cutoff": 28,
+          "valuation": 14
+        },
+        {
+          "p": 5,
+          "demand": 3,
+          "cutoff": 19,
+          "valuation": 5
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 16,
+          "valuation": 6
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 13,
+          "valuation": 8
+        },
+        {
+          "p": 13,
+          "demand": 2,
+          "cutoff": 12,
+          "valuation": 3
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 6
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 6
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 43,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 67,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 83,
+          "demand": 2,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 103,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 127,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 1
+        },
+        {
+          "p": 229,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 281,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 491,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 631,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 743,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 857,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 937,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 1229,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1669,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1747,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 2399,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 3209,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 3449,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 3557,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 4451,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 6197,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 13697,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 23159,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 73721,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 98669,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 100927,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 171559,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 339613,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 393727,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 481847,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 506047,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 801019,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1175767,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1802797,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2484379,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3151543,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 13,
+      "n": 18253129921842,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 13,
+          "cutoff": 46,
+          "valuation": 21
+        },
+        {
+          "p": 3,
+          "demand": 8,
+          "cutoff": 29,
+          "valuation": 13
+        },
+        {
+          "p": 5,
+          "demand": 3,
+          "cutoff": 20,
+          "valuation": 16
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 17,
+          "valuation": 9
+        },
+        {
+          "p": 11,
+          "demand": 2,
+          "cutoff": 14,
+          "valuation": 8
+        },
+        {
+          "p": 13,
+          "demand": 2,
+          "cutoff": 13,
+          "valuation": 4
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 12,
+          "valuation": 5
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 5
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 43,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 4
+        },
+        {
+          "p": 47,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 4
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 83,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 5
+        },
+        {
+          "p": 101,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 103,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 199,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 347,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 601,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1453,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 1759,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1831,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 2477,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 3343,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 7603,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 9749,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 11833,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 18217,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 21283,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 23059,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 29017,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 35027,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 49463,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 76963,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 91997,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 129529,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 146581,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 163027,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 264071,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 272971,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 283211,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 419591,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 735341,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 965317,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2189563,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3144157,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3427561,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 5674507,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 5805413,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "n": 359503904702190,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 16,
+          "cutoff": 50,
+          "valuation": 29
+        },
+        {
+          "p": 3,
+          "demand": 11,
+          "cutoff": 32,
+          "valuation": 12
+        },
+        {
+          "p": 5,
+          "demand": 3,
+          "cutoff": 22,
+          "valuation": 12
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 18,
+          "valuation": 9
+        },
+        {
+          "p": 11,
+          "demand": 1,
+          "cutoff": 15,
+          "valuation": 9
+        },
+        {
+          "p": 13,
+          "demand": 2,
+          "cutoff": 14,
+          "valuation": 8
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 13,
+          "valuation": 6
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 12,
+          "valuation": 7
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 9
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 8
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 2
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 5
+        },
+        {
+          "p": 67,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 4
+        },
+        {
+          "p": 97,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 1
+        },
+        {
+          "p": 157,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 197,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 241,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 353,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 383,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 499,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 571,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 4
+        },
+        {
+          "p": 677,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 859,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 1487,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1861,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1933,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 1951,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 2351,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 2383,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 2953,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 5279,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 7927,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 10597,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 23677,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 25073,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 26297,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 35461,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 50551,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 61667,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 67411,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 74929,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 75641,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 116819,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 141917,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 735431,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 883483,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1384619,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1515571,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1748239,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 2268403,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 3959303,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 5293999,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 7978757,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 9834217,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 11522971,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 22699949,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "n": 2394789405254721,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 17,
+          "cutoff": 53,
+          "valuation": 22
+        },
+        {
+          "p": 3,
+          "demand": 11,
+          "cutoff": 33,
+          "valuation": 14
+        },
+        {
+          "p": 5,
+          "demand": 3,
+          "cutoff": 23,
+          "valuation": 7
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 19,
+          "valuation": 13
+        },
+        {
+          "p": 11,
+          "demand": 2,
+          "cutoff": 16,
+          "valuation": 4
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 15,
+          "valuation": 9
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 13,
+          "valuation": 6
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 13,
+          "valuation": 7
+        },
+        {
+          "p": 29,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 3
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 3
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 53,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 67,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 5
+        },
+        {
+          "p": 79,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 5
+        },
+        {
+          "p": 163,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 181,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 233,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 4
+        },
+        {
+          "p": 277,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 383,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 563,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 701,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 727,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 4
+        },
+        {
+          "p": 929,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 997,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 1093,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 1249,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 1279,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 1733,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 1949,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 2371,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 2477,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 9697,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 13037,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 13241,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 16253,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 21589,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 25247,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 54001,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 66533,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 70439,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 120851,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 122041,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 129539,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 138863,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 163789,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 212923,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 295541,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 324497,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 342359,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 369191,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 408049,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 497701,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 986729,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1547719,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 4437427,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 7643663,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 18943153,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 19070189,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 53494739,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 53967973,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 55992527,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    },
+    {
+      "k": 16,
+      "n": 20021368432952099,
+      "primePowers": [
+        {
+          "p": 2,
+          "demand": 16,
+          "cutoff": 56,
+          "valuation": 22
+        },
+        {
+          "p": 3,
+          "demand": 9,
+          "cutoff": 35,
+          "valuation": 14
+        },
+        {
+          "p": 5,
+          "demand": 3,
+          "cutoff": 24,
+          "valuation": 13
+        },
+        {
+          "p": 7,
+          "demand": 2,
+          "cutoff": 20,
+          "valuation": 10
+        },
+        {
+          "p": 11,
+          "demand": 2,
+          "cutoff": 16,
+          "valuation": 9
+        },
+        {
+          "p": 13,
+          "demand": 1,
+          "cutoff": 15,
+          "valuation": 4
+        },
+        {
+          "p": 17,
+          "demand": 1,
+          "cutoff": 14,
+          "valuation": 1
+        },
+        {
+          "p": 19,
+          "demand": 1,
+          "cutoff": 13,
+          "valuation": 5
+        },
+        {
+          "p": 23,
+          "demand": 1,
+          "cutoff": 13,
+          "valuation": 6
+        },
+        {
+          "p": 31,
+          "demand": 1,
+          "cutoff": 12,
+          "valuation": 5
+        },
+        {
+          "p": 37,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 4
+        },
+        {
+          "p": 41,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 4
+        },
+        {
+          "p": 43,
+          "demand": 1,
+          "cutoff": 11,
+          "valuation": 5
+        },
+        {
+          "p": 47,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 7
+        },
+        {
+          "p": 53,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 59,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 3
+        },
+        {
+          "p": 61,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 67,
+          "demand": 1,
+          "cutoff": 10,
+          "valuation": 4
+        },
+        {
+          "p": 71,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 101,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 107,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 113,
+          "demand": 1,
+          "cutoff": 9,
+          "valuation": 3
+        },
+        {
+          "p": 137,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 1
+        },
+        {
+          "p": 149,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 4
+        },
+        {
+          "p": 151,
+          "demand": 1,
+          "cutoff": 8,
+          "valuation": 3
+        },
+        {
+          "p": 167,
+          "demand": 2,
+          "cutoff": 8,
+          "valuation": 5
+        },
+        {
+          "p": 311,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 1
+        },
+        {
+          "p": 367,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 1
+        },
+        {
+          "p": 379,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 1
+        },
+        {
+          "p": 389,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 439,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 449,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 2
+        },
+        {
+          "p": 467,
+          "demand": 1,
+          "cutoff": 7,
+          "valuation": 3
+        },
+        {
+          "p": 1117,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 2
+        },
+        {
+          "p": 1693,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 1741,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 1
+        },
+        {
+          "p": 1873,
+          "demand": 1,
+          "cutoff": 6,
+          "valuation": 3
+        },
+        {
+          "p": 2531,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 3
+        },
+        {
+          "p": 2707,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 3203,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 4973,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 5081,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 5273,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 8209,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 8297,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 8521,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 9199,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 1
+        },
+        {
+          "p": 10663,
+          "demand": 1,
+          "cutoff": 5,
+          "valuation": 2
+        },
+        {
+          "p": 17959,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 19433,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 23669,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 34421,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 35099,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 40423,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 51241,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 83921,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 101833,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 116747,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 182107,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 233837,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 264827,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 276343,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 286553,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 1
+        },
+        {
+          "p": 288199,
+          "demand": 1,
+          "cutoff": 4,
+          "valuation": 2
+        },
+        {
+          "p": 1214047,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 1953233,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 5478881,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 16614043,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 18334271,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 20283077,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 28476247,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 43049581,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 111998779,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        },
+        {
+          "p": 171687979,
+          "demand": 1,
+          "cutoff": 3,
+          "valuation": 1
+        }
+      ]
+    }
+  ],
+  "cannotExtendLargestEndpointAt": [
+    39679,
+    12013892699
+  ]
+}
