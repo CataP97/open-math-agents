@@ -1,0 +1,190 @@
+{
+  "registered_parent_commit": "10e5df94bfb7da9971ced69e27245157906244cc",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "warnings_as_errors": true,
+  "registered_parent_lake_build": "passed",
+  "axiom_audit": {
+    "PrimitiveBlock": {
+      "Erdos1052EightPrime.binary_dvd_of_zmod": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.primitive_class": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.primitive_lower_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.primitive_root_has_single_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.mem_of_path": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.forbidden_binary_path": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "TernaryBudget": {
+      "Erdos1052EightPrime.centered_divisor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.binary_block_one_mod_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.source_parity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.source_count_at_most_four": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "PrefixCertificate": {
+      "Erdos1052EightPrime.attached_to_five": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.pure_terminal_price": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.all_terminals_above_31_too_small": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "_private.PrefixCertificate.0.Erdos1052EightPrime.second_prime_table": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.second_prime_choices": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "ExclusionCertificates": {
+      "Erdos1052EightPrime.excludes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_6073": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_6079": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_6469": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_6823": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_7789": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_5857": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_6247": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_9817": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_6841": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_10267": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_7057": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_7873": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_8563": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.excludes_5407": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "GraphPrefix": {
+      "Erdos1052EightPrime.normalized_lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052EightPrime.least_residual_prime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "replayed_exclusions": 275,
+  "lean_path_certificates": 14,
+  "generated_outputs_reproduced": true,
+  "exact_high_terminal_bound": "175645539072/125114609375",
+  "exact_lower_threshold": "142938995361328124999/100000000000000000000",
+  "second_prime_choices": [
+    19,
+    23,
+    29,
+    31
+  ]
+}
