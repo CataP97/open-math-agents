@@ -1,0 +1,40 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R2.H1",
+  "registeredParentCommit": "af9206771cf0536db7694b42227486d1a1bb7c8e",
+  "registeredParentSourceSha256": "08352db294deddd05b7da2b7c1d182f57c5454d840973d9c115668ad6d78a386",
+  "periodicChainCompanionCommit": "9adc15d109193929810628adfa8169514e446050",
+  "scope": "Effective bound for one finite high-jump chain with fixed complementary support.",
+  "auditedTheorems": {
+    "Erdos1052FiniteHighChain.bounded_state_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiniteHighChain.length_from_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiniteHighChain.fixed_complement_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiniteHighChain.odd_complement_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked 8256 deterministic states and 92 exact cleared balances.\nVariable-jump example [31, 3967, 126943, 16248703] with edge exponents (7, 5, 7) and padding 1.",
+  "sha256": {
+    "FiniteState.lean": "3b6e0c1386f8dfc04af9538ccdc781cba913709542dba2aa5b2e9b3c1c642201",
+    "BalancePrefix.lean": "63780942762aaec728093945aa78f99e1b266334e757cc31b5947af11a6cfe99",
+    "FixedComplement.lean": "e72dfed03615be93e3fba0a029dee3d4664aecd7420291de624ebb25bd94ae70",
+    "README.md": "d3aca196ce8232faa25775b9315ff66489ad6749bdc2b24670f3b28cddd877de",
+    "replay.py": "49ef4db0b48d6c046be70fdc0a44bd5adffc5b7d721eccf6be8e753817d663da"
+  }
+}
