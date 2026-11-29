@@ -1,0 +1,12 @@
+{
+  "newClasses": 62,
+  "totalExcludedClasses": 65,
+  "certifiedPrimes": 180,
+  "pathChecks": 324,
+  "explicitRangeChecks": 146,
+  "obstructions": {
+    "square": 27,
+    "collision": 31,
+    "core": 4
+  }
+}

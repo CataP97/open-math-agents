@@ -1,0 +1,1365 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "589c26474ec172433a81c8f7f6960367dbb27c65",
+  "basisRebuilt": false,
+  "basisModules": {
+    "R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "R_Erdos1052_erdos_1052_R1_H2_R1": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef"
+  },
+  "modules": {
+    "Erdos1052PocklingtonPow.lean": "c986109be74e03d577eda7981bbb300702d4f273315ef93b546bd43a589d861b",
+    "LargePrimes.lean": "693142cdd361273a4603271f66408999d936f4fee9caf0fc0745a6983d068583",
+    "Exclude409.lean": "a62880f7d9243035c0253ed7479be9d4abb97204b86d76b435c2775bfe78e907",
+    "OtherClasses.lean": "b58053492b55783813bfa59fed8dd3ad2738bf6686f1dc5c6153079c94109d16",
+    "ExtraPrimes.lean": "2d4eb4a90c20f656e7cb120b23f3416f05614cfebc04ef3d0fc31aef16b60d63",
+    "FiniteClasses1.lean": "19ddbd4c5382dbe38c25076f27fdd79deeaacbeed3b6fd557a51f5f03d76a1e0",
+    "FiniteClasses2.lean": "88701e67328d8c395ec9e48051317fbe895f1fe181f791f0c5bf3fc60c5a48bd",
+    "FiniteClasses3.lean": "ab3f752ebaf07a0185c66cb4776200b4a539ea54f47fb91048daf6217482cec8",
+    "FiniteClasses4.lean": "a7e362db54725963f63ca1ef9819f3aac01e2e57439422e36abb03cda0dab574",
+    "FiniteClasses5.lean": "318cc523c5fbb935c874680bd73d77c9d00b588a8b0d4560c28061a42bb6a38b",
+    "ExponentFloor.lean": "bf977474b42ac90d22a8c54879f4bf18f9be7851f5a355f32f7de1d190e223cc",
+    "UnitaryFloor.lean": "4047877934264f300bbc469b272e854430101940dd4aba82bcca8737869749f5"
+  },
+  "audits": {
+    "Erdos1052Pocklington.prime_of_large_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.prime_from_partial_factor_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.unit_of_coprime_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Pocklington.pow_eq_of_modularPow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_2215559895519021440219": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_15693914088789197333748406063": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_62775656355156789334993624253": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_18791937710720575305760721588966789412396307": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_32873221": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_369054083513": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_424255915796187428893811": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_22165207135937": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_20390349929234344504446761": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.prime_3803909572078746837295094051706948091": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.collision409": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.unitary_exponent_avoids_409": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.collides_with_sixty_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052Class409.avoids_269_and_353": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_124123": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_16384237": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_98305423": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_24656971": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1561512307516024940642967698779": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_167553393621084508180871720014384259": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1453023029482044854944519555964740294049": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_363257": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_810861401403659": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_337837": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1393915463": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1262887409479": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1292321638187455252994177180183": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_126311": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_406072181461": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_42007034230754173811": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_21705660634091537009057064062426347801694097690583490415257025927428956675122988820368249": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_858001": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_121369": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5562466239377370006237035693149875298444543026970449921737087520370363869220418099018130434731": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_28046273581": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_110491": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1643464247728189221623609": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_179299534877": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_155285743288572277679887": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1676281": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_70084436712553223": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_95562442332919646317117537304253622533190207882011713489066201641121786503686867002917439712921903606443": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_374399": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1002640523": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_4195047948233": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5609122817914313723820539": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_215530409": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_751727": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_168386849": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_93485380298571895397009": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1807447391779": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_7618003": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_110459": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_489333371": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_99759313": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_53870029021": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_6224050496636423881": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_86937537337017568769809": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_8159927869564849092796028544559": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_6885357560205319573060633896800918448254904729193": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_443418473521": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_300012499": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_635021": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_58421933": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1533926272849": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_16025741": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_73205584889": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_8573519": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1117889": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_86124003836379527": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_6975729612775483517844546731": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_366994123": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_269623": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2655094158137": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_21240753265097": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_9293424294571360217": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1081756861144651": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_12550478467": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1330725593": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_283979": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_4668478921": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5045586197318561": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3138112889": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_275969": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_417817067": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_191021": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1485778288798957523": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_402133": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_7102927740195899": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_131147801": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_48037657": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_397237": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1588949": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_29768460950472271": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_30140194213": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_252182368360125289180898199073630970779": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_535070645969": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_35534561977": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_7496743": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_224902291": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_425796183929": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_880060241": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_11429309": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_24651922299337": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_586153": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_26015176530521": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_226073453": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3139909": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_37678909": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3767891": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_313991": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1551619": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3286329043": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1797773": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_12144217": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_437191813": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_117598477011619": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_224569": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2694829": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_114584129081": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2178571": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_13071427": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_7681945177": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_521881": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_121398914459": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_314468041": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_415963": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_22462003": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5297035427": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_59301371": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2983620281": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_130651": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_474850798199": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1494146082170996729339": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_347571569674043185765596936547": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_41556581584859030984269154611961743619460332939": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_912631": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5680156935617": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_484769": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_20360299": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5501285641": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2750642821": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_8831861": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_334639213291": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_160687": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2859264479": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_434608200809": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_40397701481598169": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_392477": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5784326027": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_16981242584548819": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_155752053019": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3947087": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_37523786929": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1936237": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_7744949": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_196331": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_15826129842694553": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_4037573": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_135841": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2445139": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_53204563686868873577": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_102725010187": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_5992127227": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_65721651425737": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_150209": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_810098767097": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_20816599": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1956760307": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_362363": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_18118151": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_266152819": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_13307641": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1818499": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3356417": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1691634169": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1059697": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_6797785819404701788129": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_121331538019146127595011121161387": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_112804057": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_124783": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_499133": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1963384481": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_1548733385688649": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_152181510259": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_52447489": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_118241447": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_143141": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_87238974742151728369": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_583676251": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_3373687": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_2766409845253": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_98860422229961209": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.prime_12344417513": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_271": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_311": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_313": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_347": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_383": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_431": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_443": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_457": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_521": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_547": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_571": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_593": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_599": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_601": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_643": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_653": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_673": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_691": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_709": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_719": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_757": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_761": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_811": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_829": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_857": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_863": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_939": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_953": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_983": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1033": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1051": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1059": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1063": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1069": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1087": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1109": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1129": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1163": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1201": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1217": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1231": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1257": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1263": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1291": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1297": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1299": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1301": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1303": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1317": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1321": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1371": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1373": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1383": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1401": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1409": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1423": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1429": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1437": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1453": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1471": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1473": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_1489": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.excludes_checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.early_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.exponent_at_least_1433": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.unitary_exponent_at_least_1433": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ExtraExponentClasses.restricts_small_prime_divisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "newClasses": 62,
+    "totalExcludedClasses": 65,
+    "certifiedPrimes": 180,
+    "pathChecks": 324,
+    "explicitRangeChecks": 146,
+    "obstructions": {
+      "square": 27,
+      "collision": 31,
+      "core": 4
+    }
+  }
+}
