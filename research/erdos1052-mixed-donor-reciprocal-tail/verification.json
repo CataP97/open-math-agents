@@ -1,0 +1,50 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredParentCommit": "91c34a51375f26e838d4e768df8ac725c79856ae",
+  "registeredParentSourceSha256": "1b8ea1b0b9df9f4a58f1bfd5bb396a842b2e3212dedf9c296495e743406c1384",
+  "registeredHypothesis": "Erdos1052.erdos_1052.R2.H1.R1.H2.R1.H2.R1.H2",
+  "scope": "Lean checks uniform reciprocal and abundance tails given a dyadic two-form prime counting bound. The published sieve and compactness consequence are described in the written argument. The uniform donor count remains open.",
+  "auditedTheorems": {
+    "Erdos1052ReciprocalTail.uniform_reciprocal_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ReciprocalTail.summable_pair_weight_of_dyadic_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ReciprocalTail.uniform_unitary_nonterminal_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ReciprocalTail.uniform_unitary_mixed_donor_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ReciprocalTail.uniform_unitary_mixed_abundance_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ReciprocalTail.uniform_mixed_abundance_of_dyadic_sieve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Verified the unitary identities for 5 numbers and 1050 exact cutoff checks across 42 configurations.",
+  "sha256": {
+    "ReciprocalTail.lean": "598d9621f371d2df226133ea94185003d146b7eadea84ae4cd5beddfa4b82ff0",
+    "DyadicSieveBridge.lean": "216e29ebea5000043d56c9f955e1f2066354dcf6bf5949efddb36d29bc09a92e",
+    "UnitaryTail.lean": "87356fe850d93501756a209f98dd5572081d38e236f51816796f255c40de6721",
+    "LiteratureBridge.lean": "d3d3d38eaa83a800702917d74ba6298ee4088925bd0ef1926cc533b12cff4a92",
+    "README.md": "955cd0596c791531d318a54cfe12efa9040e01b444f3e5818b7aa1f6a970b0fb",
+    "replay.py": "3f2247f5d8101672083e570815cf70d0d5618d00e842f727e07733b1c51c73e0"
+  }
+}
