@@ -1,0 +1,85 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "registered_reduction": {
+    "merge_commit": "f3be74598bd6db85f9e92cb8ab20a4d8d854dd69",
+    "git_blob": "194533031b5867cf5c86a30f737906659775af7a",
+    "pull": 65729
+  },
+  "arithmetic": {
+    "branches": {
+      "64": {
+        "seed_factors": 2,
+        "pairs_after_cutoff": 0,
+        "predecessor_vertices": 0
+      },
+      "128": {
+        "seed_factors": 2,
+        "pairs_after_cutoff": 1,
+        "predecessor_vertices": 2
+      },
+      "256": {
+        "seed_factors": 2,
+        "pairs_after_cutoff": 1,
+        "predecessor_vertices": 3
+      }
+    },
+    "primality_certificates": 59
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "Erdos1052Pocklington.lean": [],
+    "FermatSuffix.lean": [
+      "Erdos1052FermatSuffix.pure_step_backwards",
+      "Erdos1052FermatSuffix.pure_path_suffix",
+      "Erdos1052FermatSuffix.split_walk",
+      "Erdos1052FermatSuffix.mixed_odd_factor",
+      "Erdos1052FermatSuffix.marked_pure_chain"
+    ],
+    "UnitaryTrace.lean": [
+      "Erdos1052FermatSuffix.marked_source_alternatives",
+      "Erdos1052FermatSuffix.marked_support_alternatives"
+    ],
+    "PredecessorPrimes.lean": [
+      "Erdos1052PredecessorPrimes.prime_274177",
+      "Erdos1052PredecessorPrimes.prime_67280421310721",
+      "Erdos1052PredecessorPrimes.prime_59649589127497217",
+      "Erdos1052PredecessorPrimes.prime_5704689200685129054721",
+      "Erdos1052PredecessorPrimes.prime_407477800048937789623"
+    ],
+    "LargePredecessorPrimes.lean": [
+      "Erdos1052LargePredecessorPrimes.prime_1238926361552897",
+      "Erdos1052LargePredecessorPrimes.prime_93461639715357977769163558199606896584051237541638188580280321",
+      "Erdos1052LargePredecessorPrimes.prime_6858383112618019943789085627966716441736433191317",
+      "Erdos1052LargePredecessorPrimes.prime_13793476527666135489124403358859"
+    ],
+    "FinitePredecessors.lean": [
+      "Erdos1052FermatSuffix.no_marked_64",
+      "Erdos1052FermatSuffix.no_marked_128"
+    ],
+    "FermatEight.lean": [
+      "Erdos1052FermatSuffix.no_marked_256",
+      "Erdos1052FermatSuffix.marked_fermat_exponent_ge_512"
+    ]
+  },
+  "sources": {
+    "Erdos1052Pocklington.lean": "c49be27ca78a0ff3276c756e08cfe5d23809c4f97015e4f1f101f86d8abe74c5",
+    "FermatEight.lean": "d59a2deaec61587f5575c65732065f3b8fa737e66d8a4106588a22bf8503193b",
+    "FermatSuffix.lean": "fd302b2777a669fb5d2e5818340fb65e0319693a1a0fc778d58068d2211917b4",
+    "FinitePredecessors.lean": "a9bdf566acfa851dfe16fda59cba41cdeda4f8049f06bcae0c7ba027e33d9911",
+    "LargePredecessorPrimes.lean": "73e76098cb1fe68c1402f399142c4bfa5718d785703a50a21d09958d6d48c281",
+    "PredecessorPrimes.lean": "78d3e692afb7efc90adba6c536df9d5641f46bc28e367de8a066624191ca9556",
+    "README.md": "2217ec1f3d0acdd6985d37994087865361efe7bcada2d4ca7f3be9e247f0e969",
+    "UnitaryTrace.lean": "cd3a52bcd56ae11319ea35fc66a145ac6f4d1bae559156806d15241f628cd41c",
+    "large-predecessor-primes.json": "5e03ca21125426c08e15c41cecb0da91e6f236e20df9fb1ac93998c8e532da0e",
+    "predecessor-graphs.json": "02806be9a35071b1a908ff2dc61f1d9616cd737e7e5ff7bd3f10455801cde346",
+    "predecessor-primes.json": "93868f6140f78f4e92a8a47de439f743cb6f903d5c26295850b1121a7d910380",
+    "replay-predecessors.py": "af8a16b3bd555f5bd5fe992577479c24e7e8dc58e04925dd2fdf868bd29b779b",
+    "verify.py": "5475e205f4d9ad6dd73d251c8343896d9dde5281c148afa057c97fc72897ab80"
+  }
+}
