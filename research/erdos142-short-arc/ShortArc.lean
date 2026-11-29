@@ -1,16 +1,16 @@
 import Mathlib
 
-/-! A sharp lower bound for the span of a wrapping progression in a short interval. -/
+/-! Sharp lower bounds on the span of a wrapping progression in a short interval. -/
 
 namespace Erdos142ShortArc
 
-private theorem span_of_wrapping_oriented {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
-    (hp : Odd p) (hHalf : p ≤ 2*d)
-    (hShort : 3*L < 2*p) (hk : 3 ≤ k)
+private theorem two_step_of_wrapping {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hShort : 3*L < 2*p)
     (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
     (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
-    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧ (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
-    (p-1)/2 + (((k-1)/2 : ℕ) : ℤ) ≤ L := by
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
+    ∀ r : ℕ, r+2 < k → x (r+2) = x r + (2*d-p) := by
   obtain ⟨i,hi,hiStep⟩ := hWrap.1
   obtain ⟨j,hj,hjStep⟩ := hWrap.2
   have hdL : d ≤ L := by
@@ -21,13 +21,22 @@ private theorem span_of_wrapping_oriented {p d L : ℤ} {k : ℕ} {x : ℕ → �
     have h₁ := (hX j (by omega)).2
     have h₂ := (hX (j+1) hj).1
     omega
-  have hTwo (r : ℕ) (hr : r+2 < k) : x (r+2)=x r+(2*d-p) := by
-    have hFirst := hStep r (by omega)
-    have hSecond := hStep (r+1) (by omega)
-    rw [show (r+1)+1=r+2 by omega] at hSecond
-    have hFrom := hX r (by omega)
-    have hTo := hX (r+2) hr
-    rcases hFirst with h₁ | h₁ <;> rcases hSecond with h₂ | h₂ <;> omega
+  intro r hr
+  have hFirst := hStep r (by omega)
+  have hSecond := hStep (r+1) (by omega)
+  rw [show (r+1)+1=r+2 by omega] at hSecond
+  have hFrom := hX r (by omega)
+  have hTo := hX (r+2) hr
+  rcases hFirst with h₁ | h₁ <;> rcases hSecond with h₂ | h₂ <;> omega
+
+private theorem span_of_wrapping_oriented_exact {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hShort : 3*L < 2*p) (hk : 3 ≤ k)
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
+    d + (((k-1)/2 - 1 : ℕ) : ℤ)*(2*d-p) ≤ L := by
+  have hTwo := two_step_of_wrapping hShort hX hStep hWrap
   have hIter (r m : ℕ) (hm : r+2*m < k) :
       x (r+2*m)=x r+(m : ℤ)*(2*d-p) := by
     induction m with
@@ -39,12 +48,7 @@ private theorem span_of_wrapping_oriented {p d L : ℤ} {k : ℕ} {x : ℕ → �
   have hm : 1 ≤ m := by dsimp [m]; omega
   have hEvenIndex : 2*m < k := by dsimp [m]; omega
   have hOddIndex : 1+2*(m-1) < k := by omega
-  have hDelta : 1 ≤ 2*d-p := by obtain ⟨u,hu⟩ := hp; omega
-  have hMinD : (p-1)/2+1 ≤ d := by obtain ⟨u,hu⟩ := hp; omega
-  have hMul : (((m-1 : ℕ) : ℤ)) ≤ ((m-1 : ℕ) : ℤ)*(2*d-p) := by
-    simpa only [mul_one] using mul_le_mul_of_nonneg_left hDelta
-      (show 0 ≤ ((m-1 : ℕ) : ℤ) by positivity)
-  change (p-1)/2 + (m:ℤ) ≤ L
+  change d + (((m-1 : ℕ) : ℤ))*(2*d-p) ≤ L
   have hAtZero := hStep 0 (by omega)
   simp only [zero_add] at hAtZero
   rcases hAtZero with hFirst | hFirst
@@ -63,18 +67,18 @@ private theorem span_of_wrapping_oriented {p d L : ℤ} {k : ℕ} {x : ℕ → �
     rw [hMulEq] at hEven
     omega
 
-/-- For an odd modulus, a progression that uses both representatives of its
-step and is contained in a span shorter than two thirds of the modulus
-has span at least the stated bound. -/
-theorem span_of_wrapping {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
-    (hp : Odd p)
+/-- For both parities of the modulus, retain the larger step magnitude
+and the exact distance moved every two terms. -/
+theorem span_of_wrapping_exact {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
     (hShort : 3*L < 2*p) (hk : 3 ≤ k)
     (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
     (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
-    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧ (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
-    (p-1)/2 + (((k-1)/2 : ℕ) : ℤ) ≤ L := by
-  by_cases h : p ≤ 2*d
-  · exact span_of_wrapping_oriented hp h hShort hk hX hStep hWrap
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
+    let step := max d (p-d)
+    step + (((k-1)/2 - 1 : ℕ) : ℤ)*(2*step-p) ≤ L := by
+  by_cases h : p-d ≤ d
+  · simpa only [max_eq_left h] using span_of_wrapping_oriented_exact hShort hk hX hStep hWrap
   let y := fun r => L-x r
   have hy (r : ℕ) (hr : r < k) : 0 ≤ y r ∧ y r ≤ L := by
     dsimp [y]
@@ -88,11 +92,65 @@ theorem span_of_wrapping {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
   obtain ⟨i,hi,hI⟩ := hWrap.1
   obtain ⟨j,hj,hJ⟩ := hWrap.2
   have hyWrap : (∃ i, i+1 < k ∧ y (i+1)-y i=p-d) ∧
-      (∃ j, j+1 < k ∧ y (j+1)-y j=(p-d)-p) := by
-    exact ⟨⟨j,hj,by dsimp [y]; omega⟩,⟨i,hi,by dsimp [y]; omega⟩⟩
-  exact span_of_wrapping_oriented hp (by omega) hShort hk hy hyStep hyWrap
+      (∃ j, j+1 < k ∧ y (j+1)-y j=(p-d)-p) :=
+    ⟨⟨j,hj,by dsimp [y]; omega⟩,⟨i,hi,by dsimp [y]; omega⟩⟩
+  simpa only [max_eq_right (by omega : d ≤ p-d)] using
+    span_of_wrapping_oriented_exact hShort hk hy hyStep hyWrap
 
-#print axioms span_of_wrapping
+/-- The odd-modulus bound in spans shorter than two thirds of the modulus. -/
+theorem span_of_wrapping {p d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hp : Odd p) (hShort : 3*L < 2*p) (hk : 3 ≤ k)
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-p)
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-p)) :
+    (p-1)/2 + (((k-1)/2 : ℕ) : ℤ) ≤ L := by
+  let step := max d (p-d)
+  let pairs := (k-1)/2
+  have hPairs : 1 ≤ pairs := by dsimp [pairs]; omega
+  have hLeft : d ≤ step := le_max_left _ _
+  have hRight : p-d ≤ step := le_max_right _ _
+  have hDelta : 1 ≤ 2*step-p := by obtain ⟨u,hu⟩ := hp; omega
+  have hScale := mul_le_mul_of_nonneg_left hDelta
+    (show 0 ≤ ((pairs-1 : ℕ) : ℤ) by positivity)
+  have hSpan : step + (((pairs-1 : ℕ) : ℤ))*(2*step-p) ≤ L :=
+    span_of_wrapping_exact hShort hk hX hStep hWrap
+  obtain ⟨u,hu⟩ := hp
+  change (p-1)/2 + (pairs : ℤ) ≤ L
+  rw [mul_one] at hScale
+  omega
+
+/-- An even modulus excludes the zero two-step displacement as soon as
+the first and third representatives are distinct. -/
+theorem span_of_even_wrapping {m d L : ℤ} {k : ℕ} {x : ℕ → ℤ}
+    (hShort : 3*L < 4*m) (hk : 3 ≤ k) (hDistinct : x 2 ≠ x 0)
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (hStep : ∀ i, i+1 < k → x (i+1)-x i=d ∨ x (i+1)-x i=d-2*m)
+    (hWrap : (∃ i, i+1 < k ∧ x (i+1)-x i=d) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=d-2*m)) :
+    m + 2*(((k-1)/2 : ℕ) : ℤ) - 1 ≤ L := by
+  have hShort' : 3*L < 2*(2*m) := by omega
+  have hTwo := two_step_of_wrapping hShort' hX hStep hWrap 0 (by omega)
+  simp only [zero_add] at hTwo
+  have hNe : d ≠ m := by
+    intro h
+    exact hDistinct (by omega)
+  let step := max d (2*m-d)
+  let pairs := (k-1)/2
+  have hPairs : 1 ≤ pairs := by dsimp [pairs]; omega
+  have hLeft : d ≤ step := le_max_left _ _
+  have hRight : 2*m-d ≤ step := le_max_right _ _
+  have hMin : m + 1 ≤ step := by omega
+  have hDelta : 2 ≤ 2*step - 2*m := by omega
+  have hScale := mul_le_mul_of_nonneg_left hDelta
+    (show 0 ≤ ((pairs-1 : ℕ) : ℤ) by positivity)
+  have hSpan : step + (((pairs-1 : ℕ) : ℤ))*(2*step-2*m) ≤ L :=
+    span_of_wrapping_exact hShort' hk hX hStep hWrap
+  change m + 2*(pairs : ℤ) - 1 ≤ L
+  omega
+
+#print axioms span_of_wrapping_exact
+#print axioms span_of_even_wrapping
 
 private theorem constant_step {k : ℕ} {x : ℕ → ℤ} {e : ℤ}
     (h : ∀ i, i+1 < k → x (i+1)-x i=e) : ∀ i < k, x i=x 0+(i:ℤ)*e := by

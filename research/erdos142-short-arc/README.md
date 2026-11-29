@@ -80,3 +80,44 @@ done
 The result concerns interval-to-cyclic transference for Erdős #142.
 The density estimate for progressions of length at least four
 remains open.
+
+## A sharp short-arc bound for even moduli
+
+Let the modulus be $2m$, the progression length satisfy $k\ge3$,
+and $r=\lfloor(k-1)/2\rfloor$. When $m\ge3k$, every cyclic
+$k$-term progression with distinct terms that lies in the image of
+$[1,N]$ lifts to a natural progression if $N<m+2r$.
+The threshold is sharp at $N=m+2r$.
+
+For a span $L$ with $3L<2p$, suppose both integer step
+representatives $d$ and $d-p$ occur. The existence of both
+implies $d\le L$ and $p-d\le L$. The short span rules out
+two successive steps of the same type. Thus each parity
+subsequence has two-step displacement $2d-p$. Reflecting the
+interval when needed yields the step-dependent bound
+
+\[
+L\ge D+(r-1)(2D-p),\qquad D=\max(d,p-d).
+\]
+
+With $p=2m$, distinct first and third terms exclude $D=m$.
+Consequently $D\ge m+1$ and $2D-p\ge2$, giving
+$L\ge m+2r-1$ for a mixed lift. For $N<m+2r$ and
+$m\ge3k$, the span $L=N-1$ lies in the range of this bound.
+
+At $N=m+2r$, the integers indexed by $0\le i<k$ are
+$2\lfloor i/2\rfloor+m$ for even $i$ and
+$2\lfloor i/2\rfloor+1$ for odd $i$. Their cyclic step is
+$m+1$. The two blocks are separated by a gap of at least
+three, and the first two points of the even block differ
+by two. An integer progression of length $k$ using this
+whole $k$-element set would have step dividing two, so it
+cannot cross the gap. For $m=20$ and $k=5$, the ordered
+cyclic terms are $20,1,22,3,24$ modulo 40.
+
+The Lean declarations are `span_of_wrapping_exact`,
+`even_arc_cyclic_ap_to_nat`, and
+`even_cyclic_ap_no_nat_ap_at_bound`. Compile the files
+in the order above. The independent script
+`python3 check_even_arcs.py` checks 284,964 wrapping arcs
+and 11,760 boundary examples.

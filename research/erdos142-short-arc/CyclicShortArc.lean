@@ -188,10 +188,66 @@ theorem prime_arc_cyclic_ap_to_nat {p k N : ℕ}
   exact distinct_arc_cyclic_ap_to_nat (hp.odd_of_ne_two (by omega)) hk hkP
     hBound S hS a d hd hMod hInj
 
+/-- In an even modulus, the first and third terms being distinct gives
+a stronger short-arc bound. -/
+theorem integer_progression_of_even_cyclic_short_arc {m k : ℕ} {L : ℤ} {x : ℕ → ℤ}
+    (hm : 0 < m) (hk : 3 ≤ k) (hDistinct : x 2 ≠ x 0)
+    (hShort : 3 * L < 4 * (m : ℤ))
+    (hBound : L < (m : ℤ) + 2 * (((k - 1) / 2 : ℕ) : ℤ) - 1)
+    (hX : ∀ i < k, 0 ≤ x i ∧ x i ≤ L)
+    (a d : ZMod (2*m)) (hd : d ≠ 0)
+    (hMod : ∀ i < k, (x i : ZMod (2*m)) = a + (i : ZMod (2*m)) * d) :
+    ∃ e : ℤ, e ≠ 0 ∧ ∀ i < k, x i = x 0 + (i : ℤ) * e := by
+  have hModulus : 0 < 2 * m := by omega
+  have hSpan : L < ((2 * m : ℕ) : ℤ) := by push_cast; omega
+  obtain ⟨q, hq, hqLt, hStep⟩ := cyclic_differences_of_interval hModulus hSpan hX a d hd hMod
+  have hStep' : ∀ i, i+1 < k →
+      x (i+1)-x i=q ∨ x (i+1)-x i=q-2*(m : ℤ) := by
+    simpa only [Nat.cast_mul, Nat.cast_ofNat] using hStep
+  apply constant_step_of_no_wrapping hq hqLt hStep
+  intro hWrap
+  have hWrap' : (∃ i, i+1 < k ∧ x (i+1)-x i=q) ∧
+      (∃ j, j+1 < k ∧ x (j+1)-x j=q-2*(m : ℤ)) := by
+    simpa only [Nat.cast_mul, Nat.cast_ofNat] using hWrap
+  exact hBound.not_ge (span_of_even_wrapping hShort hk hDistinct hX hStep' hWrap')
+
+/-- Below the sharp even-modulus threshold, an interval lift of a distinct
+cyclic progression contains a natural progression of the same length. -/
+theorem even_arc_cyclic_ap_to_nat {m k N : ℕ}
+    (hk : 3 ≤ k) (hLarge : 3*k ≤ m) (hN : N < m + 2*((k-1)/2))
+    (S : Finset ℕ) (hS : S ⊆ Finset.Icc 1 N)
+    (a d : ZMod (2*m)) (hd : d ≠ 0)
+    (hMod : ∀ i < k, a + (i : ZMod (2*m)) * d ∈ S.image (fun n : ℕ => (n : ZMod (2*m))))
+    (hInj : Set.InjOn (fun i : ℕ => a + (i : ZMod (2*m)) * d) {i | i < k}) :
+    ∃ b e : ℕ, 0 < e ∧ ∀ i < k, b + i * e ∈ S := by
+  obtain ⟨n, hMem, hRange, hModShift⟩ := interval_representatives hS a d hMod
+  have hDistinct : (n 2 : ℤ) - 1 ≠ (n 0 : ℤ) - 1 := by
+    intro h
+    have hCast := congrArg (fun z : ℤ => (z : ZMod (2*m))) h
+    change (((n 2 : ℤ) - 1 : ℤ) : ZMod (2*m)) =
+      (((n 0 : ℤ) - 1 : ℤ) : ZMod (2*m)) at hCast
+    rw [hModShift 2 (by omega), hModShift 0 (by omega)] at hCast
+    have hEq : a + ((2 : ℕ) : ZMod (2*m)) * d = a + ((0 : ℕ) : ZMod (2*m)) * d := by
+      linear_combination hCast
+    have hTwo : (2 : ℕ) ∈ {i | i < k} := by
+      change 2 < k
+      omega
+    have hZero : (0 : ℕ) ∈ {i | i < k} := by
+      change 0 < k
+      omega
+    exact (by decide : (2 : ℕ) ≠ 0) (hInj hTwo hZero hEq)
+  have hm : 0 < m := by omega
+  have hShort : 3 * ((N : ℤ) - 1) < 4 * (m : ℤ) := by omega
+  have hBound : (N : ℤ) - 1 < (m : ℤ) + 2 * (((k - 1) / 2 : ℕ) : ℤ) - 1 := by omega
+  obtain ⟨e, he, hEq⟩ := integer_progression_of_even_cyclic_short_arc hm hk hDistinct
+    hShort hBound hRange (a-1) d hd hModShift
+  exact natural_progression_from_ordered_lift hk hMem he hEq
+
 #print axioms integer_progression_of_cyclic_short_arc
 #print axioms short_arc_cyclic_ap_to_nat
 #print axioms integer_progression_of_distinct_cyclic_arc
 #print axioms distinct_arc_cyclic_ap_to_nat
 #print axioms prime_arc_cyclic_ap_to_nat
+#print axioms even_arc_cyclic_ap_to_nat
 
 end Erdos142ShortArc
