@@ -1,0 +1,13 @@
+{
+  "blockValuations": 27530,
+  "directWindowProducts": 2896,
+  "compressedWindows": 234470,
+  "firstOffsets": 2689,
+  "binaryFirstOffsets": 775,
+  "unpayableDemands": 862,
+  "isolatedRowWindows": 3870,
+  "demandsPaidBySpill": 91,
+  "multiUnitSpillDemands": 43,
+  "wholeWindowChecks": 1672,
+  "divisibleWindows": 112
+}

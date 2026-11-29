@@ -1,0 +1,129 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "PeerBlocks.lean": "9f0590c2834036ddbddb15465164efb7435f4466fedd0cca9578336a95c7558e",
+    "Midpoint.lean": "a92eee09325b2cb8b09d06104df457da77e2ab475280659fa69bd6c69e9f9d4e",
+    "FirstPayment.lean": "5c68ed82cea2fe84a86652cdb9009f85da9df0462d1fbdcd1366202e5eb9cc04",
+    "BinaryPayment.lean": "0621fee374f4a6bb1ad665f5ed1ed64e62f65964f5f964c760106c78ff2d25b1",
+    "WindowDemand.lean": "021b4d8303d7c16f02343dafc41fb2f3f848ca9b5ddd9b1caa2dacb43cfb6ff0",
+    "IsolatedRow.lean": "b0f9e9099abc0830af1c9399d9a670f7c2849d252d8fad22f77450ace62868ee",
+    "AllPrimes.lean": "35d8ed4d56e0e7579b4f42e3e16eeb436dce15023fd6866bec978dc6eaf66ca4"
+  },
+  "audits": {
+    "Erdos396PrimePowerBlocks.factorial_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrimePowerBlocks.central_binom_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrimePowerBlocks.row_power_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrimePowerBlocks.first_paid_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrimePowerBlocks.window_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396PrimePowerBlocks.central_factorial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.carry_lt_of_double_lt_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.block_remainder_carry_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.midpoint_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.first_offset_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.binary_power_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.binary_all_ones": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.binary_first_offset_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.prime_power_factorial_coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.desc_factorial_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.compressed_window_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.one_digit_central_binom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.isolated_row_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.isolated_row_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396Window.full_window_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "blockValuations": 27530,
+    "directWindowProducts": 2896,
+    "compressedWindows": 234470,
+    "firstOffsets": 2689,
+    "binaryFirstOffsets": 775,
+    "unpayableDemands": 862,
+    "isolatedRowWindows": 3870,
+    "demandsPaidBySpill": 91,
+    "multiUnitSpillDemands": 43,
+    "wholeWindowChecks": 1672,
+    "divisibleWindows": 112
+  }
+}
