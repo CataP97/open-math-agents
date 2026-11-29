@@ -1,0 +1,64 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "product_reduction_commit": "1adb10d57cbb97994e54961231869bf0f0864575",
+  "modules": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": [],
+    "HalfOrder.lean": [
+      "Erdos1052RepeatedValuation.supplies_iff",
+      "Erdos1052RepeatedValuation.supply_valuation",
+      "Erdos1052RepeatedValuation.no_even_supply",
+      "Erdos1052RepeatedValuation.fermat_base_charge",
+      "Erdos1052RepeatedValuation.fermat_supply_valuation"
+    ],
+    "UnitaryLedger.lean": [
+      "Erdos1052RepeatedValuation.exponent_budget_of_balance",
+      "Erdos1052RepeatedValuation.exponent_budget",
+      "Erdos1052RepeatedValuation.each_donor_budget",
+      "Erdos1052RepeatedValuation.donor_card_le_exponent",
+      "Erdos1052RepeatedValuation.odd_source_exponent",
+      "Erdos1052RepeatedValuation.exponent_sum_of_balance"
+    ],
+    "DescentSupport.lean": [
+      "Erdos1052Descent.down_spec",
+      "Erdos1052Descent.down_chain_le",
+      "Erdos1052Descent.successor_valuation_le",
+      "Erdos1052Descent.chain_provenance",
+      "Erdos1052Descent.repeated_or_crossed",
+      "Erdos1052Descent.bounded_kernel_valuation",
+      "Erdos1052Descent.singleton_valuation",
+      "Erdos1052Descent.singleton_square_floor"
+    ],
+    "DescentBudget.lean": [
+      "Erdos1052Descent.simple_binary_budget",
+      "Erdos1052Descent.complete_descent_budget",
+      "Erdos1052Descent.singleton_uniform_bound"
+    ]
+  },
+  "arithmetic": {
+    "odd_primes_checked": 5132,
+    "simple_source_chains": 18,
+    "unitary_examples": 5,
+    "valuation_checks": 81,
+    "vertices": 58,
+    "vertices_after_crossing": 17
+  },
+  "sources": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "HalfOrder.lean": "3d5b0ab56959c9f8fb6e38ef4df1cc9e98121a7119f8d706a5379e7a15d0d4b3",
+    "UnitaryLedger.lean": "6b1c1f8bb35dd96a5b5b19884452cda5226d41acf59545323aecd05ec113b4d2",
+    "DescentSupport.lean": "e5ab700fa8760539d692776817aac16446d8ee9488b21407bfda60f4e1733133",
+    "DescentBudget.lean": "6988576cde703d702940bd9e5f1e245249d7769b3c006d271284c60d7597f6a3",
+    "README.md": "fdc17f4f1195532099b76e61aebadf462aa05cc1c6a9b73f7dbdbb220e4bb548",
+    "replay.py": "bbdeb4152b2eb7bc395d175780fa6e948cfff3c9cdfb8d3f1e77c9df1c96d98f",
+    "arithmetic.json": "2c0f9930ed658587ff418804969863337a55f81f5093ef47f9f7402aa472bb21",
+    "verify.py": "c1979bee755952d5967427731c8dc57388e825b48c83e3e8aabbd0475b8278bd"
+  },
+  "descent_parent": "aa26e495e4b0f945d1fa43d4a742f23883c9c30d"
+}
