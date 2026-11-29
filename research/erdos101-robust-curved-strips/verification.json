@@ -1,0 +1,188 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "latticeCommit": "b60e5755ee144d0ba0af6f56b00e8cfdcf8a8249",
+  "curvedCommit": "20fb4ac60d726c807f2ffed15e54def68e57df0f",
+  "latticeModules": {
+    "ParabolicGeometry.lean": "1d5cbb949c6361e2cbce011024dde4dcb8b6cb7de816cf59d8283ad4cf9f7942",
+    "LineSpan.lean": "4af2bd173d828f524994ab1813acdf8d4d951d29c1f8c80fb1ab27495a13144c",
+    "LatticeCount.lean": "9d1a7316c909405d3d8f872e31536371a459e13d08aca180a20c77c26e777b76",
+    "EuclideanLines.lean": "43106c7e86504190cee3fd88f4a0bdf0cabd687613ac97f200ab69639c1a8727"
+  },
+  "curvedModules": {
+    "ConvexGap.lean": "0d5a33c41aa6c807aa6e7263129e77f165d79188c9f1ac2430b05f6660b26c19",
+    "RealLineCharts.lean": "9933c15c6e59686d5750e8cefc9ed9c74b35bc19ffd3c8f8be42eb89d5890615",
+    "RichGraph.lean": "74222cf36ede121af79a6995ec5e6d69cd31956a4570fd3dbb2ebbbbd42c4d4e",
+    "PairBudget.lean": "29f7f088efd71b0be7ab77efd929d77a2229032b1dfc7d4a4fbf406a7e4fd3ec"
+  },
+  "modules": {
+    "ThreeGap.lean": "f273a250b2cafe9f62c208e0be2fd25a01e723a2f026ed096eecd8b7b7b09eb8",
+    "SubsetGeometry.lean": "95bdf691fed784d684c40ebf2dbeaa8fe9b2994dc1a2103fa5e04451561da584",
+    "RobustStrip.lean": "680544d8b75ecf28cbce37be6b6dd1ed3ce335c4bcfdc4d72c4385ad19b7da45"
+  },
+  "audits": {
+    "Erdos101Parabolic.secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.balanced_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.strip_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.sharp_four_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.line_span_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.distinct_abscissae_determine_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.column_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_count_of_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.nonvertical_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.vertical_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.four_line_strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_verticalLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.mem_graphLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Parabolic.lattice_line_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.curvature_secant_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_point_close_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.mem_verticalAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.line_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_abscissa_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.onAffine_ncard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.graph_close_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.finite_four_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_by_forward_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.count_vertical_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101CurvedStrip.four_columns_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RobustStrip.three_point_close_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RobustStrip.graph_close_pair_of_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RobustStrip.count_by_retained_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RobustStrip.count_by_exceptional_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RobustStrip.retained_vertical_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101RobustStrip.robust_curved_strip_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "configurations": 4586,
+    "determinedLines": 79529,
+    "exceptionalLines": 271,
+    "retainedGraphLines": 346,
+    "retainedVerticalLines": 259
+  }
+}
