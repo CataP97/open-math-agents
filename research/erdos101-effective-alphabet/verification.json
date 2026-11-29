@@ -1,0 +1,338 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "TensorBound.lean": "23d5d1b4b4b165bae6cf1d6a02eb8099199bf2495a1d4cafbbbed7edc284af52",
+    "EntropyToForm.lean": "ec7fb4903229c1277a775f90d5a40d2a9e3c1a766f236a60f7ee33d0ede7bdf4",
+    "RectangleCount.lean": "fe4779be8192d2eff87f6a47f010ca5d5a92d91931600e27240637462e63ebae",
+    "FourSymbols.lean": "f0d75a10a893cb3c32f50260f98bbed10dcd09ad8952726cac9d721ab56eb43b",
+    "AffineAlphabet.lean": "ccfaf1e5282cea2221c95ef95a598e138e439e41482fe1f9e746175dfec91a22",
+    "ParametrizedLines.lean": "0e11c20f0c376072f88ed69dd3b1051fce8aa390c5093b035e5d6e653bac5357",
+    "AffineRows.lean": "25e76c40c8ec59f72353f06cfea105b61482780490080764e99a1668947f7f7a",
+    "JointEntropy.lean": "07b233b456cd5d1607f2bd7bd82feba2179e105e7e0ada3b68e309f4b55d6a2c",
+    "StrictEntropy.lean": "292551367dcfae727cd661c89a797587f918c4c46dbcb7bbacac5d68c84c6c7a",
+    "EntropyLaws.lean": "9d65eef3ccc26f505ddf1aca8e1c5775d5e2494daf5c9819adb4b60222e23769",
+    "NearAtom.lean": "eea41ce65dcd83f5cb8e2ad5fe893a724b1b8e1a463f57e9379b4d4d138dcab4",
+    "UniformGap.lean": "bbf9fec37f2e12dfc15395810a0f2af9f432cabb0812afc7984f7104eb4635dc",
+    "PatternGap.lean": "94ba7496852552a1f08dc250c365dfb79a67f00bd8d104746831496a2c7754c0",
+    "DependentTensor.lean": "526beeb70d095f9c78477506367d2c4084cfab9e77b388314f09ad791d650425",
+    "FixedTuples.lean": "e3611c86b751ec8103adf79351e1cd4ec473b656916d16c3aaa23b4e4d9a6d9c",
+    "FiberBalance.lean": "3e55edf935f592355575632fff9fa5d9149380893fe20184970d1da374e91b46",
+    "FiberTuples.lean": "4fceaf0950f3e9419b5fc54cee9780645fa6860044bb0889441793de00fb7eca",
+    "TuplePowerBound.lean": "6fe47c76bb1b088bf33775f899b2a2002b465a317126b802aa3d0c3c70d94135",
+    "AlphabetEncoding.lean": "ba4a8ad73fd6f2e3946046588f35f89274ac27c3a3733eb0f1b2834ff4aa6433",
+    "FourSupports.lean": "3de4370ac33b7fe649df484f132251832ac5b684134ef51c65d8e08d9b292cf8",
+    "GeometricTransfer.lean": "5967aa5ee8d445357bcc4237ab2dfc36352f2b771327760da3c10992f78f7e6f",
+    "MixedValueGrowth.lean": "fc69f0549b2346b3104607bd3bca8203b71f00ff1bdff3a0bcb25ac21c76b8de",
+    "HeavyRowGrowth.lean": "9fd5645c9bb1a1d50016cdc21ef4ab784d8466f808e01bff15838ec221a3d9d8",
+    "LogAtom.lean": "832a541b1e2dcbf40903306e433d8b38d551fd929810926f9f9cd7da291ee7b5",
+    "EffectiveEntropy.lean": "635fb81180eae7f4e09450982be828f73f6bc3d5ef48faad5cfcd3116290a554",
+    "EffectiveLines.lean": "c1b50c6755e45d68d5ad3ad40ffa9de7be690105985547b02f1158b4fdea6f9f"
+  },
+  "audits": {
+    "Erdos101Tensor.tensor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Tensor.tensor_fintype": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Entropy.push_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101Entropy.of_entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.rectangle_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.encoded_corners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.ordered_words_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.unoriented_words_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.two_orientations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.affine_coordinate_word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.four_alphabet_support_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.affine_rank_words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.four_alphabet_slice_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.range_from_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.four_alphabet_affine_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FourAlphabet.affine_line_supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.affine_row_pair_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.affine_rows_not_rectangular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.pair_entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.quantitative_pair_entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.affine_entropy_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_upper_near_atom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_lower_from_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_le_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.three_disagreements": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.sum_of_missing_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_gap_near_atom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.affine_entropy_uniform_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.uniform_alphabet_entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.uniform_alphabet_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.tensor_dependent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.fixed_tuple_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.normalized_fiber_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.fiber_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.sum_fiber_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.oriented_count_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.oriented_tuples_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.oriented_tuples_power_from_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.decode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.encode_point_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.choose_four_supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.encode_four_supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.bounded_alphabet_affine_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.affine_lines_from_tuple_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.cross_card_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.coordinate_excess_doubles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.coordinate_excess_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.heavy_rows_complete_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.massThreshold_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.massThreshold_closed_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.threshold_entropy_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_upper_near_atom_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropy_gap_near_atom_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.entropyCoefficient_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.mixingRounds_power_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.effective_alphabet_entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.effective_alphabet_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101FiniteAlphabet.effective_bounded_alphabet_affine_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "alphabet_sizes": 257,
+    "largest_exponent_denominator_bits": 218999,
+    "one_round_supports": 2555,
+    "second_round_supports": 645,
+    "rare_entropy_cells": 3350,
+    "near_atom_laws": 294
+  }
+}

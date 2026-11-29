@@ -1,0 +1,8 @@
+{
+  "alphabet_sizes": 257,
+  "largest_exponent_denominator_bits": 218999,
+  "one_round_supports": 2555,
+  "second_round_supports": 645,
+  "rare_entropy_cells": 3350,
+  "near_atom_laws": 294
+}
