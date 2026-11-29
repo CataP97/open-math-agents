@@ -1,0 +1,80 @@
+{
+  "arithmetic": {
+    "exact unitary examples": 5,
+    "layers with a witnessed prime below cutoff": 92,
+    "nonexceptional layers": 105,
+    "prime_cutoff": 250000,
+    "shared-prime checks on exact unitary examples": 9,
+    "tower parameter tuples": 69,
+    "witnessed prime occurrences": 154
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merged_ancestors": [
+    {
+      "module": "OMAReductions/R_Erdos1052_erdos_1052_R2",
+      "path": "reductions/Erdos1052.erdos_1052.R2.lean",
+      "sha256": "d22ada805ea361664505630e17ebba79bddbf2f84bfce4b5f2f684668f135539"
+    },
+    {
+      "module": "OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R1",
+      "path": "reductions/Erdos1052.erdos_1052.R2.H1.R1.lean",
+      "sha256": "6ee23556b35a493d6e7deafd2984359c45604836c07ad37030aeac4b9895ad87"
+    },
+    {
+      "module": "OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R1_H1_R1",
+      "path": "reductions/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.lean",
+      "sha256": "69886cb00b4bf1a0cba5beeb9bb0710b2cfe06051029dbe3489f78084374b094"
+    },
+    {
+      "module": "OMAReductions/R_Erdos1052_erdos_1052_R2_H1_R1_H1_R1_H2_R2",
+      "path": "reductions/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.lean",
+      "sha256": "5c57b3f9cf65d848648c2827afc8d17ce90f84649701618b33a93b71e9e7e728"
+    }
+  ],
+  "oma": "09fdccf851a347dffaad3b1ec31db472860cc317",
+  "sources": {
+    "TowerSupport.lean": "6f869f093d0b5151d507160d6065abd80a200cadb0aa44f9e393663462990f7d",
+    "UnitaryBudget.lean": "1e7be5dc54fa343609e3315da4541085febab17e560a95e23bcf250cc548ab71",
+    "replay.py": "bf4fdcb44e03666c9993f9bacb8c5f8d7626208d304431f5e3a106702dc10415",
+    "verify.py": "197c4a8d8a77b0a7b65610fce96817ab7e7edd3c3000966b0374297fbaaa40e9"
+  },
+  "theorems": {
+    "Erdos1052TowerSupport.binary_seed_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052TowerSupport.exponent_supplier_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052TowerSupport.exponent_valuation_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052TowerSupport.layer_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052TowerSupport.layer_supplier_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052TowerSupport.not_supplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052TowerSupport.odd_support_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
