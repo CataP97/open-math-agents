@@ -1,0 +1,90 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredSourceCommit": "58ae5c3526f56976fe813177afbc1a0d271dd5a4",
+  "registeredHypothesis": "Erdos396.erdos_396.R3.H2.R1.H2.R3.H3.R1.H2",
+  "saturationCompanionCommit": "af6ed905b991e663b371f550e00a6682423f5100",
+  "saturationSourceSha256": "02db16fb1c4635797794c33892eda6d0878d737316ca35ab306dd56c34045697",
+  "scope": "Cofinal windows with the exact small-prime clause and any prescribed whole-prime-power size margin. The simultaneous tail carry condition remains open.",
+  "auditedTheorems": {
+    "Erdos396CyclotomicPowers.prod_cyclotomicValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.cyclotomic_prime_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.cyclotomic_prime_power_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.eventual_cyclotomic_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.eventual_prime_power_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.simultaneous_power_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.eventual_window_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.small_totient_avoiding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.compatible_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.cofinal_windows_with_prime_power_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.monomial_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.monomial_next_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos396CyclotomicPowers.large_size_margin_with_deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Verified 2332 cyclotomic valuations, 30 margin rows, 16 CRT rows, 6820 local digit permutations, a five-prime CRT lift, and the carry deficit.",
+  "sha256": {
+    "CyclotomicPowers.lean": "16b022986d14c254c74801a999a1b517387bbfa1680b32508fbd04e4edc34e92",
+    "DegreeMargin.lean": "9442d1c02db68347ad9e12d325503bb48988b60a37f66395ab0506f1aa5b3a41",
+    "WindowCRT.lean": "750ffc4f2beb2fc70e9ae41140dc21af4a2760114d82b5d0ee84559d07ab2f1a",
+    "WindowMargin.lean": "463cba3e6cd3a96176cac917286f7c6a7705128ce3a92536831c1509ba4844b5",
+    "IndexSelection.lean": "5872802f32733bd1e1ba476c624343442898f67aced8d60bb426bd27c3063a9a",
+    "RegisteredMargin.lean": "99214b04e905e2476a3436438d31b9e5ff9459fa1dad0af03c5e1a6e3263c1c9",
+    "MonomialLifting.lean": "83686cd467aac79a0190c3aa0374d18c199f0af3f31455fec326927476bbdc62",
+    "CarryDeficit.lean": "3e9ee770fa2303764b495bb03685c4bc523e9c58de50f8a50cd12e1b19775b55",
+    "README.md": "b3b06f6062ffb0604dcffac4de732f217cd8aa1bcf2f5e460db6bda46fe959bc",
+    "replay.py": "567ce9ab69fa1d0050a453846be84c03ab83b3b406b3d8620a0fba971f731e59"
+  }
+}
