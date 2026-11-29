@@ -1,0 +1,38 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos142.erdos_142.variants.lower.R2.H1.R3.H2.R1.H2.R3.H2",
+  "registeredParentCommit": "b26aad664eb8bd183339ab788f83b0ea42964495",
+  "registeredParentSourceSha256": "2931290398e58bd9cd629f6a0447abaa069d8d9faa7cd148e57eaf838fc25806",
+  "preprintCommit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "preprintPdfSha256": "481eaf7730dc4d581e5270cc4d514c6ee2ec386d5af643cf914e20b4d00c59be",
+  "scope": "Lean checks the implication from the stated quantitative input to the exact cofinal hypothesis.",
+  "auditedTheorems": {
+    "Erdos142QuasipolyBridge.weaken_stretched_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142QuasipolyBridge.eventually_loglog_of_stretched_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142QuasipolyBridge.every_fixed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos142QuasipolyBridge.registered_cofinal_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": {
+    "DecayComparison.lean": "395f95336ead12b49032aea0bd0866a4e1d9da7e4330230e1fd964a87668db44",
+    "RegisteredBridge.lean": "599b95f34ea9c80e70515b9be712f0dea6217813c50d180b713a6310aafacf56",
+    "README.md": "06b4619ea95f6435b53f8abcc0a991dd6e7a89f98c054b0ace65bb9193fca05d"
+  }
+}
