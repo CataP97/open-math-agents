@@ -1,0 +1,86 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredAncestorCommit": "aef586d9d9eaad84360ca0aff1f9b6bd0bc3f9b0",
+  "priorReductionMergeCommit": "c8d6390a389e8cf9ad284c535340cfb09c9d31aa",
+  "priorReductionSourceSha256": "421424808eb2de22d6aadb180a67e8f199f2d4e565e7894ab4d0bf473d8046eb",
+  "priorReductionCommit": "ad6a8a0341690bbd1bed53ef701c89dd5545c714",
+  "priorCompanionCommit": "dc3d55f29ba03887633b5cfd6b3a606a1a89bbea",
+  "registeredHypothesis": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+  "scope": "Conditional consequences at the maximal admitted 65537-adic level. The uniform bound on a remains open.",
+  "auditedTheorems": {
+    "Erdos1052LayerParity.order_lifts_prime_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.binary_order_32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.binary_prime_mod64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.fresh_binary_layer_class": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.odd_residue_two_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.only_fresh_prime_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.lift_unit_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.odd_outside_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.power_F_mod32": [
+      "propext"
+    ],
+    "Erdos1052LayerParity.saturated_fresh_layers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.upper_layer_prime_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.outside_supply_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052LayerParity.maximal_odd_supplies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Verified 4 fresh-layer examples, 119 size bounds, and the exact arithmetic.",
+  "sha256": {
+    "LayerOrders.lean": "695f732cbd90a06b20b3c27489b12dc0bdbb418106f7200ef590e4c85c6ed898",
+    "TernaryParity.lean": "41c32c5b20f0d846c77864bd81b18f5654bdc97ce1c94f258657b983dab58938",
+    "MaximalLayers.lean": "74369fecee66903f840309169a234ca884aaf88e08c2c7036251aeca02749e6f",
+    "SupplyBounds.lean": "5cfa56dbebc7e2625603aabb01af21898443d6b5864cfc2021b868abc41e27c9",
+    "Application.lean": "bfd42fef0326cc5883cb487a63c0cdee767a5cc7d74ba863ceddc7cce259ff29",
+    "README.md": "ef1f249945a5a76e3cdabc12b52b39eba0177155e5209a8019cc48faad730bd1",
+    "replay.py": "15848f0d0b60652b2624b1812c40333a477562df1676abc0ee3dfacae871b06d"
+  }
+}
