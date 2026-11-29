@@ -1,0 +1,92 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "ColourPairBudget.lean": "af219898394b6ae8484a435441eb7f165b60c8a7707672d2506c67e548db8b4e",
+    "ColourDeficit.lean": "e9a09b5565b981a6e51e6fcc7c283cf8b9dbead4a377e00a5663555964815540",
+    "ColourThreshold.lean": "94dbfd92ae5d5a9a7665b67bd055d0a8bd06071fd1cd8608d89626786735117a",
+    "AffineColours.lean": "1e3357e2a27a9ae1daa4de4bfacc340bc160d353528edfa80a23eff0c603c3fa"
+  },
+  "audits": {
+    "Erdos101ColourConcentration.distinct_pair_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.red_pair_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.mixed_pair_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.exact_colour_deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.two_colour_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.finite_red_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.normalized_red_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.two_colours_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.concentration_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.finite_concentration_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.mem_markedPoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.four_marked_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.affine_marked_pair_uniqueness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ColourConcentration.affine_concentration_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "fullGridColourings": 65536,
+    "sampledSubsets": 4096,
+    "cases": 69632,
+    "fourLineOccurrences": 663577,
+    "lowBlueOccurrences": 456138,
+    "equalityCases": 0,
+    "sharpFourPointExample": true
+  }
+}

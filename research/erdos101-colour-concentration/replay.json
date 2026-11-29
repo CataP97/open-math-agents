@@ -1,0 +1,9 @@
+{
+  "fullGridColourings": 65536,
+  "sampledSubsets": 4096,
+  "cases": 69632,
+  "fourLineOccurrences": 663577,
+  "lowBlueOccurrences": 456138,
+  "equalityCases": 0,
+  "sharpFourPointExample": true
+}
