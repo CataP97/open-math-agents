@@ -1,0 +1,123 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3",
+  "registeredParentCommit": "7af5d5291a8997a2cb97f44c2ea0f3bf70adc5b1",
+  "registeredParentSourceSha256": "d4281b1089bb126dcc917fe3f7f217b1c21a7e783afd9655e7a8d00d83cb18ac",
+  "rootReductionGitBlob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+  "companionCommit": "692bc774c41f12e3863d85ad917b1137aae391ac",
+  "companionGitBlobs": {
+    "OrderLayers.lean": "4ec4d13339d3e7219e88f4c9cb3928697d728f2b",
+    "SquarefreeExponent.lean": "2ffc6deb9e47027394c3dcbcb90cea0acb63e510"
+  },
+  "scope": "A lower bound on the registered product and an off-seed valuation budget.",
+  "auditedTheorems": {
+    "Erdos1052BinaryLayers.squarefree_layer_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.squarefree_layer_mod32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.layer_dvd_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.seed_prime_mod16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.imprimitive_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.large_layer_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.prime_from_large_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.successor_has_outside_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.valuation_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.common_index_gives_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.no_large_common_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.large_seed_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.mem_largeIndices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.card_largeIndices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.LayerCapacity.0.Erdos1052BinaryLayers.source_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.LayerCapacity.0.Erdos1052BinaryLayers.outside_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.layer_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.registered_layer_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052BinaryLayers.registered_outside_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "163 squarefree layer residues, 513 selected primes, 505 distinct indices, 595 shared-exponent pairs, 804 divisor-count checks. First (m, d, e, p, q, r, s) = (3477, 57, 61, 90289, 977, 5, 3).",
+  "sha256": {
+    "LayerResidues.lean": "60ebda8f0e198bef7b83e8ebf1becf239106f0c762612cf6456bb9553e1ed95b",
+    "PrimitiveLayers.lean": "e9f971964251bf5f3f927733921c411801ebd576f308007f423dcf1a4e3b11ca",
+    "SeedSupport.lean": "3941f9abac0ab94da9d4de83b44d5acbbb9004b2a932e365e1c1df23bcc9e0cd",
+    "LargeIndices.lean": "fc06703f53e7cba03f2a5173ba6e24a8537343d18f553f8f6aff2a6ff4e4cd3d",
+    "LayerCapacity.lean": "69c48940ff4b839aecf240358844c8b475ff7be47e482944a53d9465b25dc3a8",
+    "README.md": "b12885c1b22afdc777c5b8aa79b1a949b92b2fc0fbe3d0842d38b0b5591db495",
+    "replay.py": "0cb8e235d939753daf4f3ae9541c05c7b92d4859d727937d16812badd6963dcf",
+    "verify.py": "8de298468fc2abc329923c80f2eb0abe9c8a848ab4527a3c77a1681d25a0f33b"
+  }
+}
