@@ -1,0 +1,107 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredParentCommit": "c5ea79af4a6d378126783f2281bf1757fa25f406",
+  "registeredHypothesis": "Erdos101.erdos_101.R2.H1.R1.H1.R1.H1.R3.H3",
+  "earlierRectangleReductionPR": 50478,
+  "scope": "Lean checks the local concurrence criterion, collision identity, projective chart invariance, and finite incidence accounting. The rich-point consequence uses the published Szemer\u00e9di\u2013Trotter theorem in the written proof. Density extraction remains open.",
+  "auditedTheorems": {
+    "Erdos101ProjectiveRectangles.line_scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.row_line_intersection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.row_direction_eq_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.balanced_rectangle_iff_same_intersection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.balanced_rectangle_iff_concurrent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.homogeneous_pair_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.affine_point_off_homogeneous_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.affine_rectangle_balance_iff_same_intersection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.common_column_off_baseline": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.collision_energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.collision_bound_by_max_fiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.balanced_columns_collision_energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.rescale_preserves_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.projective_chart_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.transformed_odds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.anchor_injective_at_fixed_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos101ProjectiveRectangles.line_image_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Verified 3 no-five-collinear configurations and 32 exact collision counts.",
+  "sha256": {
+    "ProjectiveRectangle.lean": "5c0db402c340ffb6d99339b7af9c75e49082109326ef83e78f32b8ae49a80bde",
+    "AffineRectangles.lean": "da8166c8a03136601bfcd08859d533b022fd857a1099d35733bbd24d80dadfaf",
+    "CollisionEnergy.lean": "863031196995f9817ff78886ffea2e1a51a922be59045020d5f663304d83adb0",
+    "ColumnIncidences.lean": "5a4e8b84e86e18a67289d2604c759bbeb3ced0df604c9d4eed6a81e05a1f8485",
+    "ProjectiveChart.lean": "30f473256f9e1bab17045169a3e11f7ecb8f9e85228dedf7d612bab9410ba8a8",
+    "RichPencilAccounting.lean": "95387cdf119ca4d804f8dc7aa7549187f12e0183caefd6229e7bc762f4a33c6b",
+    "README.md": "f16a341413efc7c7c01317bb2dec497b7d4289f17e5ab4ffaa01730849e22b21",
+    "replay.py": "d86a33ba64e98fdd12ae6c4d87f0fb1ac2b407f12abcbc1ca639c9ade20e2f9a"
+  }
+}
