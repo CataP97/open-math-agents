@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "search.cpp": "081f7953c6720fee169f5e798a2b0b41a714c203df3d7cb81f2c29460e97782d",
+    "audit_small.cpp": "d72cc42941863ad208db282e80890d2f5d6753dd713c064e375da5613cb3b05c",
+    "audit_large.py": "6f10d694d0d6169440e46c4b46b7ed8257d4f77b5e71864d7343904d2140c323"
+  },
+  "shells": {
+    "26": {
+      "bits": 31,
+      "masks": 11460949,
+      "binaryDeficits": 5708472,
+      "smallOddPrimeDeficits": 5747675,
+      "largePrimeDeficits": 4802,
+      "largestWitness": 2683697,
+      "residualsSHA256": "4f9a8d7450a673fadb0458eb1c80371275ddaedf1e03ea9dde0a05db5555da70",
+      "witnessesSHA256": "778609413f7b5ac6d7b1c240dac65ca90466b7f9e015b99cedb2e4bc2a6311d8"
+    },
+    "28": {
+      "bits": 33,
+      "masks": 19548046,
+      "binaryDeficits": 10029475,
+      "smallOddPrimeDeficits": 9510499,
+      "largePrimeDeficits": 8072,
+      "largestWitness": 4677509,
+      "residualsSHA256": "ac9dc6a3c8802704c3686e42d8a70c1afe38bb88da41fd2d45221b199b192503",
+      "witnessesSHA256": "f2c73fabf5719493557089565aad472725a83612cc1e5c25dd63d2cc256ae995"
+    }
+  }
+}
