@@ -1,0 +1,122 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formalConjecturesPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "basisCommit": "eb659dc7acebbb7921c48a81c96f706b875848e9",
+  "basisManifestSha256": "b2de0d9d79f91a8ac4d37a6623fb20f0f4f7788395ef6a63df405f970d8b143d",
+  "basisRebuilt": true,
+  "modules": {
+    "PrimePowerOrder.lean": "213da1daab4c6f2f6caa2b77478eba5cd80665dfe71bef9b721c66a2c0f3b22b",
+    "JointOrder.lean": "c4d7d1912e0f1261575c3ebd82a3b919db90d7345b4e1e34bb6d4fc8478c43b9",
+    "Allocation.lean": "a736201bbc8c92f80d3baed3de29aef38df908066d74c9bfca9d2ad73d661971",
+    "FeasibleSupply.lean": "99bf0df7bdc934cb9c21aed23f0fce7d68e88418e1293a3193c2d6b592df72d8",
+    "CeilingAssignment.lean": "f306b9dfe9425feae13ccb07a19818933310f32c0160c7321eb25920edcb5dde",
+    "CapExample.lean": "0d3b4585220bbe7e9eccbfd6ad635afaca4184fb1239eed9e2fee3de1e41273d",
+    "BalanceApplication.lean": "3641d1386990cc92961eb6ba0bb9445fbd7e8e371cd8660c06c0a0a15dff4c58"
+  },
+  "audits": {
+    "Erdos1052JointSupply.prime_power_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.odd_multiple_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.odd_multiple_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.joint_odd_multiples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.order_to_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.single_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.joint_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052JointSupply.least_joint_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.sum_allocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.prime_power_allocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.exists_ceiling_share": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.column_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.capped_supply_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.ceiling_assignment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.two_suppliers_minimum_cap": [
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.two_suppliers_exact_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.exponent_box_supplies_demands": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052DonorAssignment.bound_five_in_small_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "arithmetic": {
+    "boundedSystems": 8136,
+    "feasibleSystems": 1468,
+    "ceilingShares": 2310,
+    "sharpnessCases": 600,
+    "sharpExample": {
+      "p": 5,
+      "k": 4,
+      "bases": [
+        2,
+        3
+      ],
+      "leastCommonCap": 10
+    }
+  }
+}

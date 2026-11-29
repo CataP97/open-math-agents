@@ -1,0 +1,15 @@
+{
+  "boundedSystems": 8136,
+  "feasibleSystems": 1468,
+  "ceilingShares": 2310,
+  "sharpnessCases": 600,
+  "sharpExample": {
+    "p": 5,
+    "k": 4,
+    "bases": [
+      2,
+      3
+    ],
+    "leastCommonCap": 10
+  }
+}
