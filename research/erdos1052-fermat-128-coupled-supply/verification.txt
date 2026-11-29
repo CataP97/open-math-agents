@@ -1,0 +1,37 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean toolchain leanprover/lean4:v4.33.1
+PriorReduction.lean SHA-256 421424808eb2de22d6aadb180a67e8f199f2d4e565e7894ab4d0bf473d8046eb
+Exact project checker replay for PR #51039: accepted (kernel accepted; axioms within propext, Classical.choice, Quot.sound)
+'Erdos1052Fermat128.prime_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.prime_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.base_F_to_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.base_Q_to_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.Q_order_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.Q_to_F_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.Q_not_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.lift_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.F_to_Q_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.Q_to_F_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.two_to_F_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.joint_external_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LayerCapacity.0.Erdos1052Fermat128.fresh_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.unavailable_layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.unavailable_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.card_cap_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.repeated_supplier_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.maximal_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.maximal_repeated_supplier_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.component_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.repeated_due_to_fixed_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.forbid_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.prime_Q_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.Q_exponent_multiple_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.Q_three_binary_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.external_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.extra_binary_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.extra_F_period_157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Fermat128.extra_F_period_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified Lucas data, two square-modulus residues, and the order 8192
+Verified seven binary periods, seven successor layers, and three Fermat hits
+Verified rational constraints and lower bound D >= 1152974281970290688
