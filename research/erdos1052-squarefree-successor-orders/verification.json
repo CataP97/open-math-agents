@@ -1,0 +1,61 @@
+{
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registeredStep": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H3",
+  "registeredParentCommit": "e044821fe4a10bc04469bf981d976cfdf254f893",
+  "registeredParentSourceSha256": "7cee4e45c4c95b56420350d39591f526a10beab2945de189b0951277cf325685",
+  "binaryBudgetCompanionCommit": "d1d59d3bc1a1620ac81e8577cc47b1c41aa4fd5f",
+  "primeCertificateCompanionCommit": "dc3d55f29ba03887633b5cfd6b3a606a1a89bbea",
+  "scope": "Necessary conditions on the squarefree successor and the odd exponent. The uniform upper bound on a remains open.",
+  "auditedTheorems": {
+    "Erdos1052SquarefreeOrders.odd_prime_not_dvd_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.normalized_coprime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.layer_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.exact_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.distinct_layer_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.odd_part_layer_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.twice_power_card_le_divisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052SquarefreeOrders.branch_layer_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independentReplay": "Checked 50 cyclotomic products and 57 odd-prime order assignments in 32 squarefree cases.\nChecked the exponent-sharing square obstruction and the 23-unit small-prime ledger.",
+  "sha256": {
+    "SquarefreeExponent.lean": "8b5760df463775736d43d9278f2024e69488ef57a257280f3f5c9b880f8e39c2",
+    "OrderLayers.lean": "fbb067f50f2154f758cf164248a568bbb526d4bdb6ad1aaf6d2fc0f79e2692b4",
+    "SuccessorBudget.lean": "39675125b9f9dc76306b852fd7fb84d178a60bbcd4b9f71c103e57f5ac76a582",
+    "README.md": "495a2bd962bc824cbf10178eb43690f64ca50f8f62a23f93ae6092595eb54255",
+    "replay.py": "08cfb1296037c72e037ebb8c7759f50a6798bb299d01a9055d90ca710392c7d0"
+  }
+}
