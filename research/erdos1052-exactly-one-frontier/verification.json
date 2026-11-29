@@ -12,13 +12,21 @@
     "theorem": "OMA.preparedH1"
   },
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "official_exact_audit": {
+    "errors": [],
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "source_sha256": "fe2d3e4b5f88d802acb7c35b0cab29f062991db116566a435002b7a5cc57e2be",
+    "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H3_R1_H3_R3_H1_R1_H2_R1.H1",
+    "theorem": "OMA.solution",
+    "verdict": "accepted"
+  },
   "original_commit": "91769447fbd96fd600e8913154a90690aebf7129",
   "original_git_blob": "5f0970dca10fd6e6f57aef37c090cebe58b69060",
   "pending_reduction_commit": "b10f195f263eb163fa5caf7a17e28cade1d07bba",
   "source_sha256": {
     "PreparedH1.lean": "45ba322d72adce1b0344c7fac7a38b739e69ca1ba4ea8287e4788edaa1b37e69",
     "PreparedH1Exact.lean": "fe2d3e4b5f88d802acb7c35b0cab29f062991db116566a435002b7a5cc57e2be",
-    "README.md": "f5e228e8a2ea1f27982fbd1252bbbb99b956948ce1bc8d1d27c507a5a46f965b",
+    "README.md": "939da7d34eb6018c0e12a19a710f525e9ba86667b5a7449946412cb66ef6bf16",
     "arithmetic.json": "2114bb82a1f97cf07dd219223b2d58f3e048b230f2ac549d3c40290363a100aa",
     "replay_frontier.py": "2a7ad3e10354d7ab8ef8551f05930e39459747bee2bfd1e4f8741c1e3f7c92e7"
   },

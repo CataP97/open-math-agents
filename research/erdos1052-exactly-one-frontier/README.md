@@ -16,10 +16,10 @@ visits 28,206 states in these certificates. [Original proof and hosted run](http
 
 Lean checked the full formula of H1 in a local pinned environment in
 311 seconds. The only reported axioms were `propext`,
-`Classical.choice`, and `Quot.sound`. The exact submission file
-`PreparedH1Exact.lean` passed the project linter against the pinned
-pending reduction. Its check with the pending reduction imported
-as a library module is a separate stage.
+`Classical.choice`, and `Quot.sound`. The project checker also
+accepted the exact file `PreparedH1Exact.lean` with the pinned
+parent reduction imported as a library module. The parent pull
+request passed its hosted check and is awaiting merge.
 
 ## Reproduce
 
