@@ -1,0 +1,20 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean toolchain leanprover/lean4:v4.33.1
+Original m=665 Lean certificate SHA-256 226f0d70b5705c658ed6e7449bd83c3787fa5fd67b2772555abfb7ba3a11853c
+'Erdos396SquareRows.drop_low_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396SquareRows.two_carries_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396SquareRows.one_carry_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396SquareRows.square_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396SquareRows.unscaled_high_slots' depends on axioms: [propext, Quot.sound]
+'Erdos396SquareRows.common_square_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396SquareRows.explicit_common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 25368 low blocks and 56067 square-row tests
+Verified both row divisibilities for 62 pairs up to p=2000000
+First and last checked pairs (113, 151) and (1978673, 2638231)
+Audited 530 Lucas certificates and 127 prime valuations
+Endpoint digits 278, tight primes [132504174752329911367595489255581841, 653745898640081439497994347696773261, 36395315073993703072805877343849459561, 8228672565068555947268935981252735539241, 929967340482033846923210210831820066103506705843823801, 2898359275327973923551652568173005670528366323255498278750161, 1012299988213769450175559440307123237119636734024667706723845823400122209091140688160303]
+Square row 1: 15 primes, largest 54 digits
+Square row 5: 14 primes, largest 39 digits
+Length eight ending at n: 0 checked failures, first []
+Length eight ending at n+1: 0 checked failures, first []
